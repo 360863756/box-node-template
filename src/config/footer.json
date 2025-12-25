@@ -1,0 +1,300 @@
+{
+    "type": "object",
+    "properties": {
+        "copyright_settings": {
+            "type": "object",
+            "properties": {
+                "layout": {
+                    "type": "string",
+                    "default": "between",
+                    "ui": {
+                        "label": "布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "居中",
+                                    "value": "center"
+                                },
+                                {
+                                    "label": "两端",
+                                    "value": "between"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "copyright": {
+                    "type": "string",
+                    "default": "Copyright © 1995 - 2021 All Rights Reserved.",
+                    "ui": {
+                        "label": "版权",
+                        "widget": "widget-richtext"
+                    }
+                },
+                "pay_icon_src": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "支付图标",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "支付图标",
+                            "info": "为保障高清，图片请上传2倍图"
+                        }
+                    }
+                },
+                "pay_icon_width": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "label": "支付图标宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "type": "number",
+                            "info": "支付图标最大宽度单位为px"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "底部设置",
+                "showLegend": false
+            }
+        },
+        "tools_settings": {
+            "type": "object",
+            "default": [],
+            "ui": {
+                "label": "底部导航",
+                "widget": "widget-drag-multiple-array",
+                "showLabel": false,
+                "widgetConfig": {
+                    "type": 2,
+                    "limit": 4,
+                    "buttonText": "添加内容",
+                    "items": [
+                        {
+                            "name": "自定义文本",
+                            "value": "info",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "default": "Large image with text box",
+                                        "ui": {
+                                            "label": "标题",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "content": {
+                                        "type": "string",
+                                        "default": "<p>Use this text to share information about your brand with your customers.</p>",
+                                        "ui": {
+                                            "label": "文本",
+                                            "widget": "widget-richtext"
+                                        }
+                                    },
+                                    "col_width": {
+                                        "type": "number",
+                                        "default": 25,
+                                        "ui": {
+                                            "widget": "widget-slider",
+                                            "widgetConfig": {
+                                                "max": 100,
+                                                "min": 0,
+                                                "step": 1,
+                                                "unit": "%"
+                                            },
+                                            "label": "列宽"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "自定义菜单",
+                            "value": "menu",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "default": "SUPPORT",
+                                        "ui": {
+                                            "label": "标题",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "menu": {
+                                        "type": "object",
+                                        "default": {
+                                            "Code": [],
+                                            "id": "",
+                                            "source": "\"\"",
+                                            "title": ""
+                                        },
+                                        "ui": {
+                                            "label": "页尾菜单",
+                                            "widget": "widget-menu"
+                                        }
+                                    },
+                                    "col_width": {
+                                        "type": "number",
+                                        "default": 25,
+                                        "ui": {
+                                            "widget": "widget-slider",
+                                            "widgetConfig": {
+                                                "max": 100,
+                                                "min": 0,
+                                                "step": 1,
+                                                "unit": "%"
+                                            },
+                                            "label": "列宽"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "邮件订阅",
+                            "limit": 1,
+                            "value": "subscribe",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "default": "Newsletter",
+                                        "ui": {
+                                            "label": "标题",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "sub_title": {
+                                        "type": "string",
+                                        "default": "<p>Sub title Newsletter</p>",
+                                        "ui": {
+                                            "label": "副标题",
+                                            "widget": "widget-richtext"
+                                        }
+                                    },
+                                    "col_width": {
+                                        "type": "number",
+                                        "default": 25,
+                                        "ui": {
+                                            "widget": "widget-slider",
+                                            "widgetConfig": {
+                                                "max": 100,
+                                                "min": 15,
+                                                "step": 1,
+                                                "unit": "%"
+                                            },
+                                            "label": "列宽"
+                                        }
+                                    },
+                                    "instagram_url": {
+                                        "type": "string",
+                                        "default": "",
+                                        "ui": {
+                                            "label": "Instagram link",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "placeholder": "https://instagram.com",
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "facebook_url": {
+                                        "type": "string",
+                                        "default": "",
+                                        "ui": {
+                                            "label": "Facebook link",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "placeholder": "https://www.facebook.com",
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "twitter_url": {
+                                        "type": "string",
+                                        "default": "",
+                                        "ui": {
+                                            "label": "Twitter link",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "placeholder": "https://twitter.com",
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "pinterest_url": {
+                                        "type": "string",
+                                        "default": "",
+                                        "ui": {
+                                            "label": "Pinterest link",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "placeholder": "https://pinterest.com",
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    },
+                                    "youtube_url": {
+                                        "type": "string",
+                                        "default": "",
+                                        "ui": {
+                                            "label": "Youtube link",
+                                            "widget": "input",
+                                            "widgetConfig": {
+                                                "placeholder": "https://youtube.com",
+                                                "updateOn": "blur"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "占位符",
+                            "value": "placeholder",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "col_width": {
+                                        "type": "number",
+                                        "default": 10,
+                                        "ui": {
+                                            "widget": "widget-slider",
+                                            "widgetConfig": {
+                                                "max": 100,
+                                                "min": 0,
+                                                "step": 1,
+                                                "unit": "%"
+                                            },
+                                            "label": "列宽"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

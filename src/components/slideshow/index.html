@@ -1,0 +1,118 @@
+<!-- START 经典幻灯图 -->
+{{set $setting = data.setting}}
+{{set $slide_content = data.slide_content}}
+{{set $globalConfig = globalConfig.settings}}
+<style>
+  :root {
+    --slide-btn-bg-color: {{ $slide_content[0].btn_bg_color }};
+    --slide-btn-text-color: {{ $slide_content[0].btn_text_color }};
+  }
+</style>
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="slider_classic"
+    data-section-style="">
+    <div
+        class="tw-relative tw-group {{ if $setting.enable_snowflake_effect === true }} snow_effect tw-overflow-hidden {{/if}}">
+        <div class="swiper swiper-{{datas.id}}">
+            <div class="swiper-wrapper">
+                {{each $slide_content}}
+                <div
+                    class="swiper-slide tw-w-full tw-h-full tw-bg-bg-color slides-item-{{$index}}">
+                    <div class="tw-relative tw-outline-none ">
+                        <a
+                            href="{{if $value.btn_href.link && $value.text_and_button_on === false}}
+                                    {{if $value.btn_href === '-1' }}
+                                        {{$value.btn_href.param}}
+                                    {{else}}
+                                        {{ $value.btn_href.link + $value.btn_href.param}}
+                                    {{/if}}
+                                {{else}}
+                                    javascript:;
+                                {{/if}}"
+                            class="tw-block slider-a slider-{{datas.id}}-item slider-{{datas.id}}-{{$index}} "
+                            style="padding-bottom: 44.117646410035%"
+                            data-color="{{$value.btn_text_color}}"
+                            data-bg="rgba(0, 0, 0, 0.5)">
+                            {{set $src =$value.src.image}}
+                            {{set $src_alt = $value.src.image}}
+                            {{set $mobile_src = $value.mobile_src.image}}
+                            <img
+                                class="bg-imgs tw-object-cover tw-absolute tw-inset-0 tw-m-auto tw-w-full tw-h-full {{ if $index != 0 }}lazy-{{/if}}lazyload"
+                                src="{{$mobile_src}},{{$src}}"
+                                data-srcs="{{$mobile_src}},{{$src}}"
+                                data-sizes="auto"
+                            >
+
+                        </a>
+                        <div
+                            class="tw-absolute tw-inset-0 tw-box-border tw-flex tw-items-center tw-justify-around {{if $value.layout == 'center' }}lg:tw-justify-around lg:tw-text-center {{else if $value.layout == 'left' }}lg:tw-justify-start{{else}}lg:tw-justify-end{{/if}} slider-{{datas.id}}-content"
+                            style="{{if $value.text_and_button_on == false }}display:none;{{/if}} background-color:rgba(0, 0, 0, {{ $value.overlay_opacity / 100 }});">
+                            <div
+                                class="tw-text-center {{if $value.layout == 'center' }}lg:tw-text-center{{else}}lg:tw-text-left{{/if}}"
+                                style="max-width:{{$setting.max_width}}px;">
+                                <h3
+                                    class="tw-m-0 tw-text-xs lg:tw-text-sm tw-leading-none  {{if $value.sub_title_uppercase }}tw-uppercase{{/if}} type-heading-font-family tw-tracking-2 lg:tw-tracking-4 empty:tw-hidden slider-{{datas.id}}-{{$index}}-sub_title"
+                                    style="color:{{$value.sub_title_color}};"
+                                >
+                                    {{$value.sub_title}}</h3>
+                                <h2
+                                    class="tw-text-2xl lg:tw-text-10 tw-leading-1.1 tw-mt-3 lg:tw-mt-4 tw-m-0  {{if $value.title_uppercase }}tw-uppercase{{/if}} type-heading-font-family slider-title  empty:tw-hidden slider-{{datas.id}}-{{$index}}-title"
+                                    style="color: {{$value.title_color}};"
+                                >
+                                    {{$value.title}}</h2>
+                                <p
+                                    class="tw-text-sm lg:tw-text-lg tw-mt-3  tw-m-0 lg:tw-mt-6 empty:tw-hidden slider-{{datas.id}}-{{$index}}-desc"
+                                    style="color: {{$value.text_color}};"
+                                >
+                                    {{$value.desc}}</p>
+                                <a
+                                    class="tw-inline-block tw-leading-none tw-py-3 tw-px-8 lg:tw-px-10 tw-mt-6 tw-text-sm lg:tw-mt-12 tw-no-underline tw-outline-none tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading' }}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.general_style == 'round' }}tw-rounded{{/if}} {{if $globalConfig.type_button_text_uppercase_on }}tw-uppercase{{/if}} empty:tw-hidden slider-{{datas.id}}-{{$index}}-btn"
+                                    href="{{if $value.btn_href=='-1'}}
+                                            {{ $value.btn_href.param }}
+                                           {{else}}
+                                            {{ $value.btn_href.link + $value.btn_href.param}}
+                                          {{/if}}"
+                                    style="color: {{$value.btn_text_color}}; background-color: {{$value.btn_bg_color}};"
+                                >{{$value.btn_text}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+          {{if $slide_content.length > 1}}
+            <div
+                style=" background:var(--slide-btn-bg-color); color:var(--slide-btn-text-color)"
+                class="custome-swiper-button-prev tw-absolute tw-top-1/2 tw-left-0 tw-z-10 tw-ml-7 tw-cursor-pointer tw-shadow-3 tw-rounded-full tw-text-btn-bg-color tw-no-underline tw-h-12 tw-w-12 tw-justify-center tw-items-center tw-hidden {{if $setting.hover_transform }} lg:group-hover:tw-flex{{else}}lg:tw-flex{{/if}} tw-transform tw-transition-transform tw-duration-300 hover:tw-scale-110 slides-{{datas.id}}-arrow"
+            >
+                <svg class=" tw-fill-current" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20">
+                    <polygon points="13.5050253 1.50502525 14.4949747 2.49497475 6.989 10 14.4949747 17.5050253 13.5050253 18.4949747 5.01005051 10" fill="currentColor"></polygon>
+                </svg>
+            </div>
+            <div
+                style=" background:var(--slide-btn-bg-color); color:var(--slide-btn-text-color)"
+                class="custome-swiper-button-next tw-absolute tw-right-0 tw-top-1/2 tw-z-10 tw-mr-7 tw-cursor-pointer tw-shadow-3 tw-rounded-full tw-text-btn-bg-color tw-no-underline tw-h-12 tw-w-12 tw-justify-center tw-items-center tw-hidden {{if $setting.hover_transform }} lg:group-hover:tw-flex{{else}}lg:tw-flex{{/if}} tw-transform tw-transition-transform tw-duration-300 hover:tw-scale-110 slides-{{datas.id}}-arrow"
+            >
+                <svg class=" tw-transform tw-rotate-180 tw-fill-current" xmlns="http://www.w3.org/2000/svg" width="20px"
+                     height="20px" viewBox="0 0 20 20" style="transform:rotate(180deg);">
+                    <polygon
+                        points="13.5050253 1.50502525 14.4949747 2.49497475 6.989 10 14.4949747 17.5050253 13.5050253 18.4949747 5.01005051 10"
+                        fill="currentColor"></polygon>
+                </svg>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+
+    <script>
+        window.slideshow = {
+            id: '{{ datas.id }}',
+            setting: JSON.parse(decodeURIComponent('{{@ $setting | to_json | url_encode }}')),
+            slide_content: JSON.parse(decodeURIComponent('{{@  $slide_content | to_json | url_encode }}')),
+            globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        };
+    </script>
+</div>

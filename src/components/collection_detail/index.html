@@ -1,0 +1,104 @@
+{{set $globalConfig = globalConfig.settings}}
+{{set $seoInfo = seoInfo }}
+{{ set $if_can_buy = isCanBuy }}
+{{ set currency_code = currencyRate.Value }}
+
+<style>
+  body {
+    --color-button-bg: {{ $globalConfig.color_button_bg }};
+    --color-button-text: {{ $globalConfig.color_button_text }};
+  }
+</style>
+
+<div id="section-{{datas.id}}" class="page-section {{if isIE}}is-ie{{/if}}" data-section-id="{{datas.id}}" data-section-type="collection_detail" data-section-style="">
+
+    <div class="tw-py-10 lg:tw-py-15">
+
+        <div class="tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing tw-text-center tw-text-title-color type-heading-font-family tw-text-4.5 lg:tw-text-7 tw-tracking-normal tw-leading-none collection__title"></div>
+        <div class="tw-opacity-0 tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing tw-text-center tw-text-light-text-color type-heading-font-family tw-my-4 tw-text-sm tw-tracking-normal tw-leading-none collection_count">
+        </div>
+        <div class="tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing tw-flex" id="collection__wrapper">
+
+            {{if data.sidebar.side_menu_on }}
+                <div class="tw-mr-15 tw-flex-shrink-0 tw-hidden lg:tw-block" id="collection-filter__wrapper" style="width: 170px">
+                    <div class="tw-sticky tw-top-0 tw-transition-all tw-duration-75">
+
+                        {{if data.sidebar.menu_title }}
+                            <h4 class="tw-text-widget-font-size tw-tracking-widget-letter-spacing {{if $globalConfig.type_widget_text_uppercase_on}}tw-uppercase{{/if}} tw-leading-none tw-text-title-color type-heading-font-family tw-mb-5 lg:tw-mt-0">{{data.sidebar.menu_title}}</h4>
+                        {{/if}}
+                        <ul class="tw-m-0 tw-list-none tw-p-0 tw-mb-10" id="ur_categories"></ul>
+                    </div>
+                </div>
+            {{/if}}
+            <div class="tw-w-full">
+
+                <div id="collection__widget-wrapper">
+                    {{if data.setting.sort_on }}
+                    <div id="collection__widget-content" class="tw-bg-bg-color">
+                        <div id="collection__widget" class="tw-grid {{if data.setting.sort_on }}tw-grid-cols-2 {{else}}tw-grid-cols-1{{/if}} tw-gap-4 lg:tw-flex lg:tw-justify-between lg:tw-items-center md:tw-px-0 lg:tw-px-0 lg:tw-relative tw-pt-5 tw-leading-4 lg:tw-py-0 tw-sticky tw-bg-bg-color tw-box-border" style="display:flex;">
+                            <div class="tw-border tw-text-center lg:tw-text-right tw-border-solid tw-border-gray-350 tw-w-full lg:tw-w-auto lg:tw-border-none tw-flex tw-items-center tw-justify-center tw-ml-auto collection__sort-select tw-cursor-pointer collection-sort-switch tw-select-none tw-py-3 lg:tw-py-0 {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} tw-box-border tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}}">
+                                <span class="tw-leading-none">{{ "sort_by" | get_macro_value }}</span>&nbsp;&nbsp;
+                                <svg class="tw-transform" xmlns="http://www.w3.org/2000/svg" width="12px" height="12px" viewBox="0 0 12 12">
+                                    <polygon points="9.64644661 3.64644661 10.3535534 4.35355339 6 8.70710678 1.64644661 4.35355339 2.35355339 3.64644661 6 7.293" fill="currentColor"></polygon>
+                                </svg>
+                                <ul id="collection-sort__drawer" class="tw-text-left tw-hidden tw-whitespace-nowrap tw-bg-bg-color tw-list-none tw-z-50 tw-py-5 tw-pb-6.25 tw-px-5 lg:tw-px-7.5 lg:tw-py-7 lg:tw-pt-0 tw-shadow-3 tw-m-0 tw-top-0 tw-left-0 tw-right-0 lg:tw-right-0 lg:tw-left-auto lg:tw-top-full md:tw-fixed lg:tw-absolute lg:tw-mt-4 tw-normal-case {{if $globalConfig.general_style == 'round'}}lg:tw-rounded{{/if}}">
+                                    <div class="tw-flex tw-justify-between lg:tw-hidden">
+                                        <div class="{{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} tw-text-light-text-color lg:hover:tw-opacity-40 tw-text-btn-font-size tw-tracking-btn-letter-spacing">{{ "sort_by" | get_macro_value }}</div>
+                                        <div class="tw-cursor-pointer lg:hover:tw-opacity-40 tw-p-5 tw-pr-4 tw-absolute tw-right-0 tw-top-0 collection-sort-switch">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 16 16">
+                                                <path d="M9.08373973,8 L14.7840494,2.29705621 C15.0719835,2.00668579 15.0719835,1.53834033 14.7840494,1.24796991 L14.7500176,1.21817841 C14.4595331,0.928700933 13.9897734,0.928700933 13.6992889,1.21817841 L8.00110629,6.92750609 L2.30505063,1.21605044 C2.01481433,0.927983186 1.54668519,0.927983186 1.25644889,1.21605044 L1.2224172,1.24584194 C1.08024702,1.38371894 1,1.57335537 1,1.77144907 C1,1.96954277 1.08024702,2.15917921 1.2224172,2.29705621 L6.92272682,8 L1.2224172,13.7029438 C0.934483002,13.9933142 0.934483002,14.4616597 1.2224172,14.7520301 L1.25432191,14.7839496 C1.54455821,15.0720168 2.01268734,15.0720168 2.30292364,14.7839496 L8.00323328,9.08100577 L13.7035429,14.7839496 C13.9937792,15.0720168 14.4619083,15.0720168 14.7521446,14.7839496 L14.7819224,14.7520301 C15.0698566,14.4616597 15.0698566,13.9933142 14.7819224,13.7029438 L9.08161274,8 L9.08373973,8 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <li value="manual" class="tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-1 tw-list-none tw-tracking-normal tw-mt-6.25 lg:tw-mt-7 tw-cursor-pointer">{{ "sort_recommend" | get_macro_value }}</li>
+                                    <li value="price_asc" class="w-text-text-color tw-text-text-font-size type-text-font-family tw-leading-1 tw-list-none tw-tracking-normal tw-mt-6.25 lg:tw-mt-4 tw-cursor-pointer lg:hover:tw-opacity-50 tw-opacity-40">{{ "sort_price_low" | get_macro_value }}</li>
+                                    <li value="price_desc" class="tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-1 tw-list-none tw-tracking-normal tw-mt-6.25 lg:tw-mt-4 tw-cursor-pointer lg:hover:tw-opacity-50">{{ "sort_price_hight" | get_macro_value }}</li>
+                                    <li value="new" class="tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-1 tw-list-none tw-tracking-normal tw-mt-6.25 lg:tw-mt-4 tw-cursor-pointer lg:hover:tw-opacity-50">{{ "sort_new" | get_macro_value }}</li>
+                                </ul>
+                            </div>
+                            <div id="collection__mask" class="tw-hidden lg:tw-hidden tw-fixed tw-top-0 tw-right-0 tw-left-0 tw-bottom-0 tw-bg-black tw-opacity-30 tw-z-10"></div>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+
+                <div class="tw-grid md:tw-gap-x-px-15 lg:tw-gap-x-{{if data.setting.spacing == '40px' }}10{{else if data.setting.spacing == '30px'}}7.5{{else if data.setting.spacing == '20px'}}5{{else}}px-15{{/if}} tw-grid-cols-2 lg:tw-grid-cols-{{data.setting.columns}} tw-gap-y-7.5 lg:tw-gap-y-15 tw-pt-5 lg:tw-pt-7.5 empty:tw-hidden" id="collection_products" data-top-products-flag="enabled">
+                </div>
+                <div id="collection__none" class="tw-flex tw-items-center tw-mt-3 lg:tw-mt-7.5 tw-mb-10 lg:tw-mb-20 tw-rounded tw-h-12.5 tw-text-sm tw-px-4 lg:tw-px-7 tw-text-toast-text-error-color tw-bg-toast-bg-error-color tw-hidden">{{ "no_products" | get_macro_value }}</div>
+                <div class="tw-relative tw-mt-10 lg:tw-mt-15 tw-mx-auto common__load-more-loading empty:tw-hidden" id="collection_products_loading"></div>
+                <div id="search_end" class="tw-hidden tw-text-sm tw-tracking-normal tw-leading-none tw-text-center tw-pt-10 lg:tw-pt-15">{{ "search_end" | get_macro_value }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+window.RENDER_DATA = {
+  datas: JSON.parse(decodeURIComponent("{{@ datas | to_json | url_encode }}")),
+  categoryProducts: JSON.parse(decodeURIComponent("{{@ categoryProducts | to_json | url_encode }}")),
+  categories: JSON.parse(decodeURIComponent("{{@ categories | to_json | url_encode }}")),
+  currencyRate: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}")),
+  currency_code: '{{currencyRate.Value}}',
+  settings: JSON.parse(decodeURIComponent("{{@ $globalConfig | to_json | url_encode }}")),
+  siteID: '{{siteID}}',
+  lang: '{{lang}}',
+  fullDomain: '{{fullDomain}}',
+  seoInfo: JSON.parse(decodeURIComponent("{{@ $seoInfo | to_json | url_encode }}")),
+  ifCanbuy: '{{$if_can_buy}}'.toLowerCase() === 'true',
+  isIE: '{{ isIE }}'.toLowerCase() === 'true',
+ }
+
+window.macroValue = {
+  shop_add_to_cart: '{{ "shop_add_to_cart" | get_macro_value  }}',
+  shop_sold_out: '{{ "shop_sold_out" | get_macro_value  }}',
+  all_save: '{{ "all_save" | get_macro_value  }}',
+  all_quick_shop: '{{ "all_quick_shop" | get_macro_value  }}',
+  shop_product_off: '{{ "shop_product_off" | get_macro_value  }}',
+  view_more_products: '{{ "view_more_products" | get_macro_value  }}',
+  search_results_number: '{{ "search_results_number" | get_macro_value  }}',
+  shop_header_from: '{{ "shop_header_from" | get_macro_value  }}',
+ }
+
+ window.breakpoint = 960;
+</script>

@@ -1,0 +1,24 @@
+@media (min-width: 960px) {
+    .lg\:tw-grid {
+        display: -ms-grid;
+    }
+    .lg\:tw-grid-cols-2 {
+        -ms-grid-columns: (1fr)[2];
+    }
+
+    .lg\:tw-grid-cols-3 {
+        -ms-grid-columns: (1fr)[3];
+    }
+
+    .lg\:tw-grid-cols-4 {
+        -ms-grid-columns: (1fr)[4];
+    }
+
+    .lg\:tw-grid-cols-5 {
+        -ms-grid-columns: (1fr)[5];
+    }
+
+    .lg\:tw-grid-cols-6 {
+        -ms-grid-columns: (1fr)[6];
+    }
+}

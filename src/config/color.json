@@ -1,0 +1,327 @@
+{
+    "type": "object",
+    "properties": {
+        "setting": {
+            "type": "object",
+            "properties": {
+                "color_general_heading_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_general_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_general_light_text": {
+                    "type": "string",
+                    "default": "#666666",
+                    "ui": {
+                        "label": "浅色文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_general_light_border": {
+                    "type": "string",
+                    "default": "#e5e5e5",
+                    "ui": {
+                        "label": "浅色边框",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_general_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "常规设置",
+                "showLegend": false
+            }
+        },
+        "header": {
+            "type": "object",
+            "properties": {
+                "color_header_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_header_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_header_border": {
+                    "type": "string",
+                    "default": "#e5e5e5",
+                    "ui": {
+                        "label": "分隔线",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_header_cart_tip": {
+                    "type": "string",
+                    "default": "#E35C58",
+                    "ui": {
+                        "label": "购物袋提示",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "头部",
+                "showLegend": false
+            }
+        },
+        "header_menu": {
+            "type": "object",
+            "properties": {
+                "color_header_menu_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_header_menu_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_header_menu_border": {
+                    "type": "string",
+                    "default": "#E5E5E5",
+                    "ui": {
+                        "label": "分隔线",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "头部菜单",
+                "showLegend": false
+            }
+        },
+        "footer_tool": {
+            "type": "object",
+            "properties": {
+                "color_footer_widget_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_widget_title_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_widget_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_widget_border": {
+                    "type": "string",
+                    "default": "#E5E5E5",
+                    "ui": {
+                        "label": "分隔线",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "页尾小工具",
+                "showLegend": false
+            }
+        },
+        "subscription": {
+            "type": "object",
+            "properties": {
+                "color_footer_newsletter_border": {
+                    "type": "string",
+                    "default": "#dddddd",
+                    "ui": {
+                        "label": "边框",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_newsletter_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文字",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_newsletter_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "页尾订阅框",
+                "showLegend": false
+            }
+        },
+        "footer": {
+            "type": "object",
+            "properties": {
+                "color_footer_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_footer_border": {
+                    "type": "string",
+                    "default": "#E5E5E5",
+                    "ui": {
+                        "label": "分隔线",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "页尾",
+                "showLegend": false
+            }
+        },
+        "discount_tag": {
+            "type": "object",
+            "properties": {
+                "color_label_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_label_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "文本",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "折扣标签",
+                "showLegend": false
+            }
+        },
+        "price": {
+            "type": "object",
+            "properties": {
+                "color_compare_at_price_text": {
+                    "type": "string",
+                    "default": "#999999",
+                    "ui": {
+                        "label": "原价",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_price_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "售价",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "价格",
+                "showLegend": false
+            }
+        },
+        "button": {
+            "type": "object",
+            "properties": {
+                "color_button_bg": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_button_text": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "文字",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "按钮",
+                "showLegend": false
+            }
+        },
+        "star_rating": {
+            "type": "object",
+            "properties": {
+                "color_review": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "颜色",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "评论星级",
+                "showLegend": false
+            }
+        }
+    }
+}

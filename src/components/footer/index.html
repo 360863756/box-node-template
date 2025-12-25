@@ -1,0 +1,309 @@
+<!-- START 页脚 -->
+{{set $globalConfig = globalConfig.settings}}
+<div
+    id="section-footer"
+    class="page-section"
+    data-section-id="footer"
+    data-section-type="footer"
+    data-section-style=""
+>
+    <script>
+        window.buildFooterList = (index, arr, selector) => {
+            if(!arr.Code.length) return;
+            var menus = arr ? JSON.parse(arr.Code) : [];
+
+            var list = menus.length > 0 ? arrToTree1(menus) : menus;
+            var _html = "";
+            for(var i = 0; i < list.length; i++){
+                var item = list[i];
+                _html += '<a class="tw-text-current tw-no-underline tw-block tw-mb-4 last:tw-mb-0 tw-cursor-pointer" href="'+item.URL+'" data-track-event="jumpAddress" data-track-href="'+item.URL+'" style="color: {{ $globalConfig.color_footer_widget_text }};">';
+                _html += item.Title;
+                _html += '</a>';
+            }
+            const target = document.createElement('template')
+
+            target.innerHTML = _html
+            document.querySelector(selector + index).appendChild(target.content.cloneNode(true));
+            function arrToTree1(list) {
+                var map = {};
+                var node;
+                var tree = [];
+                for (let i = 0; i < list.length; i++) {
+                    list[i].children = [];
+                    map[list[i].ID] = list[i];
+                }
+                for (let i = 0; i < list.length; i += 1) {
+                    node = list[i];
+                    if (node.ParentID !== 1) {
+                        map[node.ParentID].children.push(node);
+                    } else {
+                        tree.push(node);
+                    }
+                }
+                return tree;
+            }
+        };
+    </script>
+    <footer
+        id="section_footer"
+        data-section-id="footer">
+
+        <div
+            class="footer-widget tw-border-solid tw-border-0 tw-border-t"
+            style=
+                "border-color: {{ $globalConfig.color_footer_widget_border }};
+                background-color: {{ $globalConfig.color_footer_widget_bg }};"
+        >
+            <div
+                class="tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing tw-py-6 lg:tw-py-20 tw-mt-4 lg:tw-mt-0">
+
+                <div
+                    id="pc-footer"
+                    class="footer-content footer-content-{{ data.tools_settings.length }} tw-flex tw-flex-col lg:tw-flex-row tw-flex-wrap lg:tw--ml-10 lg:tw--mb-10">
+                    {{each data.tools_settings}}
+
+                    {{ if $value.value === "menu" }}
+                    <!--  menu -->
+                    <div
+                        class="menu-div-{{$index}} footer__item tw-text-center lg:tw-text-left tw-pb-1 lg:tw-pb-10 tw-box-border lg:tw-pl-10"
+                        style="flex:0 0 {{$value.data.col_width}}%;">
+                        {{ if $value.data.title }}
+                        <p
+                            class="font-title tw-mb-5 tw-mt-0 tw-text-light-text-color tw-hidden lg:tw-block tw-leading-none tw-text-widget-font-size tw-tracking-widget-letter-spacing type-heading-font-family {{if $globalConfig.type_footer_text_uppercase_on }} tw-uppercase {{/if}}"
+                            style="color: {{ $globalConfig.color_footer_widget_title_text }};">
+                            {{@ $value.data.title}}
+                        </p>
+                        <button type="button"
+                                class="tw-flex tw-items-center collapsible-trigger tw-pr-2 tw-pl-0 tw-outline-none tw-bg-transparent tw-border-none tw-text-left tw-relative tw-py-3 tw-text-light-text-color lg:tw-hidden tw-w-full tw-leading-none tw-text-widget-font-size tw-tracking-widget-letter-spacing type-heading-font-family {{if $globalConfig.type_footer_text_uppercase_on }} tw-uppercase {{/if}}"
+                                style="color: {{ $globalConfig.color_footer_widget_title_text }};">
+                            {{$value.data.title }}
+                            <svg class="tw-absolute tw-right-0 tw-transform tw--rotate-90"
+                                 xmlns="http://www.w3.org/2000/svg" width="12px" height="12px" viewBox="0 0 12 12">
+                                <polygon
+                                    points="9.64644661 3.64644661 10.3535534 4.35355339 6 8.70710678 1.64644661 4.35355339 2.35355339 3.64644661 6 7.293"
+                                    fill="currentColor">
+                                </polygon>
+                            </svg>
+                        </button>
+                        {{ /if }}
+                        <div
+                            class="menu-items-{{$index}} collapsible-content tw-text-left tw-hidden lg:tw-block tw-leading-tight tw-my-2 lg:tw-my-0 lg:tw-text-text-font-size">
+                            <script>
+                                window.buildFooterList(Number('{{$index}}'),
+                                    JSON.parse(decodeURIComponent('{{@ $value.data.menu | to_json | url_encode}}')), "#pc-footer .menu-items-")
+                            </script>
+                        </div>
+                    </div>
+
+                    {{else if $value.value === "info" }}
+                    <!--  info -->
+                    <div
+                        class="footer__item tw-text-center lg:tw-text-left tw-pb-1 lg:tw-pb-10 tw-box-border lg:tw-pl-10"
+                        style="flex:0 0 {{$value.data.col_width}}%">
+                        {{ if $value.data.title }}
+                        <p class="font-title tw-mb-5 tw-mt-0 tw-text-light-text-color tw-hidden lg:tw-block tw-leading-none tw-text-widget-font-size tw-tracking-widget-letter-spacing type-heading-font-family {{if $globalConfig.type_footer_text_uppercase_on }} tw-uppercase {{/if}}"
+                           style="color: {{ $globalConfig.color_footer_widget_title_text }};">
+                            {{@ $value.data.title}}
+                        </p>
+                        <button type="button"
+                                class="tw-flex tw-items-center collapsible-trigger tw-pr-2 tw-pl-0 tw-outline-none tw-bg-transparent tw-border-none tw-text-left tw-relative tw-py-3 tw-text-light-text-color lg:tw-hidden tw-w-full tw-leading-none tw-text-widget-font-size tw-tracking-widget-letter-spacing type-heading-font-family {{if $globalConfig.type_footer_text_uppercase_on }} tw-uppercase {{/if}}"
+                                style="color: {{ $globalConfig.color_footer_widget_title_text }};">
+                            {{ $value.data.title }}
+                            <svg class="tw-absolute tw-right-0 tw-transform tw--rotate-90"
+                                 xmlns="http://www.w3.org/2000/svg" width="12px" height="12px" viewBox="0 0 12 12">
+                                <polygon
+                                    points="9.64644661 3.64644661 10.3535534 4.35355339 6 8.70710678 1.64644661 4.35355339 2.35355339 3.64644661 6 7.293"
+                                    fill="currentColor">
+                                </polygon>
+
+                            </svg>
+                        </button>
+                        {{ /if }}
+                        <div class="collapsible-content tw-text-left tw-hidden lg:tw-block tw-my-2 lg:tw-my-0">
+                            {{ if $value.data.content }}
+                            <div class="dj-mce-view lg:tw-text-text-font-size"
+                                 style="color: {{ $globalConfig.color_footer_widget_text }};">
+                                {{@ $value.data.content }}
+                            </div>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                    {{else if $value.value === "subscribe" }}
+                    <!--  subscribe -->
+                    <div
+                        class="footer__item tw-text-center lg:tw-text-left tw-pb-5 lg:tw-pb-10 tw-box-border lg:tw-pl-10 tw-order-first lg:tw-order-none"
+                        style="flex:0 0 {{$value.data.col_width}}%;">
+                        <div id="footer-newsletter" class="footer-newsletter">
+                            <h5 class="newsletter_title tw-text-base tw-mb-3 tw-mt-0 tw-leading-tight type-heading-font-family"
+                                style="color: {{ $globalConfig.color_footer_widget_text }};">
+                                {{@ $value.data.title }}
+                            </h5>
+                            <div class="newsletter_sub_title tw-leading-5 lg:tw-text-text-font-size"
+                                 style="color: {{ $globalConfig.color_footer_widget_text }};">
+                                {{@ $value.data.sub_title}}
+                            </div>
+                            <div
+                                class="footer-newsletter__input-wrap tw-relative tw-flex tw-items-center tw-border-solid tw-border tw-px-4 tw-mt-4 {{ if  $globalConfig.general_style === 'round ' }}tw-rounded{{/if}} "
+                                style="border-color: {{ $globalConfig.color_footer_newsletter_border }};
+                                        background-color: {{ $globalConfig.color_footer_newsletter_bg }};">
+                                <input id="input_email_footer_newsletter" type="email" placeholder="EMAIL"
+                                       class="tw-h-9 tw-pr-4 tw-outline-none tw-border-none tw-flex-grow tw-bg-transparent lg:tw-text-text-font-size footer-newsletter__input"
+                                       style="
+                                        color: {{ $globalConfig.color_footer_newsletter_text }};
+                                        min-width: 6rem;
+                                        line-height: {{ $globalConfig.type_text_line_height }};">
+                                <div id="submit_footer_newsletter"
+                                     style="color: {{ $globalConfig.color_footer_newsletter_text }};"
+                                     class="tw-cursor-pointer tw-text-right tw-flex-shrink-0 tw-text-base type-heading-font-family">
+                                    {{ get_macro_value("all_subscribe") }}
+                                </div>
+                                <div class=" {{ if  $globalConfig.general_style === 'round ' }} tw-rounded{{/if}} tw-text-text-font-size type-text-font-family tw-hidden tw-w-full
+                            tw-box-border tw-text-base tw-text-center tw-leading-4 tw-py-3 tw-px-2 tw-mt-1 tw-shadow-3
+                            tw-absolute tw-inset-x-0 tw-top-full tw-text-toast-text-error-color
+                            tw-bg-toast-bg-error-color invalid-feedback">
+                                </div>
+                                <div class=" {{ if  $globalConfig.general_style === 'round ' }} tw-rounded{{/if}} tw-text-text-font-size
+                            type-text-font-family tw-hidden tw-w-full
+                            tw-box-border tw-text-base tw-text-left lg:tw-text-center tw-leading-4 tw-py-3 tw-px-2 tw-mt-1
+                            tw-bg-white tw-shadow-3 tw-absolute tw-inset-x-0 tw-top-full tw-text-toast-text-success-color
+                            tw-bg-toast-bg-success-color valid-feedback ">
+                                </div>
+                            </div>
+
+                            <div id="footer-social" class="footer-social">
+                                {{set $facebook_url = $value.data.facebook_url }}
+                                {{set $twitter_url = $value.data.twitter_url }}
+                                {{set $instagram_url = $value.data.instagram_url }}
+                                {{set $pinterest_url = $value.data.pinterest_url }}
+                                {{set $youtube_url = $value.data.youtube_url }}
+
+                                {{set $icon_placeholder = true }}
+
+                                {{if $facebook_url || $twitter_url || $instagram_url || $pinterest_url || $youtube_url}}
+                                {{set $icon_placeholder = false }}
+                                {{/if}}
+                                <div
+                                    class="footer-social-icons tw-flex tw-mt-4 tw-justify-center lg:tw-justify-start {{ if $icon_placeholder }} tw-pb-2 {{/if}}">
+                                    {{if $facebook_url }}
+                                    <a class="tw-h-8 tw-w-8 tw-flex tw-justify-center tw-items-center tw-mr-4 tw-no-underline tw-leading-none tw-rounded footer-social-icon"
+                                       href="{{ $facebook_url }}" target="_blank" data-track-href="{{ $facebook_url }}"
+                                       data-track-event="jumpAddress">
+                                        <svg class="" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                d="M10,2 C14.418278,2 18,5.5941815 18,10.0278291 C18,14.1399434 14.9189418,17.5299347 10.9470097,18 L10.9468271,11.533047 L12.7491154,11.533047 L13,9.27438554 L10.9467445,9.27438554 L10.9467445,8.2602245 C10.9467445,7.93758241 10.9695447,7.70707609 11.060828,7.59182293 C11.1749115,7.38443401 11.402996,7.29221479 11.7679641,7.29221479 L12.9771998,7.29221479 L12.9771998,5.03346984 L10.9467445,5.03346984 L10.9468271,5.0104359 C10.5360934,5.0104359 10.1483251,5.05658724 9.69199102,5.24094222 C8.75660531,5.63276958 8.30035384,6.50864353 8.30035384,7.91454847 L8.30035384,9.27438554 L7,9.27438554 L7,11.533047 L8.30035384,11.533047 L8.3004599,17.874131 C4.69858316,17.0922006 2,13.876255 2,10.0278291 C2,5.5941815 5.581722,2 10,2 Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    {{/if}}
+                                    {{ if $twitter_url }}
+                                    <a class="tw-h-8 tw-w-8 tw-flex tw-justify-center tw-items-center tw-mr-4 tw-no-underline tw-leading-none tw-rounded footer-social-icon"
+                                       href="{{ $twitter_url }}" target="_blank" data-track-href="{{ $twitter_url }}"
+                                       data-track-event="jumpAddress">
+                                        <svg class="" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                d="M17.4228296,6.36579146 C17.4228296,12.4196387 13.2122186,16.7789553 7.0192926,16.9702732 C4.40032154,17.1615912 2.60610932,16.4099849 1,15.2757426 C2.79421222,15.4670606 5.21061093,14.9067723 6.39710611,13.7588644 C4.60289389,13.7588644 3.59003215,12.8022746 2.99678457,11.5040455 L4.60289389,11.5040455 C2.99678457,10.9300916 1.78135048,9.79584935 1.78135048,7.91000079 C2.17202572,8.10131876 2.57717042,8.27897116 3.38745981,8.27897116 C1.98392283,7.52736485 1.18810289,5.06756238 2.18649518,3.55068419 C3.9807074,5.43653275 6.18006431,7.14472891 9.81189711,7.32238131 C8.79903537,3.55068419 14.022508,1.63750449 16.221865,4.11097253 C17.2347267,3.91965456 17.8279743,3.55068419 18.6093248,3.15438268 C18.4067524,4.11097253 17.8135048,4.67126087 17.0032154,5.04023124 C17.7990354,5.04023124 18.4067524,4.84891327 19,4.4799429 C18.8118971,5.23154921 18.0160772,5.99682109 17.4228296,6.36579146 L17.4228296,6.36579146 Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    {{/if}}
+                                    {{ if $instagram_url }}
+                                    <a class="tw-h-8 tw-w-8 tw-flex tw-justify-center tw-items-center tw-mr-4 tw-no-underline tw-leading-none tw-rounded footer-social-icon"
+                                       href="{{ $instagram_url }}" target="_blank"
+                                       data-track-href="{{ $instagram_url }}" data-track-event="jumpAddress">
+                                        <svg class="" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                d="M13.5555556,2 L6.44444444,2 C3.98984555,2 2,3.98984555 2,6.44444444 L2,13.5555556 C2,16.0101544 3.98984555,18 6.44444444,18 L13.5555556,18 C16.0101544,18 18,16.0101544 18,13.5555556 L18,6.44444444 C18,3.98984555 16.0101544,2 13.5555556,2 Z M16.4444444,13.5555556 C16.439564,15.1490189 15.1490189,16.439564 13.5555556,16.4444444 L6.44444444,16.4444444 C4.85098111,16.439564 3.56043604,15.1490189 3.55555556,13.5555556 L3.55555556,6.44444444 C3.56043604,4.85098111 4.85098111,3.56043604 6.44444444,3.55555556 L13.5555556,3.55555556 C15.1490189,3.56043604 16.439564,4.85098111 16.4444444,6.44444444 L16.4444444,13.5555556 Z M15.1111111,5.77777777 C15.1111111,6.13729977 14.8945403,6.46142093 14.5623853,6.59900405 C14.2302303,6.73658716 13.8479033,6.6605376 13.5936828,6.40631716 C13.3394624,6.15209671 13.2634128,5.76976975 13.400996,5.43761473 C13.5385791,5.10545971 13.8627002,4.8888889 14.2222222,4.8888889 C14.713142,4.8888889 15.1111111,5.28685801 15.1111111,5.77777777 Z M10,5.99999007 C7.790861,5.99999007 6,7.790861 6,9.99999007 C6,12.209139 7.790861,13.9999901 10,13.9999901 C12.209139,13.9999901 14,12.209139 14,9.99999007 C14.002367,8.93841018 13.5816998,7.91961868 12.8310405,7.16895946 C12.0803813,6.41830023 11.0615898,5.99763301 10,5.99999007 Z M10,12.4444444 C8.64997062,12.4444444 7.55555556,11.3500294 7.55555556,10 C7.55555556,8.64997062 8.64997062,7.55555556 10,7.55555556 C11.3500294,7.55555556 12.4444444,8.64997062 12.4444444,10 C12.4444444,11.3500294 11.3500294,12.4444444 10,12.4444444 L10,12.4444444 Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    {{/if}}
+                                    {{ if $pinterest_url }}
+                                    <a class="tw-h-8 tw-w-8 tw-flex tw-justify-center tw-items-center tw-mr-4 tw-no-underline tw-leading-none tw-rounded footer-social-icon"
+                                       href="{{ $pinterest_url }}" target="_blank"
+                                       data-track-href="{{ $pinterest_url }}" data-track-event="jumpAddress">
+                                        <svg class="" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                d="M10.7720351,13.5608462 C10.1791367,13.5794703 9.61676647,13.2983812 9.2760611,12.8128113 L8.86959548,14.3576494 C8.6757707,14.9603398 8.40236161,15.5345181 8.05676023,16.0648243 C8.02805611,16.1519926 7.79035916,16.3248893 7.79035916,16.3248893 C7.70875884,16.1932728 7.65432662,16.0466802 7.63042252,15.8936556 C7.54440618,15.2738771 7.55199021,14.6447866 7.65279061,14.0272161 C7.77115908,13.5191821 8.41522566,10.7951712 8.41522566,10.7951712 C8.28312913,10.49037 8.21679287,10.1610886 8.22082488,9.82883132 C8.22082488,8.9255637 8.74556298,8.248857 9.39682959,8.248857 C9.84803139,8.24213697 10.2193609,8.60233041 10.2263689,9.05362821 C10.2270409,9.09078036 10.2252169,9.12793251 10.2208009,9.16479666 C10.1035844,9.9010236 9.92348769,10.6258265 9.68243073,11.3311413 C9.55455822,11.8366793 9.86070344,12.3500894 10.3660495,12.4778659 C10.4563858,12.500714 10.5495062,12.510122 10.6423386,12.50561 C11.7976072,12.50561 12.6871467,11.2871731 12.6871467,9.52806211 C12.7298669,8.11109644 11.6160705,6.92789171 10.1992008,6.88478754 C10.1219205,6.88209953 10.0445442,6.88315553 9.96716787,6.88805155 C8.41388166,6.82161929 7.1007884,8.02709611 7.03435614,9.58047832 L7.03435614,9.58086232 C7.03282013,9.62348649 7.03205213,9.66611066 7.03205213,9.70883084 C7.03109212,10.242977 7.1990928,10.7637791 7.51205405,11.1968368 C7.55851823,11.246853 7.5759903,11.3172213 7.55842223,11.3831735 C7.50955804,11.5871743 7.39838959,12.0344401 7.37678951,12.1231445 C7.34798939,12.245641 7.28405314,12.2705051 7.15915664,12.2128089 C6.31012924,11.6597506 5.81006324,10.7048348 5.83915136,9.69203077 C5.83915136,7.64242257 7.33042132,5.75678303 10.1368005,5.75678303 C12.243145,5.6507986 14.0368161,7.27205309 14.1431846,9.37839751 C14.1459686,9.4248617 14.1475046,9.47094188 14.1480064,9.51683007 C14.1544166,11.755175 12.740043,13.5608462 10.7720351,13.5608462 M10,2 C5.58167833,2 2,5.58167833 2,10 C2,14.4183217 5.58167833,18 10,18 C14.4182257,18 18,14.4183217 18,10 C18,5.58167833 14.4182257,2 10,2"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    {{/if}}
+                                    {{ if $youtube_url }}
+                                    <a class="tw-h-8 tw-w-8 tw-flex tw-justify-center tw-items-center tw-mr-4 tw-no-underline tw-leading-none tw-rounded footer-social-icon"
+                                       href="{{ $youtube_url }}" target="_blank" data-track-href="{{ $youtube_url }}"
+                                       data-track-event="jumpAddress">
+                                        <svg class="" xmlns="http://www.w3.org/2000/svg" width="20px" height="20px"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                d="M9.37731181,3.5 L10.6232621,3.5 C12.127622,3.51296255 15.9168195,3.57629386 17.0333165,3.88571257 C17.8078132,4.09981459 18.417799,4.73070592 18.6248303,5.53176787 C18.9491034,6.78346733 18.9938307,9.20745539 19,9.85232821 L19,10.1826596 C18.9934276,10.8403523 18.9476622,13.2483801 18.6248303,14.4945164 C18.417799,15.2955784 17.8078132,15.9001854 17.0333165,16.1142874 C15.9167933,16.4237061 12.1276112,16.4870375 10.6232589,16.5 L9.37731181,16.5 C7.87295943,16.4870375 4.08377741,16.4237061 2.96725412,16.1142874 C2.19275742,15.9001854 1.58277164,15.2955784 1.37574037,14.4945164 C1.03849635,13.192749 1.00360903,10.6230342 1,10.1053 L1.01048981,9.28898512 C1.0350845,8.30069107 1.11514271,6.53767907 1.37574037,5.53176787 C1.58277164,4.73070592 2.19275742,4.09984846 2.96725412,3.88571257 C4.08377741,3.57629386 7.87295943,3.51296255 9.37731181,3.5 L9.37731181,3.5 Z M9.00020736,7.49871694 L9.00020736,12.9996585 L13.7051009,10.2492555 L9.00020736,7.49871694 Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </a>
+                                    {{/if}}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {{else if $value.value === "placeholder" }}
+                    <!--  placeholder -->
+                    <div class="tw-hidden lg:tw-block" style="padding-right: {{$value.data.col_width}}%;"></div>
+                    {{/if}}
+
+                    {{/each}}
+
+                </div>
+
+            </div>
+        </div>
+        {{set $layout = data.copyright_settings.layout}}
+        <div
+            class="tw-text-footer-font-size tw-tracking-footer-letter-spacing {{if  $globalConfig.type_footer_same_with === 'heading' }}type-heading-font-family{{else}}type-text-font-family{{/if}} {{ if $globalConfig.type_footer_text_uppercase_on }}tw-uppercase{{/if}}
+        tw-leading-none tw-text-center tw-border-solid tw-border-0 tw-border-t footer-copyright "
+            style="
+            border-color: {{ $globalConfig.color_footer_border }};
+            background-color: {{ $globalConfig.color_footer_bg }};
+            color: {{ $globalConfig.color_footer_text }};">
+            <div
+                class="tw-py-5 tw-flex tw-items-center tw-flex-col {{ if  $layout === 'between' }} lg:tw-flex-row tw-justify-between {{/if}} tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing footer-copyright-inner">
+
+                <div
+                    class="{{ if  $layout === 'between' }} lg:tw-mr-6 {{else}} tw-order-last {{if  data.copyright_settings.pay_icon_src.image }} tw-mt-3 {{/if}} {{/if}} footer-copyright-content">
+                    {{if data.copyright_settings.copyright }}
+                    {{@data.copyright_settings.copyright}}
+                    {{else}}
+                    {{/if}}
+                </div>
+
+                {{if data.copyright_settings.pay_icon_src.image }}
+                <div class="{{ if  $layout === 'between' }} md:tw-mt-3 {{/if}} footer-copyright-icon">
+                    <div
+                        style="width:{{if data.copyright_settings.pay_icon_width}}{{data.copyright_settings.pay_icon_width}}{{else}}115{{/if}}px;">
+                        <img
+                            src="{{data.copyright_settings.pay_icon_src.image}}"
+                            class="tw-w-full tw-h-full tw-inset-0 imglazy lazyautosizes lazyloaded"
+                            data-sizes="auto"
+                            alt=""
+                            sizes="394px">
+                    </div>
+                </div>
+                {{/if}}
+
+            </div>
+        </div>
+    </footer>
+</div>
+<script>
+    window.footerSetting = {
+        data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+        globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+    };
+</script>
+
+<!-- END 页脚 -->

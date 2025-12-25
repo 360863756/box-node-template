@@ -1,0 +1,244 @@
+{
+    "type": "object",
+    "properties": {
+        "setting": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "default": "full",
+                    "ui": {
+                        "label": "类型",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "label": "固定高度",
+                                    "value": "fixed"
+                                },
+                                {
+                                    "label": "自动高度",
+                                    "value": "full"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "pc_image_height": {
+                    "type": "number",
+                    "default": 500,
+                    "ui": {
+                        "label": "PC端高度",
+                        "widget": "input-number",
+                        "hidden": "dx: {{$root.setting.type}}  !== 'fixed' ",
+                        "widgetConfig": {
+                            "placeholder": "请输入PC端高度"
+                        }
+                    }
+                },
+                "mobile_image_height": {
+                    "type": "number",
+                    "default": 300,
+                    "ui": {
+                        "label": "移动端高度",
+                        "widget": "input-number",
+                        "hidden": "dx: {{$root.setting.type}}  !== 'fixed' ",
+                        "widgetConfig": {
+                            "placeholder": "请输入移动端高度"
+                        }
+                    }
+                },
+                "bg_src": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "PC端背景图",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "PC端背景图"
+                        }
+                    }
+                },
+                "mobile_bg_src": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "移动端背景图",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "移动端背景图"
+                        }
+                    }
+                },
+                "overlay_opacity": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "widget": "slider",
+                        "widgetConfig": {
+                            "max": 100,
+                            "min": 0,
+                            "step": 1,
+                            "unit": "%"
+                        },
+                        "label": "图片蒙层透明度"
+                    }
+                },
+                "max_container_width": {
+                    "type": "number",
+                    "default": 600,
+                    "ui": {
+                        "label": "最大容器宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "type": "number",
+                            "placeholder": "请请输入最大内容宽度",
+                            "info": "最大内容宽度单位为px"
+                        }
+                    }
+                },
+                "title": {
+                    "type": "string",
+                    "default": "Cashmere, at cost.",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "placeholder": "请输入标题",
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "sub_title": {
+                    "type": "string",
+                    "default": "Winter collection",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "placeholder": "请输入副标题"
+                        }
+                    }
+                },
+                "description": {
+                    "type": "string",
+                    "default": "Shop hundreds of luxury goods from the same manufacturers as leading brands for up to 80% less. Savings guaranteed.",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "textarea",
+                        "widgetConfig": {
+                            "placeholder": "请输入描述",
+                            "rows": 4
+                        }
+                    }
+                },
+                "btn_title": {
+                    "type": "string",
+                    "default": "Shop now",
+                    "ui": {
+                        "label": "按钮名称",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "placeholder": "请输入按钮名称"
+                        }
+                    }
+                },
+                "btn_src": {
+                    "type": "object",
+                    "default": {
+                        "link": "",
+                        "param": ""
+                    },
+                    "ui": {
+                        "label": "按钮链接",
+                        "widget": "widget-link"
+                    }
+                },
+                "title_uppercase_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启标题全大写",
+                        "widget": "switch"
+                    }
+                },
+                "sub_title_uppercase_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启副标题全大写",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "设置",
+                "showLegend": false
+            }
+        },
+        "color": {
+            "type": "object",
+            "properties": {
+                "title_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "sub_title_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "description_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "描述",
+                        "widget": "color-picker"
+                    }
+                },
+                "btn_bg_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "btn_border_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮边框",
+                        "widget": "color-picker"
+                    }
+                },
+                "btn_text_color": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "按钮文字",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "颜色",
+                "showLegend": false
+            }
+        }
+    }
+}

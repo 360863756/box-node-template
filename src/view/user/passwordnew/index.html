@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+    <div class="container qor-auth qor-auth-light" style="padding: 50px 32px;">
+      <div class="qor-auth-box" style="text-align: center;">
+          <h1 class="custom-font-authpasswordnew-one" style="font-family: menufont;letter-spacing: 1px">
+              {{@ "forget_psw_title" | get_macro_value }}
+          </h1>
+          <h2 class="custom-font-authpasswordnew-one">{{@  "forget_psw_text" | get_macro_value }}</h2>
+          <form method="POST" id="email_sub" onsubmit="return false;">
+              <ul class="auth-form">
+                  <li>
+                      <label class="custom-font-authpasswordnew-one" for="email">{{ "contact_us_form_Email" | get_macro_value }}</label>
+                      <input class="custom-font-authpasswordnew-two" name="email" id="email" type="email" placeholder='{{ "contact_us_form_Email" | get_macro_value }}' />
+                  </li>
+                  <li>
+                      <button style="background-color:[[themeColor]]; font-family: menufont" id="email_sub-btn" type="submit"
+                          class="button button__primary custom-font-authpasswordnew-one">
+                          {{@  "all_continue" | get_macro_value }}
+                      </button>
+                  </li>
+              </ul>
+          </form>
+      </div>
+  </div>
+
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+</div>
+</body>
+</html>

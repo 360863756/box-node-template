@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+</head>
+
+{{if combination}}
+<div class="product-info__combo">
+    <div class="tw-text-sm tw-uppercase tw-text-title-color type-heading-font-family product-info__variants_title">
+        {{combination.variant_name}}
+    </div>
+    <div class="tw-flex tw-flex-wrap tw--mr-2.5 product-info__variants_value-wrapper">
+        {{each combination.products}}
+        <a href='/combination/{{combination.slug}}?combination_id={{combination.id}}&product_id={{$value.unique_id}}'
+            class="tw-relative tw-no-underline tw-mt-4 tw-mr-3 tw-flex tw-items-center tw-break-words tw-min-w-10 tw-text-sm btn product-info__variants_value tw-px-4 tw-py-2 tw-min-w-13 tw-text-center  tw-box-border tw-border tw-border-solid tw-border-light-border-color tw-rounded product-info__label options_label"
+            data-productID={{$value.unique_id}}>
+            {{$value.name}}
+        </a>
+        {{/each}}
+    </div>
+</div>
+{{else}}
+<script>
+    window.location.href = '/'
+</script>
+{{/if}}
+</html>

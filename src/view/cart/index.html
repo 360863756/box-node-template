@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,  maximum-scale=1, user-scalable=no">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+    {{set $globalConfig = globalConfig.settings}}
+</head>
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+    <div id="section-cart" class="page-section">
+        <div id="cart" class="cart container">
+
+            <div class="col-12 row_col">
+                <div class="no-cart text-center d-none">
+                    <div class="dj_skin_title_font no-cart__title">{{ get_macro_value("your_bag") }}</div>
+                    <div class="no-cart__msg">{{ get_macro_value("cart_empty") }}</div>
+                    <a class="no-cart__continue btn btn-primary" href="/">{{ get_macro_value("continue_shopping") }}</a>
+                </div>
+
+                <div class="cart-items d-none">
+                    <div class="cart__title dj_skin_title_font text-center">{{ get_macro_value("your_bag") }}</div>
+                    <div class="cart__discount-container"></div>
+                    <div class="cart__item cart__header dj_skin_title_font">
+                        <div class="cart__header-checkbox-wrap only_one_item">
+                            <div
+                                class="cart__checkbox cart__checkbox_checked cart__checkbox_disabled cart__checkbox_hide cart__checkbox_total d-none ">
+                                <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M13.695 0H2.282A2.29 2.29 0 000 2.282v11.413a2.29 2.29 0 002.282 2.283h11.413a2.29 2.29 0 002.283-2.283V2.282A2.29 2.29 0 0013.695 0zm-3.31 7.532c-1.94 2.854-3.652 6.163-3.652 6.163l-4.45-5.021 1.14-1.256 2.74 2.625s1.37-2.282 3.195-4.222c1.826-1.94 3.995-3.538 3.995-3.538l.342 1.14s-1.826 1.941-3.31 4.11z"
+                                        fill="#000" fill-rule="nonzero" />
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="cart__img">{{ get_macro_value("shop_details_one") }}</span>
+                        <div class="cart__detail">
+                            <span class="cart__content"></span>
+                            <span class="cart__price text-center">{{ get_macro_value("price") }}</span>
+                            <span class="cart__qty text-center">{{ get_macro_value("quantity") }}</span>
+                            <span class="cart__remove text-center">{{ get_macro_value("cart_remove") }}</span>
+                            <span class="cart__total cart__total_header">{{ get_macro_value("checkout_total") }}</span>
+                        </div>
+                    </div>
+                    <form id="cart_form" action="/cart" method="post" onsubmit="return false">
+                        <ul id="products-ul" style="padding:0">
+                        </ul>
+                    </form>
+
+                    <div style="display: none;"
+                         class="tw-flex cart_loading_mask tw-items-center tw-justify-center tw-bg-white tw-bg-opacity-30 tw-absolute tw-w-full tw-h-full tw-top-0 tw-left-0 tw-z-10">
+                        <div class="spinner tw-my-0 tw-mx-auto tw-w-16 tw-text-center">
+                            <div
+                                class="bounce1 tw-w-2 tw-h-2 lg:tw-w-3 lg:tw-h-3 tw-bg-text-color tw-rounded-full tw-inline-block"></div>
+                            <div
+                                class="bounce2 tw-w-2 tw-h-2 lg:tw-w-3 lg:tw-h-3 tw-bg-text-color tw-rounded-full tw-inline-block"></div>
+                            <div
+                                class="bounce3 tw-w-2 tw-h-2 lg:tw-w-3 lg:tw-h-3 tw-bg-text-color tw-rounded-full tw-inline-block"></div>
+                        </div>
+                    </div>
+
+                    <div class="cart__submit">
+                        <div class="cart__checkout_wrapper">
+                            <div class="cart__total-price-wrapper">
+                                <div class="cart__sub-total">{{ get_macro_value("checkout_subtotal") }}</div>
+                                <div class="cart__total-price dj_skin_product_detail_price money subtotal_money"></div>
+                            </div>
+                            <div class="cart__total-price-wrapper d-none" id="show_result_e">
+                                <div class="cart__sub-total">{{ get_macro_value("cart_moneyOff") }}</div>
+                                <div class="dj_skin_product_detail_price">-<span
+                                    class="cart__total-price money price_result_e"></span></div>
+                            </div>
+                            <div class="cart__total-price-wrapper d-none" id="show_result_n">
+                                <div class="cart__sub-total">{{ get_macro_value("cart_furtherDiscount") }}</div>
+                                <div class="dj_skin_product_detail_price">-<span
+                                    class="cart__total-price money price_result_n"></span></div>
+                            </div>
+                            <div class="cart__total-price-wrapper d-none" id="show_result_t">
+                                <div class="cart__sub-total">{{ get_macro_value("cart_couponSavings") }}</div>
+                                <div class="dj_skin_product_detail_price">-<span
+                                    class="cart__total-price money price_result_t"></span></div>
+                            </div>
+                            <hr class="cart__hr" />
+                            <div class="cart__total-price-wrapper cart__total-price-wrapper_last">
+                                <div class="cart__sub-total">{{ get_macro_value("checkout_total") }}</div>
+                                <div
+                                    class="cart__total-price plugin__bundle__cart__total-price dj_skin_product_detail_price money"></div>
+                            </div>
+                            <div class="cart__submit-tip">
+                                <i class="currency_tips">{{@ get_macro_value("currency_tips") }}</i>
+                            </div>
+                            <button href="javascript:;" data-track="checkout-submit"
+                                    class="btn btn-primary dj_skin_title_font cart__checkout">{{
+                                get_macro_value("all_checkout") }}
+                            </button>
+                            {{if $globalConfig.quickPay_enable}}
+                            <div class="quickpay-box  tw-mt-4">
+                                <button type="button" id="quickpay-btn" class="tw-w-full tw-rounded iframe-box">
+                                    <img style="margin: 0;height: 22px;" src="{{get_macro_value('paypal_img_btn') }}"
+                                         alt="PayPal">
+                                </button>
+                                <iframe style="height:50px;display:none;" id="payFrame" class="tw-w-full"
+                                        frameborder="0"
+                                        scrolling="no" sandbox="allow-popups allow-top-navigation allow-scripts"
+                                        src=""></iframe>
+                            </div>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="tw-hidden" id="close_svg">
+        <svg class=" " xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 16 16">
+            <path
+                d="M9.08373973,8 L14.7840494,2.29705621 C15.0719835,2.00668579 15.0719835,1.53834033 14.7840494,1.24796991 L14.7500176,1.21817841 C14.4595331,0.928700933 13.9897734,0.928700933 13.6992889,1.21817841 L8.00110629,6.92750609 L2.30505063,1.21605044 C2.01481433,0.927983186 1.54668519,0.927983186 1.25644889,1.21605044 L1.2224172,1.24584194 C1.08024702,1.38371894 1,1.57335537 1,1.77144907 C1,1.96954277 1.08024702,2.15917921 1.2224172,2.29705621 L6.92272682,8 L1.2224172,13.7029438 C0.934483002,13.9933142 0.934483002,14.4616597 1.2224172,14.7520301 L1.25432191,14.7839496 C1.54455821,15.0720168 2.01268734,15.0720168 2.30292364,14.7839496 L8.00323328,9.08100577 L13.7035429,14.7839496 C13.9937792,15.0720168 14.4619083,15.0720168 14.7521446,14.7839496 L14.7819224,14.7520301 C15.0698566,14.4616597 15.0698566,13.9933142 14.7819224,13.7029438 L9.08161274,8 L9.08373973,8 Z"
+                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+        </svg>
+    </div>
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+
+</div>
+<script>
+
+    window.carSetting = {
+        currencyRate: JSON.parse(decodeURIComponent('{{@ currencyRate | to_json | url_encode }}')),
+        siteType: '{{siteType }}',
+        globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        siteID: '{{siteID}}',
+        macro: {
+            cart_remove: decodeURIComponent('{{@ "cart_remove" | get_macro_value | url_encode }}'),
+            region_no_stock: decodeURIComponent('{{@ "region_no_ stock" | get_macro_value | url_encode }}'),
+            toast_giftSoldout: decodeURIComponent('{{@ "toast_giftSoldout" | get_macro_value | url_encode }}'),
+            toast_giftOutofstock2: decodeURIComponent('{{@ "toast_giftOutofstock2" | get_macro_value | url_encode }}'),
+        },
+    };
+
+    /*! lazysizes - v5.1.0 */
+    !function(a, b) {
+        var c = b(a, a.document);
+        a.lazySizes = c, 'object' == typeof module && module.exports && (module.exports = c);
+    }('undefined' != typeof window ? window : {}, function(a, b) {
+        'use strict';
+        var c, d;
+        if (function() {
+            var b, c = {
+                lazyClass: 'lazyload',
+                loadedClass: 'lazyloaded',
+                loadingClass: 'lazyloading',
+                preloadClass: 'lazypreload',
+                errorClass: 'lazyerror',
+                autosizesClass: 'lazyautosizes',
+                srcAttr: 'data-src',
+                srcsetAttr: 'data-srcset',
+                sizesAttr: 'data-sizes',
+                minSize: 40,
+                customMedia: {},
+                init: !0,
+                expFactor: 1.5,
+                hFac: .8,
+                loadMode: 2,
+                loadHidden: !0,
+                ricTimeout: 0,
+                throttleDelay: 125,
+            };
+            d = a.lazySizesConfig || a.lazysizesConfig || {};
+            for (b in c) b in d || (d[b] = c[b]);
+        }(), !b || !b.getElementsByClassName) return {
+            init: function() {
+            }, cfg: d, noSupport: !0,
+        };
+        var e = b.documentElement, f = a.Date, g = a.HTMLPictureElement, h = 'addEventListener', i = 'getAttribute',
+            j = a[h], k = a.setTimeout, l = a.requestAnimationFrame || k, m = a.requestIdleCallback, n = /^picture$/i,
+            o = ['load', 'error', 'lazyincluded', '_lazyloaded'], p = {}, q = Array.prototype.forEach,
+            r = function(a, b) {
+                return p[b] || (p[b] = new RegExp('(\\s|^)' + b + '(\\s|$)')), p[b].test(a[i]('class') || '') && p[b];
+            }, s = function(a, b) {
+                r(a, b) || a.setAttribute('class', (a[i]('class') || '').trim() + ' ' + b);
+            }, t = function(a, b) {
+                var c;
+                (c = r(a, b)) && a.setAttribute('class', (a[i]('class') || '').replace(c, ' '));
+            }, u = function(a, b, c) {
+                var d = c ? h : 'removeEventListener';
+                c && u(a, b), o.forEach(function(c) {
+                    a[d](c, b);
+                });
+            }, v = function(a, d, e, f, g) {
+                var h = b.createEvent('Event');
+                return e || (e = {}), e.instance = c, h.initEvent(d, !f, !g), h.detail = e, a.dispatchEvent(h), h;
+            }, w = function(b, c) {
+                var e;
+                !g && (e = a.picturefill || d.pf) ? (c && c.src && !b[i]('srcset') && b.setAttribute('srcset', c.src), e({
+                    reevaluate: !0,
+                    elements: [b],
+                })) : c && c.src && (b.src = c.src);
+            }, x = function(a, b) {
+                return (getComputedStyle(a, null) || {})[b];
+            }, y = function(a, b, c) {
+                for (c = c || a.offsetWidth; c < d.minSize && b && !a._lazysizesWidth;) c = b.offsetWidth, b = b.parentNode;
+                return c;
+            }, z = function() {
+                var a, c, d = [], e = [], f = d, g = function() {
+                    var b = f;
+                    for (f = d.length ? e : d, a = !0, c = !1; b.length;) b.shift()();
+                    a = !1;
+                }, h = function(d, e) {
+                    a && !e ? d.apply(this, arguments) : (f.push(d), c || (c = !0, (b.hidden ? k : l)(g)));
+                };
+                return h._lsFlush = g, h;
+            }(), A = function(a, b) {
+                return b ? function() {
+                    z(a);
+                } : function() {
+                    var b = this, c = arguments;
+                    z(function() {
+                        a.apply(b, c);
+                    });
+                };
+            }, B = function(a) {
+                var b, c = 0, e = d.throttleDelay, g = d.ricTimeout, h = function() {
+                    b = !1, c = f.now(), a();
+                }, i = m && g > 49 ? function() {
+                    m(h, { timeout: g }), g !== d.ricTimeout && (g = d.ricTimeout);
+                } : A(function() {
+                    k(h);
+                }, !0);
+                return function(a) {
+                    var d;
+                    (a = !0 === a) && (g = 33), b || (b = !0, d = e - (f.now() - c), d < 0 && (d = 0), a || d < 9 ? i() : k(i, d));
+                };
+            }, C = function(a) {
+                var b, c, d = 99, e = function() {
+                    b = null, a();
+                }, g = function() {
+                    var a = f.now() - c;
+                    a < d ? k(g, d - a) : (m || e)(e);
+                };
+                return function() {
+                    c = f.now(), b || (b = k(g, d));
+                };
+            }, D = function() {
+                var g, l, m, o, p, y, D, F, G, H, I, J, K = /^img$/i, L = /^iframe$/i,
+                    M = 'onscroll' in a && !/(gle|ing)bot/.test(navigator.userAgent), N = 0, O = 0, P = 0, Q = -1,
+                    R = function(a) {
+                        P--, (!a || P < 0 || !a.target) && (P = 0);
+                    }, S = function(a) {
+                        return null == J && (J = 'hidden' == x(b.body, 'visibility')), J || 'hidden' != x(a.parentNode, 'visibility') && 'hidden' != x(a, 'visibility');
+                    }, T = function(a, c) {
+                        var d, f = a, g = S(a);
+                        for (F -= c, I += c, G -= c, H += c; g && (f = f.offsetParent) && f != b.body && f != e;) (g = (x(f, 'opacity') || 1) > 0) && 'visible' != x(f, 'overflow') && (d = f.getBoundingClientRect(), g = H > d.left && G < d.right && I > d.top - 1 && F < d.bottom + 1);
+                        return g;
+                    }, U = function() {
+                        var a, f, h, j, k, m, n, p, q, r, s, t, u = c.elements;
+                        if ((o = d.loadMode) && P < 8 && (a = u.length)) {
+                            for (f = 0, Q++; f < a; f++) if (u[f] && !u[f]._lazyRace) if (!M || c.prematureUnveil && c.prematureUnveil(u[f])) aa(u[f]); else if ((p = u[f][i]('data-expand')) && (m = 1 * p) || (m = O), r || (r = !d.expand || d.expand < 1 ? e.clientHeight > 500 && e.clientWidth > 500 ? 500 : 370 : d.expand, c._defEx = r, s = r * d.expFactor, t = d.hFac, J = null, O < s && P < 1 && Q > 2 && o > 2 && !b.hidden ? (O = s, Q = 0) : O = o > 1 && Q > 1 && P < 6 ? r : N), q !== m && (y = innerWidth + m * t, D = innerHeight + m, n = -1 * m, q = m), h = u[f].getBoundingClientRect(), (I = h.bottom) >= n && (F = h.top) <= D && (H = h.right) >= n * t && (G = h.left) <= y && (I || H || G || F) && (d.loadHidden || S(u[f])) && (l && P < 3 && !p && (o < 3 || Q < 4) || T(u[f], m))) {
+                                if (aa(u[f]), k = !0, P > 9) break;
+                            } else !k && l && !j && P < 4 && Q < 4 && o > 2 && (g[0] || d.preloadAfterLoad) && (g[0] || !p && (I || H || G || F || 'auto' != u[f][i](d.sizesAttr))) && (j = g[0] || u[f]);
+                            j && !k && aa(j);
+                        }
+                    }, V = B(U), W = function(a) {
+                        var b = a.target;
+                        if (b._lazyCache) return void delete b._lazyCache;
+                        R(a), s(b, d.loadedClass), t(b, d.loadingClass), u(b, Y), v(b, 'lazyloaded');
+                    }, X = A(W), Y = function(a) {
+                        X({ target: a.target });
+                    }, Z = function(a, b) {
+                        try {
+                            a.contentWindow.location.replace(b);
+                        } catch (c) {
+                            a.src = b;
+                        }
+                    }, $ = function(a) {
+                        var b, c = a[i](d.srcsetAttr);
+                        (b = d.customMedia[a[i]('data-media') || a[i]('media')]) && a.setAttribute('media', b), c && a.setAttribute('srcset', c);
+                    }, _ = A(function(a, b, c, e, f) {
+                        var g, h, j, l, o, p;
+                        (o = v(a, 'lazybeforeunveil', b)).defaultPrevented || (e && (c ? s(a, d.autosizesClass) : a.setAttribute('sizes', e)), h = a[i](d.srcsetAttr), g = a[i](d.srcAttr), f && (j = a.parentNode, l = j && n.test(j.nodeName || '')), p = b.firesLoad || 'src' in a && (h || g || l), o = { target: a }, s(a, d.loadingClass), p && (clearTimeout(m), m = k(R, 2500), u(a, Y, !0)), l && q.call(j.getElementsByTagName('source'), $), h ? a.setAttribute('srcset', h) : g && !l && (L.test(a.nodeName) ? Z(a, g) : a.src = g), f && (h || l) && w(a, { src: g })), a._lazyRace && delete a._lazyRace, t(a, d.lazyClass), z(function() {
+                            var b = a.complete && a.naturalWidth > 1;
+                            p && !b || (b && s(a, 'ls-is-cached'), W(o), a._lazyCache = !0, k(function() {
+                                '_lazyCache' in a && delete a._lazyCache;
+                            }, 9)), 'lazy' == a.loading && P--;
+                        }, !0);
+                    }), aa = function(a) {
+                        if (!a._lazyRace) {
+                            var b, c = K.test(a.nodeName), e = c && (a[i](d.sizesAttr) || a[i]('sizes')), f = 'auto' == e;
+                            (!f && l || !c || !a[i]('src') && !a.srcset || a.complete || r(a, d.errorClass) || !r(a, d.lazyClass)) && (b = v(a, 'lazyunveilread').detail, f && E.updateElem(a, !0, a.offsetWidth), a._lazyRace = !0, P++, _(a, b, f, e, c));
+                        }
+                    }, ba = C(function() {
+                        d.loadMode = 3, V();
+                    }), ca = function() {
+                        3 == d.loadMode && (d.loadMode = 2), ba();
+                    }, da = function() {
+                        if (!l) {
+                            if (f.now() - p < 999) return void k(da, 999);
+                            l = !0, d.loadMode = 3, V(), j('scroll', ca, !0);
+                        }
+                    };
+                return {
+                    _: function() {
+                        p = f.now(), c.elements = b.getElementsByClassName(d.lazyClass), g = b.getElementsByClassName(d.lazyClass + ' ' + d.preloadClass), j('scroll', V, !0), j('resize', V, !0), a.MutationObserver ? new MutationObserver(V).observe(e, {
+                            childList: !0,
+                            subtree: !0,
+                            attributes: !0,
+                        }) : (e[h]('DOMNodeInserted', V, !0), e[h]('DOMAttrModified', V, !0), setInterval(V, 999)), j('hashchange', V, !0), ['focus', 'mouseover', 'click', 'load', 'transitionend', 'animationend'].forEach(function(a) {
+                            b[h](a, V, !0);
+                        }), /d$|^c/.test(b.readyState) ? da() : (j('load', da), b[h]('DOMContentLoaded', V), k(da, 2e4)), c.elements.length ? (U(), z._lsFlush()) : V();
+                    }, checkElems: V, unveil: aa, _aLSL: ca,
+                };
+            }(), E = function() {
+                var a, c = A(function(a, b, c, d) {
+                    var e, f, g;
+                    if (a._lazysizesWidth = d, d += 'px', a.setAttribute('sizes', d), n.test(b.nodeName || '')) for (e = b.getElementsByTagName('source'), f = 0, g = e.length; f < g; f++) e[f].setAttribute('sizes', d);
+                    c.detail.dataAttr || w(a, c.detail);
+                }), e = function(a, b, d) {
+                    var e, f = a.parentNode;
+                    f && (d = y(a, f, d), e = v(a, 'lazybeforesizes', {
+                        width: d,
+                        dataAttr: !!b,
+                    }), e.defaultPrevented || (d = e.detail.width) && d !== a._lazysizesWidth && c(a, f, e, d));
+                }, f = function() {
+                    var b, c = a.length;
+                    if (c) for (b = 0; b < c; b++) e(a[b]);
+                }, g = C(f);
+                return {
+                    _: function() {
+                        a = b.getElementsByClassName(d.autosizesClass), j('resize', g);
+                    }, checkElems: g, updateElem: e,
+                };
+            }(), F = function() {
+                !F.i && b.getElementsByClassName && (F.i = !0, E._(), D._());
+            };
+        return k(function() {
+            d.init && F();
+        }), c = { cfg: d, autoSizer: E, loader: D, init: F, uP: w, aC: s, rC: t, hC: r, fire: v, gW: y, rAF: z };
+    });
+    /*! lazysizes-rias - v5.1.0 */
+    !function(a, b) {
+        var c = function() {
+            b(a.lazySizes), a.removeEventListener('lazyunveilread', c, !0);
+        };
+        b = b.bind(null, a, a.document), 'object' == typeof module && module.exports ? b(require('lazysizes')) : a.lazySizes ? c() : a.addEventListener('lazyunveilread', c, !0);
+    }(window, function(a, b, c) {
+        'use strict';
+
+        function d(b, c) {
+            var d, e, f, g, h = a.getComputedStyle(b);
+            e = b.parentNode, g = { isPicture: !(!e || !n.test(e.nodeName || '')) }, f = function(a, c) {
+                var d = b.getAttribute('data-' + a);
+                if (!d) {
+                    var e = h.getPropertyValue('--ls-' + a);
+                    e && (d = e.trim());
+                }
+                if (d) {
+                    if ('true' == d) d = !0; else if ('false' == d) d = !1; else if (m.test(d)) d = parseFloat(d); else if ('function' == typeof j[a]) d = j[a](b, d); else if (r.test(d)) try {
+                        d = JSON.parse(d);
+                    } catch (a) {
+                    }
+                    g[a] = d;
+                } else a in j && 'function' != typeof j[a] ? g[a] = j[a] : c && 'function' == typeof j[a] && (g[a] = j[a](b, d));
+            };
+            for (d in j) f(d);
+            return c.replace(q, function(a, b) {
+                b in g || f(b, !0);
+            }), g;
+        }
+
+        function e(a, b) {
+            var c = [], d = function(a, c) {
+                return l[typeof b[c]] ? b[c] : a;
+            };
+            return c.srcset = [], b.absUrl && (t.setAttribute('href', a), a = t.href), a = ((b.prefix || '') + a + (b.postfix || '')).replace(q, d), b.widths.forEach(function(d) {
+                var e = b.widthmap[d] || d, f = b.aspectratio || b.ratio, g = !b.aspectratio && j.traditionalRatio,
+                    h = { u: a.replace(o, e).replace(p, f ? g ? Math.round(d * f) : Math.round(d / f) : ''), w: d };
+                c.push(h), c.srcset.push(h.c = h.u + ' ' + d + 'w');
+            }), c;
+        }
+
+        function f(a, c, d) {
+            var f = 0, g = 0, h = d;
+            if (a) {
+                if ('container' === c.ratio) {
+                    for (f = h.scrollWidth, g = h.scrollHeight; !(f && g || h === b);) h = h.parentNode, f = h.scrollWidth, g = h.scrollHeight;
+                    f && g && (c.ratio = g / f);
+                }
+                a = e(a, c), a.isPicture = c.isPicture, v && 'IMG' == d.nodeName.toUpperCase() ? d.removeAttribute(i.srcsetAttr) : d.setAttribute(i.srcsetAttr, a.srcset.join(', ')), Object.defineProperty(d, '_lazyrias', {
+                    value: a,
+                    writable: !0,
+                });
+            }
+        }
+
+        function g(a, b) {
+            var e = d(a, b);
+            return j.modifyOptions.call(a, {
+                target: a,
+                details: e,
+                detail: e,
+            }), c.fire(a, 'lazyriasmodifyoptions', e), e;
+        }
+
+        function h(a) {
+            return a.getAttribute(a.getAttribute('data-srcattr') || j.srcAttr) || a.getAttribute(i.srcsetAttr) || a.getAttribute(i.srcAttr) || a.getAttribute('data-pfsrcset') || '';
+        }
+
+        var i, j, k = c.cfg, l = { string: 1, number: 1 }, m = /^\-*\+*\d+\.*\d*$/, n = /^picture$/i,
+            o = /\s*\{\s*width\s*\}\s*/i, p = /\s*\{\s*height\s*\}\s*/i, q = /\s*\{\s*([a-z0-9]+)\s*\}\s*/gi,
+            r = /^\[.*\]|\{.*\}$/, s = /^(?:auto|\d+(px)?)$/, t = b.createElement('a'), u = b.createElement('img'),
+            v = 'srcset' in u && !('sizes' in u), w = !!a.HTMLPictureElement && !v;
+        !function() {
+            var a, b = function() {
+            }, d = {
+                prefix: '',
+                postfix: '',
+                srcAttr: 'data-src',
+                absUrl: !1,
+                modifyOptions: b,
+                widthmap: {},
+                ratio: !1,
+                traditionalRatio: !1,
+                aspectratio: !1,
+            };
+            i = c && c.cfg, i.supportsType || (i.supportsType = function(a) {
+                return !a;
+            }), i.rias || (i.rias = {}), 'widths' in (j = i.rias) || (j.widths = [], function(a) {
+                for (var b, c = 0; !b || b < 3e3;) c += 5, c > 30 && (c += 1), b = 36 * c, a.push(b);
+            }(j.widths));
+            for (a in d) a in j || (j[a] = d[a]);
+        }(), addEventListener('lazybeforesizes', function(a) {
+            if (a.detail.instance == c) {
+                var b, d, e, k, l, m, n, p, q, r, t, u, v;
+                if (b = a.target, a.detail.dataAttr && !a.defaultPrevented && !j.disabled && (q = b.getAttribute(i.sizesAttr) || b.getAttribute('sizes')) && s.test(q)) {
+                    if (d = h(b), e = g(b, d), t = o.test(e.prefix) || o.test(e.postfix), e.isPicture && (k = b.parentNode)) for (l = k.getElementsByTagName('source'), m = 0, n = l.length; m < n; m++) (t || o.test(p = h(l[m]))) && (f(p, e, l[m]), u = !0);
+                    t || o.test(d) ? (f(d, e, b), u = !0) : u && (v = [], v.srcset = [], v.isPicture = !0, Object.defineProperty(b, '_lazyrias', {
+                        value: v,
+                        writable: !0,
+                    })), u && (w ? b.removeAttribute(i.srcAttr) : 'auto' != q && (r = { width: parseInt(q, 10) }, x({
+                        target: b,
+                        detail: r,
+                    })));
+                }
+            }
+        }, !0);
+        var x = function() {
+            var d = function(a, b) {
+                return a.w - b.w;
+            }, e = function(a) {
+                var b, c, d = a.length, e = a[d - 1], f = 0;
+                for (f; f < d; f++) if (e = a[f], e.d = e.w / a.w, e.d >= a.d) {
+                    !e.cached && (b = a[f - 1]) && b.d > a.d - .13 * Math.pow(a.d, 2.2) && (c = Math.pow(b.d - .6, 1.6), b.cached && (b.d += .15 * c), b.d + (e.d - a.d) * c > a.d && (e = b));
+                    break;
+                }
+                return e;
+            }, f = function(a, b) {
+                var d;
+                return !a._lazyrias && c.pWS && (d = c.pWS(a.getAttribute(i.srcsetAttr || ''))).length && (Object.defineProperty(a, '_lazyrias', {
+                    value: d,
+                    writable: !0,
+                }), b && a.parentNode && (d.isPicture = 'PICTURE' == a.parentNode.nodeName.toUpperCase())), a._lazyrias;
+            }, g = function(b) {
+                var d = a.devicePixelRatio || 1, e = c.getX && c.getX(b);
+                return Math.min(e || d, 2.4, d);
+            }, h = function(b, c) {
+                var h, i, j, k, l, m;
+                if (l = b._lazyrias, l.isPicture && a.matchMedia) for (i = 0, h = b.parentNode.getElementsByTagName('source'), j = h.length; i < j; i++) if (f(h[i]) && !h[i].getAttribute('type') && (!(k = h[i].getAttribute('media')) || (matchMedia(k) || {}).matches)) {
+                    l = h[i]._lazyrias;
+                    break;
+                }
+                return (!l.w || l.w < c) && (l.w = c, l.d = g(b), m = e(l.sort(d))), m;
+            }, j = function(d) {
+                if (d.detail.instance == c) {
+                    var e, g = d.target;
+                    if (!v && (a.respimage || a.picturefill || k.pf)) return void b.removeEventListener('lazybeforesizes', j);
+                    ('_lazyrias' in g || d.detail.dataAttr && f(g, !0)) && (e = h(g, d.detail.width)) && e.u && g._lazyrias.cur != e.u && (g._lazyrias.cur = e.u, e.cached = !0, c.rAF(function() {
+                        g.setAttribute(i.srcAttr, e.u), g.setAttribute('src', e.u);
+                    }));
+                }
+            };
+            return w ? j = function() {
+            } : addEventListener('lazybeforesizes', j), j;
+        }();
+    });
+    /*! lazysizes-data-bgset - v5.1.0 */
+    !function(a, b) {
+        var c = function() {
+            b(a.lazySizes), a.removeEventListener('lazyunveilread', c, !0);
+        };
+        b = b.bind(null, a, a.document), 'object' == typeof module && module.exports ? b(require('lazysizes')) : a.lazySizes ? c() : a.addEventListener('lazyunveilread', c, !0);
+    }(window, function(a, b, c) {
+        'use strict';
+        if (a.addEventListener) {
+            var d = c.cfg, e = /\s+/g, f = /\s*\|\s+|\s+\|\s*/g,
+                g = /^(.+?)(?:\s+\[\s*(.+?)\s*\])(?:\s+\[\s*(.+?)\s*\])?$/, h = /^\s*\(*\s*type\s*:\s*(.+?)\s*\)*\s*$/,
+                i = /\(|\)|'/, j = { contain: 1, cover: 1 }, k = function(a) {
+                    var b = c.gW(a, a.parentNode);
+                    return (!a._lazysizesWidth || b > a._lazysizesWidth) && (a._lazysizesWidth = b), a._lazysizesWidth;
+                }, l = function(a) {
+                    var b;
+                    return b = (getComputedStyle(a) || {
+                        getPropertyValue: function() {
+                        },
+                    }).getPropertyValue('background-size'), !j[b] && j[a.style.backgroundSize] && (b = a.style.backgroundSize), b;
+                }, m = function(a, b) {
+                    if (b) {
+                        var c = b.match(h);
+                        c && c[1] ? a.setAttribute('type', c[1]) : a.setAttribute('media', d.customMedia[b] || b);
+                    }
+                }, n = function(a, c, h) {
+                    var i = b.createElement('picture'), j = c.getAttribute(d.sizesAttr), k = c.getAttribute('data-ratio'),
+                        l = c.getAttribute('data-optimumx');
+                    c._lazybgset && c._lazybgset.parentNode == c && c.removeChild(c._lazybgset), Object.defineProperty(h, '_lazybgset', {
+                        value: c,
+                        writable: !0,
+                    }), Object.defineProperty(c, '_lazybgset', {
+                        value: i,
+                        writable: !0,
+                    }), a = a.replace(e, ' ').split(f), i.style.display = 'none', h.className = d.lazyClass, 1 != a.length || j || (j = 'auto'), a.forEach(function(a) {
+                        var c, e = b.createElement('source');
+                        j && 'auto' != j && e.setAttribute('sizes', j), (c = a.match(g)) ? (e.setAttribute(d.srcsetAttr, c[1]), m(e, c[2]), m(e, c[3])) : e.setAttribute(d.srcsetAttr, a), i.appendChild(e);
+                    }), j && (h.setAttribute(d.sizesAttr, j), c.removeAttribute(d.sizesAttr), c.removeAttribute('sizes')), l && h.setAttribute('data-optimumx', l), k && h.setAttribute('data-ratio', k), i.appendChild(h), c.appendChild(i);
+                }, o = function(a) {
+                    if (a.target._lazybgset) {
+                        var b = a.target, d = b._lazybgset, e = b.currentSrc || b.src;
+                        if (e) {
+                            var f = c.fire(d, 'bgsetproxy', { src: e, useSrc: i.test(e) ? JSON.stringify(e) : e });
+                            f.defaultPrevented || (d.style.backgroundImage = 'url(' + f.detail.useSrc + ')');
+                        }
+                        b._lazybgsetLoading && (c.fire(d, '_lazyloaded', {}, !1, !0), delete b._lazybgsetLoading);
+                    }
+                };
+            addEventListener('lazybeforeunveil', function(a) {
+                var d, e, f;
+                !a.defaultPrevented && (d = a.target.getAttribute('data-bgset')) && (f = a.target, e = b.createElement('img'), e.alt = '', e._lazybgsetLoading = !0, a.detail.firesLoad = !0, n(d, f, e), setTimeout(function() {
+                    c.loader.unveil(e), c.rAF(function() {
+                        c.fire(e, '_lazyloaded', {}, !0, !0), e.complete && o({ target: e });
+                    });
+                }));
+            }), b.addEventListener('load', o, !0), a.addEventListener('lazybeforesizes', function(a) {
+                if (a.detail.instance == c && a.target._lazybgset && a.detail.dataAttr) {
+                    var b = a.target._lazybgset, d = l(b);
+                    j[d] && (a.target._lazysizesParentFit = d, c.rAF(function() {
+                        a.target.setAttribute('data-parent-fit', d), a.target._lazysizesParentFit && delete a.target._lazysizesParentFit;
+                    }));
+                }
+            }, !0), b.documentElement.addEventListener('lazybeforesizes', function(a) {
+                !a.defaultPrevented && a.target._lazybgset && a.detail.instance == c && (a.detail.width = k(a.target._lazybgset));
+            });
+        }
+    });
+    /*! lazysizes data-srcs data-bgs plugin */
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.payment-paypal-container {
+    position: relative;
+    width: 100%;
+}
+
+.payment-paypal-mask {
+    position: absolute;
+    width: 100%;
+    right: 0;
+    left: 0;
+    height: 100%;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.payment-method {
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+@media (max-width: 767.98px) {
+    .payment-method {
+        padding: 0 15px;
+    }
+}
+
+.payment-method__init {
+    text-align: center;
+}
+
+.payment-method__invalid {
+    text-align: center;
+    width: 100%;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    color: #757575;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.payment-method__item {
+    cursor: pointer;
+    padding: 0 10px;
+    width: 100%;
+    border: 1px solid #dddddd;
+    position: relative;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 767.98px) {
+    .payment-method__item {
+        margin-bottom: 12px;
+    }
+}
+
+.payment-method__item:last-child {
+    margin-bottom: 0;
+}
+
+.payment-method__item-grid {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 28px;
+}
+
+.payment-method__item-desc {
+    width: 100%;
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 11px 0;
+    color: #666;
+    font-size: 14px;
+    border-top: 1px solid #ededed;
+}
+
+.payment-method__item-icon {
+    display: none;
+    font-size: 18px;
+}
+
+.payment-method__item .payment-credit__form {
+    display: none;
+}
+
+.payment-method__item .unchecked-icon {
+    top: 12px !important;
+}
+
+.payment-method__item_selected .payment-method__item-icon {
+    display: inline;
+    color: #2277c8;
+    position: absolute;
+    top: 12px !important;
+}
+
+.payment-method__item_selected > .payment-method__item-desc {
+    display: flex;
+}
+
+.payment-method__item_selected .unchecked-icon {
+    display: none;
+}
+
+.payment-method__item_selected .payment-credit__form {
+    display: block;
+    width: 100%;
+}
+
+.payment-method__item_selected {
+    border: 1px solid #2277c8;
+}
+
+.payment-method__mask {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    opacity: 0.6;
+    top: 0;
+    left: 0;
+    position: absolute;
+}
+
+.payment-method__loaded {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    top: 0;
+    margin: auto;
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    line-height: 24px;
+    -webkit-animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
+}
+
+.payment-method__name {
+    display: flex;
+    line-height: 2.625rem;
+    flex-wrap: wrap;
+    font-size: 0.9375rem;
+    flex: 1;
+}
+
+.payment-method__name .iconfont {
+    margin-right: 10px;
+    font-size: 28px;
+}
+
+.payment-method em {
+    flex-grow: 100;
+}
+
+.payment-method .d-flex {
+    min-height: 2.625rem;
+}
+
+.payment-method__credit-img-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.payment-method__credit-img-list_wrapped {
+    margin-bottom: 0.3125rem;
+}
+
+.payment-method__credit-img-list img {
+    height: 1.5rem;
+    margin-top: 0.3125rem;
+    margin-right: 0.3125rem;
+    margin-bottom: 0.3125rem;
+    display: inline-flex;
+}
+
+.payment-method .adyen-checkout {
+    display: none;
+}
+
+.payment-method .adyen-checkout input {
+    height: auto;
+    border-radius: 0;
+    width: auto;
+    padding: 0;
+    display: '';
+}
+
+.payment-method .payment-method__item_selected .adyen-checkout {
+    display: block;
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+.payment-method .payment-method__item_selected .adyen-checkout input {
+    height: auto;
+    border-radius: 0;
+    width: auto;
+    padding: 0;
+    display: inline;
+}
+
+.payment-method .payment-method__item_selected .adyen-checkout input:focus {
+    font-size: inherit;
+}
+
+.payment-card_icon {
+    width: 22px;
+    height: 16px;
+    position: absolute;
+    right: 10px;
+    top: 14px;
+}
+
+.ebanx_cards {
+    overflow: auto;
+    margin: 10px 0;
+}
+
+.ebanx_one_card {
+    float: left;
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.ebanx_card_check {
+    border-color: #2277c8;
+    color: #2277c8;
+}
+
+.ebanx_debit_card {
+    margin-left: 10px;
+}
+
+.js-chckt-button--submit {
+    display: none;
+}
+
+body[data-cur-channel='paypal'] #billing-form {
+    display: none;
+}
+
+body[data-cur-channel='stripe'] .payment-method__credit-img-list_small.channel-stripe {
+    display: none;
+}
+
+.paypalhosted-iframe {
+    display: none;
+}
+
+body[data-cur-channel='paypalhosted'] .paypalhosted-iframe {
+    display: block;
+}
+
+@media (max-width: 767.98px) {
+    body[data-cur-channel='paypalhosted'] .checkout-footer__wrapper {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    body[data-cur-channel='paypalhosted'] .checkout-footer__wrapper {
+        opacity: 0;
+    }
+}
+
+body[data-cur-channel='paypalhosted'] #billing-form {
+    display: none;
+}
+
+#spreedly-form {
+    width: 100%;
+}
+
+.spreedly-container {
+    height: 46px;
+    border: 1px solid #d1d1d1;
+    padding: 16px 30px 0px 10px;
+    border-radius: 6px;
+}
+
+#spreedly-paymentErrors {
+    color: #ea0000;
+    margin: 8px 0;
+    display: none;
+}
+
+#spreedly-paymentErrors:empty {
+    display: none;
+}
+
+.payment-method__item_selected #spreedly-paymentErrors {
+    display: block;
+}
+
+.photon_merchant_location {
+    padding-bottom: 20px;
+}
+
+@media (max-width: 767.98px) {
+    #ebanxlocal-bank-list {
+        padding: 0 15px;
+    }
+}
+
+#ebanxlocal-bank-list .ebanx__title-wrap {
+    padding-bottom: 15px;
+}
+
+@media (max-width: 767.98px) {
+    #ebanxlocal-bank-list .ebanx__title-wrap {
+        margin: 10px 0;
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #ebanxlocal-bank-list #ebanxlocal-select {
+        padding: 10px 20px 10px 10px !important;
+    }
+}
+
+.ebanx_local_bank_alarm {
+    font-size: 14px;
+    color: #ea0000;
+    margin-top: 6px;
+}
+
+@media (max-width: 767.98px) {
+    #payment-bank-list {
+        padding: 0 15px;
+    }
+}
+
+#payment-bank-list .payment__back_title-wrap {
+    padding-bottom: 15px;
+}
+
+@media (max-width: 767.98px) {
+    #payment-bank-list .payment__back_title-wrap {
+        margin: 10px 0;
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #payment-bank-list #payment_back-select {
+        padding: 10px 20px 10px 10px !important;
+    }
+}
+
+.payment_bank_none_alarm {
+    font-size: 14px;
+    color: #ea0000;
+    margin-top: 6px;
+}
+
+#pingpong-container {
+    width: 100%;
+    min-height: 374px;
+    overflow: hidden;
+}
+
+.pp_pay_continer > div:first-child,
+.pp_pay_container > div:first-child {
+    display: none !important;
+}
+
+.pp_pay_continer .footer,
+.pp_pay_container .footer {
+    display: none;
+}
+
+body[data-cur-channel='pingpong'] #billing-form {
+    display: none;
+}
+
+body > #pp_pay_dom {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .paypal_creditcard_support {
+        padding-top: 0 !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .pingpong_merchant_location {
+        text-align: center;
+    }
+}
+
+.stripeContainer {
+    width: 100%;
+    padding: 15px 15px 15px 32px;
+    border-top: 1px dashed #c8c8c8;
+}
+
+@media (min-width: 768px) {
+    .payment-paypal-container {
+        order: 1;
+        width: 40%;
+        text-align: right;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .payment-paypal-container {
+        width: 55%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .payment-paypal-container {
+        width: 100%;
+    }
+
+    .payment-paypal__btn {
+        width: 100%;
+    }
+
+    .payment-paypal-container {
+        order: 0;
+    }
+}
+
+.footer-div {
+    margin-top: 120px;
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 767.98px) {
+    .footer-div {
+        text-align: center;
+    }
+}
+
+.cart__discount-container:empty {
+    display: none;
+}
+
+.modal:not(#product-select-modal) {
+    z-index: 1050 !important;
+}
+
+.dj-mce-view .common__img-wrapper_lazy img.lazyloaded {
+    position: absolute;
+}
+
+img.sep-lazyload:not([src]):not([srcset]) {
+    content: url('data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==');
+}
+
+.lazyload.sep-lazyload:not([width])[style],
+.lazyloading.sep-lazyload:not([width])[style] {
+    width: 100%;
+    height: 0;
+}
+
+.lazyloaded.sep-lazyload {
+    padding-bottom: 0 !important;
+}
+
+.product-single__description-full img[data-sizes='auto']:not[style],
+.product-info__desc img[data-sizes='auto']:not[style] {
+    width: 100%;
+}
+
+.slide__img-wrapper div.d-none.d-md-block {
+    display: block !important;
+}
+
+.product-info__desc-tab-content {
+    overflow-x: auto;
+}
+
+.register-success_nova_icon {
+    display: none;
+}
+
+@media (max-width: 959.98px) {
+    .nova .shoplazza-currency__show .shoplazza-currency__list ul {
+        display: block !important;
+    }
+}
+
+.payments-result__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    margin: 0 auto;
+    width: 800px;
+}
+
+.thankYou {
+    color: #45AB5C !important;
+    font-size: 80px !important;
+}
+
+.error {
+    color: #212121 !important;
+}
+
+.payment-result__status-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #212121;
+}
+
+.payments-result__content {
+    padding: 14px 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+
+.payments-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #212121;
+}
+
+@media (max-width: 767.98px) {
+    .payments-result__body {
+        width: auto !important;
+    }
+}
+
+@media (min-width: 767.98px) {
+    .payments-info {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.payment-info__token {
+    margin-bottom: 0;
+}
+
+a[href]:hover {
+    text-decoration: none;
+}

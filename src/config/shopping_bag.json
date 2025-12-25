@@ -1,0 +1,94 @@
+{
+    "type": "object",
+    "properties": {
+        "cart_settings_icon": {
+            "type": "string",
+            "default": "bag",
+            "ui": {
+                "label": "购物袋图标",
+                "widget": "select",
+                "widgetConfig": {
+                    "enumSource": [
+                        {
+                            "label": "文字",
+                            "value": "text"
+                        },
+                        {
+                            "label": "购物袋",
+                            "value": "bag"
+                        },
+                        {
+                            "label": "购物袋带数字",
+                            "value": "bag_with_num"
+                        }
+                    ]
+                }
+            }
+        },
+        "cart_settings_click": {
+            "type": "string",
+            "default": "drawer",
+            "ui": {
+                "label": "点击购物袋",
+                "widget": "select",
+                "widgetConfig": {
+                    "enumSource": [
+                        {
+                            "label": "抽屉式",
+                            "value": "drawer"
+                        },
+                        {
+                            "label": "购物袋",
+                            "value": "page"
+                        }
+                    ]
+                }
+            }
+        },
+        "cart_settings_postage_on": {
+            "type": "boolean",
+            "default": true,
+            "ui": {
+                "label": "免邮提示",
+                "widget": "switch"
+            }
+        },
+        "cart_settings_postage_bar_on": {
+            "type": "boolean",
+            "default": true,
+            "ui": {
+                "label": "免邮进度条",
+                "widget": "switch",
+                "hidden": "dx: !{{$root.cart_settings_postage_on}}"
+            }
+        },
+        "cart_settings_postage_value": {
+            "type": "number",
+            "default": 500,
+            "ui": {
+                "label": "免邮金额",
+                "widget": "input-number",
+                "hidden": "dx: !{{$root.cart_settings_postage_on}}"
+            }
+        },
+        "cart_settings_secure_payment_img": {
+            "type": "object",
+            "default": {
+                "image": "",
+                "alt": ""
+            },
+            "ui": {
+                "label": "安全支付信息",
+                "widget": "widget-image-picker",
+                "widgetConfig": {
+                    "label": "安全支付信息"
+                }
+            }
+        }
+    },
+    "ui": {
+        "label": "设置",
+        "showLegend": false
+    }
+}
+

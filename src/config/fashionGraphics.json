@@ -1,0 +1,223 @@
+{
+    "type": "object",
+    "properties": {
+        "setting": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "封面图",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "封面图"
+                        }
+                    }
+                },
+                "title": {
+                    "type": "string",
+                    "default": "Cashmere, at cost.",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "input"
+                    }
+                },
+                "subtitle": {
+                    "type": "string",
+                    "default": "New fashion",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "input"
+                    }
+                },
+                "desc": {
+                    "type": "string",
+                    "default": "Shop hundreds of luxury goods from the same manufacturers as leading brands for up to 80% less. Savings guaranteed.",
+                    "ui": {
+                        "label": "描述",
+                        "widget": "textarea",
+                        "widgetConfig": {
+                            "rows": 5,
+                            "placeholder": "请输入描述"
+                        }
+                    }
+                },
+                "button_label": {
+                    "type": "string",
+                    "default": "Shop now",
+                    "ui": {
+                        "label": "按钮名称",
+                        "widget": "input"
+                    }
+                },
+                "button_link": {
+                    "type": "object",
+                    "default": {
+                        "link": "",
+                        "param": ""
+                    },
+                    "ui": {
+                        "label": "按钮链接",
+                        "widget": "widget-link"
+                    }
+                },
+                "layout": {
+                    "type": "string",
+                    "default": "image_position_right",
+                    "ui": {
+                        "label": "布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "label": "左图+右文字",
+                                    "value": "image_position_left"
+                                },
+                                {
+                                    "label": "左文字+右图",
+                                    "value": "image_position_right"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "title_uppercase_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启主标题全大写",
+                        "widget": "switch"
+                    }
+                },
+                "subtitle_uppercase_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启副标题全大写",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "设置",
+                "showLegend": false
+            }
+        },
+        "color": {
+            "type": "object",
+            "properties": {
+                "color_section_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景色",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_title_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "主标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_subtitle_text": {
+                    "type": "string",
+                    "default": "#666666",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_desc_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "描述",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_border": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮边框",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_bg": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_text": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "按钮文字",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_image_bg": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "图片叠层颜色",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "颜色",
+                "showLegend": false
+            }
+        },
+        "layout_setting": {
+            "type": "object",
+            "properties": {
+                "padding": {
+                    "type": "object",
+                    "default": {
+                        "bottom": "80",
+                        "left": "",
+                        "right": "",
+                        "top": "80"
+                    },
+                    "ui": {
+                        "label": "内容留白",
+                        "widget": "widget-padding",
+                        "widgetConfig": {
+                            "info": "内容留白单位为px"
+                        }
+                    }
+                },
+                "max_container_width": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "label": "最大内容宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "info": "最大内容宽度单位为px",
+                            "type": "number",
+                            "placeholder": "请输入最大内容宽度"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "布局",
+                "showLegend": false
+            }
+        }
+    }
+}

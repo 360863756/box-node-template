@@ -1,0 +1,105 @@
+{
+    "type": "object",
+    "properties": {
+        "logo": {
+            "type": "object",
+            "properties": {
+                "checkout_logo_image": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "logo图片",
+                        "widget": "widget-image-picker",
+                        "description": "建议尺寸：300x45，减少左右边距留白",
+                        "widgetConfig": {
+                            "label": "logo图片"
+                        }
+                    }
+                },
+                "checkout_logo_size": {
+                    "type": "string",
+                    "default": "left",
+                    "ui": {
+                        "label": "Logo 尺寸",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "大",
+                                    "value": "large"
+                                },
+                                {
+                                    "label": "中",
+                                    "value": "medium"
+                                },
+                                {
+                                    "label": "小",
+                                    "value": "small"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "checkout_logo_position": {
+                    "type": "string",
+                    "default": "left",
+                    "ui": {
+                        "label": "Logo 位置",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "左",
+                                    "value": "left"
+                                },
+                                {
+                                    "label": "中",
+                                    "value": "center"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "Logo 图标",
+                "showLegend": false
+            }
+        },
+        "checkout_recommend_image": {
+            "type": "object",
+            "default": {
+                "image": "",
+                "alt": ""
+            },
+            "ui": {
+                "label": "建议放置支付安全认证图",
+                "widget": "widget-image-picker",
+                "description": "建议尺寸（宽*高）：460*180px",
+                "widgetConfig": {
+                    "label": "建议放置支付安全认证图"
+                }
+            }
+        },
+        "checkout_button_background_color": {
+            "type": "string",
+            "default": "#2277C8",
+            "ui": {
+                "label": "按钮背景",
+                "widget": "color-picker",
+                "description": "包含按钮背景、底部「Return」字体颜色"
+            }
+        },
+        "checkout_button_text": {
+            "type": "string",
+            "default": "#FFFFFF",
+            "ui": {
+                "label": "按钮文案",
+                "widget": "color-picker"
+            }
+        }
+    }
+}

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+{{if product}}
+{{set $pageConfig = pageConfig.datas[0].data}}
+{{set $seoInfo = seoInfo }}
+{{set $globalConfig = globalConfig.settings}}
+{{set $landing_coupon_alert = landingCouponEnabled }}
+{{set $enable_comment = commentEnabled}}
+{{set $product = product.ProductInfo }}
+{{set $recommendProduct = recommendProduct}}
+{{set $if_can_buy = isCanBuy }}
+{{set $isFakeProduct = $product ? $product.AntiPenetrationGroupID === 0 : false }}
+{{set $isBuy = !$isFakeProduct || $if_can_buy }}
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+<div id="section-{{pageConfig.datas[0].id}}" class="page-section" data-section-id="{{$product.ID}}"
+    data-section-type="product_list" data-section-style="">
+    <div class="tw-max-w-page {{if $pageConfig.conventional_setting.description_position == 'below' }} lg:tw-grid-rows-auto-2 {{/if}}
+        tw-mx-auto lg:tw-px-general-layout-spacing tw-mb-10 lg:tw-my-15 tw-grid tw-grid-cols-12 product-detail
+        product-detail-{{$product.ID}}" id="product_detail_{{ $product.ID }}" data-track="product"
+        data-track-id="{{ $product.ID }}" data-uniqueid="{{ $product.UniqueID }}"
+        data-track-price="{{ $product.Price }}" data-track-name="{{ $product.Name }}" data-track-type="1">
+        {{if $pageConfig.general_settings.gallery_layout !== 'grid' }}
+        <div class="lg:tw-col-span-1" style="-ms-grid-column: 1;"></div>
+        {{/if}}
+        <div class="tw-col-span-12 tw-relative {{if $pageConfig.general_settings.gallery_layout == 'grid'}}lg:tw-col-span-8{{else}}lg:tw-col-span-6{{/if}} lg:tw-row-span-1 lg:tw-pr-8 product-image {{if
+            $pageConfig.conventional_setting.description_position=='below' }} lg:tw-row-span-1 {{/if}}" style="-ms-grid-column: 2;">
+            <div class="product-imgs-container {{if $pageConfig.conventional_setting.description_position == 'side' }}lg:tw-sticky lg:tw-t-5
+                tw-l-0 tw-w-full {{/if}}">
+                <div class="tw-flex">
+                    {{if $pageConfig.general_settings.gallery_layout == "slide_show_left" }}
+                    <div class="tw-hidden lg:tw-block tw-flex-shrink-0 tw-w-24 tw-mr-4 product-image__thumbs product-image__thumbs_left"
+                        data-start-idx="0" data-cur-idx="0">
+                        {{ each $product.Images }}
+                        <div class="tw-mb-3 tw-w-full slick-slide product-image__thumbs-item {{if $index === 0}} slick-current{{/if}}"
+                            data-thumb-idx="{{ $index }}">
+                            <div class="tw-relative tw-overflow-hidden {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} product-image__thumb "
+                                style="padding-bottom:133.333%">
+                                <img class="tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover tw-m-auto tw-block tw-cursor-pointer {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} {{if $index >= 7}}lazy-{{/if}}lazyload"
+                                    src="{{$value.Url }}" data-src="{{$value.Url }}" data-sizes="auto"
+                                    alt="{{ $value.ALT }}">
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                    {{if $pageConfig.general_settings.gallery_layout == "grid" }}
+                    <div class="product-imgs-grid tw-w-full tw-hidden lg:tw-grid tw-grid-cols-2 tw-gap-4">
+                        {{ each $product.Images }}
+                        <div class="product-imgs-grid-item ">
+                            <img class="tw-h-full tw-w-full tw-object-cover {{if $index >= 7}}lazy-{{/if}}lazyload"
+                                src=" {{ $value.Url }}" data-src="{{$value.Url }}" data-sizes="auto"
+                                alt="{{ $value.ALT }}">
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                    <div class="tw-relative tw-flex-grow tw-group {{if $pageConfig.general_settings.gallery_layout == 'grid' }} lg:tw-hidden {{/if}}">
+                        <div
+                            class="main-img support-slick tw-overflow-hidden {{if $pageConfig.general_settings.gallery_layout == 'slide_show_left' }}tw-w-full{{/if}} {{if $globalConfig.general_style == 'round'}} tw-rounded-none lg:tw-rounded-lg {{/if}} {{if $pageConfig.general_settings.gallery_layout == 'grid' || $pageConfig.general_settings.gallery_layout == 'slide_show_left' }} lg:tw-mx-0 {{else}} lg:tw-mx-15 {{/if}}">
+                        </div>
+                        <div
+                            class="imgs-total tw-absolute tw--mt-10 tw-left-center tw-transform tw--translate-x-1/2 tw-z-10 tw-text-sm tw-bg-black tw-bg-opacity-50 tw-text-white tw-h-5 tw-leading-5 tw-px-3 lg:tw-hidden tw-rounded-full product-image__swiper_bullets">
+                            0 / 0</div>
+                    </div>
+                </div>
+                <div
+                    class="tw-hidden tw-mx-15 {{if $pageConfig.general_settings.gallery_layout === 'slide_show' }} {{ if $product.Images.length > 1  }}lg:tw-block {{/if}} {{/if}} tw-mt-5 ">
+                    <div class="product-image__thumbs tw-flex tw-w-full tw-overflow-auto" data-start-idx="0"
+                        data-cur-idx="0" style="margin-left:-10px;margin-right:-10px;">
+                        {{ each $product.Images }}
+                        <div class="slick-slide tw-w-1/6 tw-outline-none  product-image__thumbs-item {{if $index === 0}} slick-current{{/if}} "
+                            data-thumb-idx="{{ $index }}" style="margin-bottom:10px; flex-shrink: 0;">
+                            <div style="padding:0 10px;">
+                                <div class="tw-relative tw-overflow-hidden {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} product-image__thumb"
+                                    style="padding-bottom:100%;">
+                                    <img class="tw-absolute tw-inset-0 tw-w-full tw-m-auto tw-block tw-cursor-pointer {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} lazyload"
+                                        src="{{ $value.Url }}" data-src="{{ $value.Url }}" data-sizes="auto"
+                                        alt="{{ $value.ALT }}">
+                                </div>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <form
+            class="tw-col-span-12 tw-px-5 lg:tw-px-0 {{if $pageConfig.general_settings.gallery_layout == 'grid' }}lg:tw-col-span-4{{else}}lg:tw-col-span-4{{/if}} tw-mt-4 lg:tw-row-span-1 {{if $pageConfig.conventional_setting.description_position == 'below' }} lg:tw-row-span-2 {{/if}} lg:tw-mt-0 tw-px-5 lg:tw-px-0 product-info product-info-{{ $product.ID }} properties" style="-ms-grid-column: 8;">
+            <div class="properties-content {{if $pageConfig.conventional_setting.description_position == 'below' }}lg:tw-sticky{{/if}}">
+                <div class="product-info__header tw-mb-5">
+                    <div class="activities-div">
+                        <div class="activities-div_left">
+                            <div class="hot-ico">
+                                <img src="/publicshare/resource/90/24534fec-7224-4494-94eb-ced4d2293ba6.PNG" />
+                            </div>
+                            <div class="activities-name">{{ get_macro_value("time-out") }}</div>
+                            <div class="time-out">00 : 00 : 00</div>
+                        </div>
+                        <div class="activities-div_right"><span class="lose-num">51</span> 
+                            {{ get_macro_value("time-out_label") }}</div>
+                    </div>
+                    <h1
+                        class="tw-m-0 tw-text-title-color type-heading-font-family tw-text-xl lg:tw-text-product-detail-heading-font-size tw-tracking-product-detail-heading-letter-spacing tw-leading-product-detail-heading-line-height {{if $globalConfig.type_product_text_uppercase_on}}tw-uppercase{{/if}} tw-break-words product-info__header_title">
+                        {{$product.Name}}</h1>
+                    {{if $product.SubTitle}}<h3
+                        class="tw-m-0 tw-text-title-color type-heading-font-family tw-tracking-product-detail-heading-letter-spacing tw-leading-product-detail-heading-line-height {{if $globalConfig.type_product_text_uppercase_on}}tw-uppercase{{/if}} tw-break-words product-info__header_title product-info__header_subtitle">
+                        {{$product.SubTitle}}</h3>{{/if}}
+                    <div class="product-info__header_price-wrapper">
+                        <div class="tw-mt-4 tw-flex tw-justify-between tw-items-center tw-flex-wrap">
+                            <div class="tw-flex tw-justify-start tw-items-center tw-flex-wrap">
+                                <div class="tw-text-price-color {{if $globalConfig.type_price_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} tw-leading-none tw-text-xl product-info__header_price money symbol-price"
+                                    data-price="{{$product.Price}}">{{ format_price($product.Price, currencyRate)}}</div>
+                                {{if $globalConfig.product_label_discount_on }}
+                                <span
+                                    class="tw-text-compare-at-price-color tw-ml-2 tw-text-sm lg:tw-text-price-font-size {{if $globalConfig.type_price_same_with == 'heading' }}type-heading-font-family{{else}}type-text-font-family{{/if}} tw-line-through {{ if $product.OriginalPrice <= $product.Price }}tw-hidden{{/if}} product-info__header_compare-at-price money symbol-price"
+                                    data-price="{{$product.OriginalPrice}}">{{ format_price($product.OriginalPrice, currencyRate)
+                                    }}</span>
+                                {{ if $product.SavePercent }}
+                                <span
+                                    class="product-info__off tw-ml-2 {{ if $product.OriginalPrice <= $product.Price }}tw-hidden{{/if}}">
+                                    <span class="save-percent">- {{ $product.SavePercent }}</span>
+                                </span>
+                                {{/if}}
+                                {{/if}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bootstrap" id="coupon_view" style="display:none;">
+                        <div class="plugin__wrappers d-flex flex-column coupon-content">
+                            <div class="plugin_modals position-relative plugin_modals-coupon" id="ModalCoupon"
+                                style="order: 1;display:none;">
+                                <div class="fade plugin_modals__modal" data-backdrop="false" role="dialog"
+                                    id="target_Modal210984" style="display: none;" aria-hidden="true">
+                                    <div class="plugin_modals__modal-mask" data-dismiss="modal"
+                                        aria-label='{{ get_macro_value("all_close") }}'></div>
+                                    <div class="modal-dialog m-0" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header justify-content-center p-1">
+                                                <h5 class="modal-title p-1">{{ get_macro_value("coupon_label") }}</h5>
+                                                <i type="button" class="modal_close" data-dismiss="modal"
+                                                    aria-label='{{ get_macro_value("all_close") }}'>
+                                                    <svg class="icon" viewBox="0 0 1024 1024"
+                                                        xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                                                        <path
+                                                            d="M512 1024C229.805 1024 0 794.195 0 512S229.805 0 512 0s512 229.805 512 512-229.805 512-512 512zm0-47.628C768 976.372 976.372 768 976.372 512S768 47.628 512 47.628 47.628 256 47.628 512 256 976.372 512 976.372z"
+                                                            fill="currentColor"></path>
+                                                        <path
+                                                            d="M540.577 507.237l167.888 167.889c9.526 9.525 9.526 23.814 0 33.34s-23.814 9.525-33.34 0l-167.888-167.89-169.079 167.89c-9.525 9.525-23.814 9.525-33.34 0-9.525-9.526-9.525-23.815 0-33.34l167.889-167.889-167.888-169.079c-9.526-9.525-9.526-23.814 0-33.34 9.525-9.525 23.814-9.525 33.34 0l167.888 167.889 167.888-167.888c9.525-9.526 23.814-9.526 33.34 0 9.525 9.525 9.525 23.814 0 33.34L540.576 507.236z"
+                                                            fill="currentColor"></path>
+                                                    </svg>
+                                                </i>
+                                            </div>
+                                            <div class="modal-body coupon-body"></div>
+                                            <div class="modal-footer d-md-none">
+                                                <a type="button" class="footer_close" data-dismiss="modal">{{ get_macro_value("all_close") }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="plugin_modals__list" data-toggle="modal" data-target="#target_Modal210984"
+                                    impr="1" imprevt="1">
+                                    <div class="plugin_modals__list-name">{{ get_macro_value("coupon_label") }}</div>
+                                    <div class="plugin_modals__list-labels text-right coupon-list"></div>
+                                    <i class="plugin_modals__list-icon">
+                                        <svg class="icon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"
+                                            width="18" height="18">
+                                            <path
+                                                d="M636.48 512.32l-366.4 366.4a48 48 0 0067.84 67.872l384.672-384.64a48 48 0 0011.456-49.6 48 48 0 00-11.456-49.6L337.952 78.016a48 48 0 00-67.904 67.904l366.4 366.4z">
+                                            </path>
+                                        </svg>
+                                    </i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" name="product_id" value="{{ $product.ID }}" />
+                <input type="hidden" name="variant_id" id="selected_variant_id_{{ $product.ID }}" value="" />
+                <div class="product-info__body">
+                    <div class="tw-mt-3 empty:tw-hidden product-info_marketing-tools">
+                        {{if $pageConfig.inventory_tips.inventory }}
+                        <div class="tw-w-full tw-flex tw-mt-4 tw-items-center  product-info__marketing-inventory"
+                            data-random="{{$pageConfig.inventory_tips.inventory}}" data-inventory-min="{{$pageConfig.inventory_tips.inventory_min}}"
+                            data-inventory-max="{{$pageConfig.inventory_tips.inventory_max}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" viewBox="0 0 18 18" style="flex-shrink: 0">
+                                <path
+                                    d="M9.9730669,0.261485918 L16.027926,3.78188564 C16.6296388,4.13192538 17,4.77899886 17,5.47807823 L17,12.5208779 C17,13.2209574 16.6296388,13.8670307 16.0269331,14.2170705 L9.9730669,17.7374702 C9.37135409,18.0875099 8.62963882,18.0875099 8.02792602,17.7374702 L1.9730669,14.2170705 C1.37121415,13.8673133 1.00029526,13.2207495 1,12.5208779 L1,5.47807823 C1,4.77799874 1.37135411,4.13192538 1.9730669,3.78188564 L8.0269331,0.262486036 C8.62876178,-0.0874953454 9.37024529,-0.0874953454 9.97207397,0.262486036 L9.9730669,0.261485918 Z M15.6099044,6.16415612 L15.4063547,6.28416976 L9.69504779,9.60454676 L9.69504779,16.282305 L15.3328782,13.0049328 C15.5036614,12.9049215 15.6099044,12.7199005 15.6099044,12.5208779 L15.6099044,6.16415612 L15.6099044,6.16415612 Z M2.39009558,6.14515397 L2.39009558,12.5208779 C2.39009558,12.7209006 2.4963386,12.9049215 2.66811468,13.0049328 L8.30495221,16.282305 L8.30495221,9.58454448 L7.61884076,9.18549917 C7.62380539,9.18549917 7.62181953,9.18449906 7.61884076,9.18349896 L7.61784783,9.18549917 L2.39009558,6.14515397 Z M5.21695419,3.51085486 L2.930247,4.84300612 L8.30495221,7.96736087 L9.01489388,8.38140788 L11.302594,7.05125686 L5.21596128,3.51085486 L5.21695419,3.51085486 Z M8.72198089,1.47362355 L6.60704977,2.70376323 L12.6936825,6.24216499 L15.0866327,4.85200713 L9.27801911,1.47262345 L9.18865583,1.43061868 C9.03486007,1.37487343 8.86448882,1.39024101 8.7229738,1.47262345 L8.72198089,1.47362355 Z"
+                                    fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                            </svg>
+                            <div class="tw-ml-4 tw-leading-none tw-flex tw-items-center">
+                                <div class="progress-div">
+                                    <div class="progress-source"></div>
+                                </div>
+                                <span class="percentage" style="margin-left: 10px;margin-right: 10px;"></span>
+                                {{@ get_macro_value("stock_msg_new") }}
+                            </div>
+                        </div>
+                        {{/if}}
+                        {{if $pageConfig.visitors_num.live_view }}
+                        <div class="tw-w-full tw-flex tw-items-center tw-mt-4 product-info__marketing-live-view"
+                            data-live-view-min="{{$pageConfig.visitors_num.live_view_min}}"
+                            data-live-view-max="{{$pageConfig.visitors_num.live_view_max}}"
+                            data-live-view-interval="{{$pageConfig.visitors_num.live_view_interval}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" viewBox="0 0 18 18"  style="flex-shrink: 0">
+                                <path
+                                    d="M9,3 C13.2986524,3 18,6.4825 18,8.99916666 C18.005557,11.5666667 13.3821575,15 9.00370632,15 C4.62432732,15 -2.48689958e-14,11.6833333 -2.48689958e-14,9 C-2.48689958e-14,6.265 4.54638922,3 9,3 Z M8.99366991,4.4 C5.2823276,4.4 1.49366991,6.90316667 1.49366991,9 C1.49366991,11.0572222 5.34727602,13.6 8.99675851,13.6 C12.6454678,13.6 16.4983007,10.9677778 16.4936699,8.99936111 C16.4936699,7.06991667 12.5758802,4.4 8.99366991,4.4 Z M8.99366852,6.49367033 C10.3743793,6.49367033 11.4936685,7.61295846 11.4936685,8.99367033 C11.4936685,10.3743822 10.3743793,11.4936703 8.99366852,11.4936703 C7.61295633,11.4936703 6.49366852,10.3743822 6.49366852,8.99367033 C6.49366852,7.61295846 7.61295633,6.49367033 8.99366852,6.49367033 Z M8.99366782,7.89367033 C8.38615477,7.89367033 7.89366813,8.3861571 7.89366813,8.99367033 C7.89366813,9.60118355 8.38615477,10.0936703 8.99366782,10.0936703 C9.60118088,10.0936703 10.0936675,9.60118355 10.0936675,8.99367033 C10.0936675,8.3861571 9.60118088,7.89367033 8.99366782,7.89367033 Z"
+                                    fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="tw-ml-4 tw-leading-none">{{@ get_macro_value("people_msg") }}</span>
+                        </div>
+                        {{/if}}
+                        {{if $pageConfig.delivery_time_setting.delivery_time }}
+                        <div class="tw-w-full tw-flex tw-items-center tw-mt-4 product-info__marketing-delivery-time {{if $pageConfig.delivery_time_setting.delivery_time_show_as_date }}product-info__marketing-delivery-time_date{{/if}}"
+                            data-delivery-min="{{$pageConfig.delivery_time_setting.delivery_time_min}}"
+                            data-delivery-max="{{$pageConfig.delivery_time_setting.delivery_time_max}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" viewBox="0 0 18 18"  style="flex-shrink: 0">
+                                <path
+                                    d="M9,0 C13.9705627,0 18,4.02943725 18,9 C18,13.9705627 13.9705627,18 9,18 C4.02943725,18 0,13.9705627 0,9 C0,4.02943725 4.02943725,0 9,0 Z M9,1.48235294 C4.84811818,1.48235294 1.48235294,4.84811818 1.48235294,9 C1.48235294,13.1518818 4.84811818,16.5176471 9,16.5176471 C13.1518818,16.5176471 16.5176471,13.1518818 16.5176471,9 C16.5176471,4.84811818 13.1518818,1.48235294 9,1.48235294 Z M8.83954151,5.36631265 C9.24888197,5.36631265 9.58071798,5.69814865 9.58071798,6.10748912 L9.58071798,9.50101853 L12.6099454,11.2505095 C12.9644446,11.4551797 13.085905,11.9084761 12.8812348,12.2629754 C12.6765646,12.6174746 12.2232681,12.738935 11.8687689,12.5342648 L8.56768384,10.6283824 C8.53373785,10.6087837 8.50192872,10.5869052 8.47233818,10.563052 C8.24905128,10.4357423 8.09836504,10.1950954 8.09836504,9.91925382 L8.09836504,6.10748912 C8.09836504,5.69814865 8.43020105,5.36631265 8.83954151,5.36631265 Z"
+                                    fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="tw-ml-4 tw-leading-none">
+                                {{if $pageConfig.delivery_time_setting.delivery_time_show_as_date }}
+                                {{@ get_macro_value("time_between") }}
+                                {{/if}}
+                            </span>
+                        </div>
+                        {{/if}}
+                    </div>
+                    <div class="tw-mt-5 empty:tw-hidden product-info_marketing-tools promote-conditions">
+                        {{if $product.PromoteType === "discount"}}
+                        {{ each $product.PromoteConditions }}
+                        {{ get_macro_value("by_discount") }}
+                        {{/each}}
+                        {{else}}
+                        {{ each $product.PromoteConditions }}
+                        {{ get_macro_value("by_save") }}
+                        {{/each}}
+                        {{/if}}
+                    </div>
+                    <div class="plugin__wrappers d-flex flex-column product_discount_list" style="position: relative;">
+                        <div class="plugin_modals position-relative plugin_modals-rebate" id="Modal804925"
+                            style="order: 8">
+                            <div class="fade plugin_modals__modal" data-backdrop="false" role="dialog"
+                                id="target_Modal804925">
+                                <div class="plugin_modals__modal-mask" data-dismiss="modal"
+                                    aria-label='{{ get_macro_value("all_close") }}'></div>
+                                <div class="modal-dialog m-0" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header justify-content-center p-1">
+                                            <h5 class="modal-title p-1" style="margin:0;">&nbsp;</h5>
+                                            <i type="button" class="modal_close" data-dismiss="modal"
+                                                aria-label='{{ get_macro_value("all_close") }}'>
+                                                <svg class="icon" viewBox="0 0 1024 1024"
+                                                    xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                                                    <path
+                                                        d="M512 1024C229.805 1024 0 794.195 0 512S229.805 0 512 0s512 229.805 512 512-229.805 512-512 512zm0-47.628C768 976.372 976.372 768 976.372 512S768 47.628 512 47.628 47.628 256 47.628 512 256 976.372 512 976.372z"
+                                                        fill="currentColor"></path>
+                                                    <path
+                                                        d="M540.577 507.237l167.888 167.889c9.526 9.525 9.526 23.814 0 33.34s-23.814 9.525-33.34 0l-167.888-167.89-169.079 167.89c-9.525 9.525-23.814 9.525-33.34 0-9.525-9.526-9.525-23.815 0-33.34l167.889-167.889-167.888-169.079c-9.526-9.525-9.526-23.814 0-33.34 9.525-9.525 23.814-9.525 33.34 0l167.888 167.889 167.888-167.888c9.525-9.526 23.814-9.526 33.34 0 9.525 9.525 9.525 23.814 0 33.34L540.576 507.236z"
+                                                        fill="currentColor"></path>
+                                                </svg>
+                                            </i>
+                                        </div>
+                                        <div class="modal-body" style="box-sizing: border-box;">
+                                            <div class="plugin_modals__wrapper">
+                                                <img class="plugin_modals__wrapper-top w-100"
+                                                    src="data:image/png;base64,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">
+                                                <div class="plugin_modals__wrapper-bg">
+                                                    <div class="plugin_modals__wrapper-list">
+                                                        <a class="product_detail_rebate_list"
+                                                            id="discount_detail_list_modals" href="javascript:;"></a>
+                                                    </div>
+                                                </div>
+                                                <img class="plugin_modals__wrapper-bottom w-100"
+                                                    src="data:image/png;base64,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">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer d-md-none">
+                                            <a type="button" class="footer_close" style="border-radius: 100px;"
+                                                data-dismiss="modal">CLOSE</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="plugin_modals__list" data-toggle="modal" data-target="#target_Modal804925">
+                                <div class="plugin_modals__list-name">
+                                    <a class="product_detail_rebate_list" id="discount_detail_list" href="javascript:;"
+                                        style="text-decoration: none;"></a>
+                                </div>
+                                <div class="plugin_modals__list-labels text-right"></div>
+                                <i class="plugin_modals__list-icon dis">
+                                    <svg class="icon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"
+                                        width="18" height="18">
+                                        <path
+                                            d="M636.48 512.32l-366.4 366.4a48 48 0 0067.84 67.872l384.672-384.64a48 48 0 0011.456-49.6 48 48 0 00-11.456-49.6L337.952 78.016a48 48 0 00-67.904 67.904l366.4 366.4z">
+                                        </path>
+                                    </svg>
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+{{if combination}}
+<div class="product-info__combo">
+    <div class="tw-text-sm tw-uppercase tw-text-title-color type-heading-font-family product-info__variants_title">
+        {{combination.variant_name}}
+    </div>
+    <div class="tw-flex tw-flex-wrap tw--mr-2.5 product-info__variants_value-wrapper">
+        {{each combination.products}}
+        <a href='/combination/{{combination.slug}}?combination_id={{combination.id}}&product_id={{$value.unique_id}}'
+            class="tw-relative tw-no-underline tw-mt-4 tw-mr-3 tw-flex tw-items-center tw-break-words tw-min-w-10 tw-text-sm btn product-info__variants_value tw-px-4 tw-py-2 tw-min-w-13 tw-text-center  tw-box-border tw-border tw-border-solid tw-border-light-border-color tw-rounded product-info__label options_label"
+            data-productID={{$value.unique_id}}>
+            {{$value.name}}
+        </a>
+        {{/each}}
+    </div>
+</div>
+{{/if}}
+                    <div class="product-info__variants">
+                    </div>
+                    <div class="product-info__btn">
+                        <div class="tw-mt-5 product-info__qty_container tw-flex">
+                            <div class="tw-flex tw-w-30 tw-mr-3 tw-h-10 tw-box-border tw-border-2 tw-border-solid button-border-color {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} {{if $pageConfig.conventional_setting.qty == false }}tw-hidden{{/if}} product-info__qty"
+                                style="border-color: var(--mainButtonColor-2);border-width: 1px;">
+                                <button data-track="product_minus_quantity" type="button"
+                                    class="tw-bg-transparent tw-border-0 tw-p-0 tw-text-xl tw-text-btn-bg-color tw-w-1/3 tw-text-center tw-cursor-pointer disabled:tw-cursor-not-allowed tw-outline-none tw-flex tw-justify-center tw-items-center {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} btn product-info__qty_btn product-info__qty_decr"
+                                    data-click="decrease" style="color: #080809;" disabled>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="12px"
+                                        viewBox="0 0 12 12">
+                                        <polygon
+                                            transform="translate(6.000000, 6.000000) rotate(-540.000000) translate(-6.000000, -6.000000) "
+                                            points="1 5 11 5 11 7 1 7" fill="var(--mainButtonColor-2)"
+                                            fill-rule="evenodd" clip-rule="evenodd"></polygon>
+                                    </svg>
+                                </button>
+                                <input
+                                    class="tw-border-0 tw-p-0 tw-w-1/3 tw-bg-transparent tw-border-gray-300 tw-text-center tw-outline-none tw-box-border tw-text-text-font-size form-control product-info__qty_num tw-text-text-color "
+                                    id="product_quantity_{{ $product.ID }}" name="quantity" type="number" value="1"
+                                    style="color: var(--mainButtonColor-2);">
+                                <button data-track="product_add_quantity" type="button"
+                                    class="tw-bg-transparent tw-border-0 tw-p-0 tw-text-xl tw-text-btn-bg-color tw-w-1/3 tw-cursor-pointer disabled:tw-cursor-not-allowed tw-outline-none tw-flex tw-justify-center tw-items-center {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} btn product-info__qty_btn product-info__qty_incr"
+                                    data-click="increase" style="color: #080809;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="12px"
+                                        viewBox="0 0 12 12">
+                                        <polygon id="1"
+                                            points="7 1 7 5 11 5 11 7 6.999 7 7 11 5 11 4.999 7 1 7 1 5 5 5 5 1"
+                                            fill="var(--mainButtonColor-2)" fill-rule="evenodd" clip-rule="evenodd">
+                                        </polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        {{if $isBuy}}
+                        <button type="button"
+                            class="tw-flex-1 tw-mt-4 tw-w-full tw-text-btn-text-color button-bg-color tw-border button-border-color tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} tw-box-content tw-border-none tw-outline-none tw-p-0 tw-h-10 tw-text-sm tw-cursor-pointer active:tw-opacity-75 disabled:tw-opacity-40 disabled:tw-cursor-not-allowed {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} tw-relative btn btn-secondary product-info__add-to-cart"
+                            data-sku="{{$product.GetSKU}}" data-id="{{ $product.ID }}" data-price="{{$product.Price}}"
+                            data-uniqueid="{{ $product.UniqueID }}" data-click="addToCart" data-sold-out="Sold Out"
+                            data-on-sale='{{ get_macro_value("shop_add_to_cart") }}' data-unavailable="Unavailable"
+                            data-switch-variant="Update" data-added-to-bag-successfully="Added successfully">
+                            {{ get_macro_value("shop_add_to_cart") }}
+                        </button>
+                        <br />
+                        {{else}}
+                        <button type="button"
+                            class="tw-flex-1 tw-mt-4 tw-w-full tw-text-btn-text-color button-bg-color tw-border button-border-color tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} tw-box-content tw-border-none tw-outline-none tw-p-0 tw-h-10 tw-text-sm tw-cursor-pointer active:tw-opacity-75 disabled:tw-opacity-40 disabled:tw-cursor-not-allowed {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} tw-relative btn btn-secondary product-info__add-to-cart-dis"
+                            disabled>
+                            {{ get_macro_value("shop_sold_out") }}
+                        </button>
+                        <br />
+                        {{/if}}
+                        {{if $pageConfig.conventional_setting.buy_now }}
+                        {{if $isBuy }}
+                        <button type="button" class="tw-w-full tw-mt-4 tw-border tw-text-btn-font-size tw-tracking-btn-letter-spacing
+                                    {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}}
+                                    {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} tw-box-border tw-border-solid tw-bg-transparent
+                                    tw-outline-none tw-p-0 tw-h-10 tw-text-sm tw-cursor-pointer
+                                    disabled:tw-opacity-40 disabled:tw-cursor-not-allowed
+                                    {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} tw-relative
+                                    btn btn-primary product-info__buy-now" data-id="{{ $product.ID }}"
+                            data-uniqueid="{{ $product.UniqueID }}" data-click="submit">
+                            {{ get_macro_value("shop_buy_now") }}
+                        </button>
+                        {{else}}
+                        <button type="button" class="tw-w-full tw-mt-4 tw-border tw-text-btn-font-size tw-tracking-btn-letter-spacing
+                                    {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}}
+                                    {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} tw-box-border tw-border-solid tw-bg-transparent
+                                    tw-outline-none tw-p-0 tw-h-10 tw-text-sm tw-cursor-pointer
+                                    disabled:tw-opacity-40 disabled:tw-cursor-not-allowed
+                                    {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} tw-relative
+                                    btn btn-primary product-info__buy-now" data-id="{{ $product.ID }}"
+                            data-uniqueid="{{ $product.UniqueID }}" data-click="submit" disabled>
+                            {{ get_macro_value("shop_sold_out")}}
+                        </button>
+                        {{/if}}
+                        {{/if}}
+                        {{if $globalConfig.quickPay_enable }}
+                        <div class="quickpay-box  tw-mt-4">
+                            <button type="button" id="quickpay-btn" class="tw-w-full tw-rounded iframe-box">
+                                <img style="margin: 0;height: 22px;" src="{{ get_macro_value('paypal_img_btn') }}"
+                                    alt="PayPal">
+                            </button>
+                            <iframe style="height:50px;display:none;" id="payFrame" class="tw-w-full" frameborder="0"
+                                scrolling="no" sandbox="allow-popups allow-top-navigation allow-scripts"
+                                src=""></iframe>
+                        </div>
+                        {{/if}}
+                        {{if $pageConfig.shooingCar_num.added_to_cart }}
+                        <div class="tw-mt-4 product-info__marketing-added-to-cart"
+                            data-added-to-cart-min="{{$pageConfig.shooingCar_num.added_to_cart_min}}"
+                            data-added-to-cart-max="{{$pageConfig.shooingCar_num.added_to_cart_max}}"
+                            data-added-to-cart-interval="{{$pageConfig.shooingCar_num.added_to_cart_interval}}">
+                            <span class="tw-leading-none">{{@ get_macro_value("people_have") }}</span>
+                        </div>
+                        {{/if}}
+                    </div>
+                </div>
+                {{if $pageConfig.conventional_setting.share_the_love }}
+                <div class="tw-flex tw-justify-start tw-items-center tw-space-x-4 tw-mt-3 product-info__social-sharing">
+                    <span class="tw-text-base type-heading-font-family tw-text-title-color">{{get_macro_value("shop_product_share")}}</span>
+                    <a target="_blank" data-track="social_share"
+                        href="https://www.facebook.com/sharer.php?title={{ $product.Name }}&u=https://{{ fullDomain }}/"
+                        class="tw-w-8 tw-h-8 tw-rounded tw-bg-black tw-bg-opacity-5 tw-text-current tw-no-underline tw-flex tw-justify-center tw-items-center share-facebook dj_skin_text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20">
+                            <path
+                                d="M10,2 C14.418278,2 18,5.5941815 18,10.0278291 C18,14.1399434 14.9189418,17.5299347 10.9470097,18 L10.9468271,11.533047 L12.7491154,11.533047 L13,9.27438554 L10.9467445,9.27438554 L10.9467445,8.2602245 C10.9467445,7.93758241 10.9695447,7.70707609 11.060828,7.59182293 C11.1749115,7.38443401 11.402996,7.29221479 11.7679641,7.29221479 L12.9771998,7.29221479 L12.9771998,5.03346984 L10.9467445,5.03346984 L10.9468271,5.0104359 C10.5360934,5.0104359 10.1483251,5.05658724 9.69199102,5.24094222 C8.75660531,5.63276958 8.30035384,6.50864353 8.30035384,7.91454847 L8.30035384,9.27438554 L7,9.27438554 L7,11.533047 L8.30035384,11.533047 L8.3004599,17.874131 C4.69858316,17.0922006 2,13.876255 2,10.0278291 C2,5.5941815 5.581722,2 10,2 Z"
+                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                    <a target="_blank" data-track="social_share"
+                        href="https://twitter.com/share?text={{ $product.Name }}&amp;url=https://{{ fullDomain }}/"
+                        class="tw-w-8 tw-h-8 tw-rounded tw-bg-black tw-bg-opacity-5 tw-text-current tw-no-underline  tw-flex tw-justify-center tw-items-center share-twitter dj_skin_text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20">
+                            <path
+                                d="M17.4228296,6.36579146 C17.4228296,12.4196387 13.2122186,16.7789553 7.0192926,16.9702732 C4.40032154,17.1615912 2.60610932,16.4099849 1,15.2757426 C2.79421222,15.4670606 5.21061093,14.9067723 6.39710611,13.7588644 C4.60289389,13.7588644 3.59003215,12.8022746 2.99678457,11.5040455 L4.60289389,11.5040455 C2.99678457,10.9300916 1.78135048,9.79584935 1.78135048,7.91000079 C2.17202572,8.10131876 2.57717042,8.27897116 3.38745981,8.27897116 C1.98392283,7.52736485 1.18810289,5.06756238 2.18649518,3.55068419 C3.9807074,5.43653275 6.18006431,7.14472891 9.81189711,7.32238131 C8.79903537,3.55068419 14.022508,1.63750449 16.221865,4.11097253 C17.2347267,3.91965456 17.8279743,3.55068419 18.6093248,3.15438268 C18.4067524,4.11097253 17.8135048,4.67126087 17.0032154,5.04023124 C17.7990354,5.04023124 18.4067524,4.84891327 19,4.4799429 C18.8118971,5.23154921 18.0160772,5.99682109 17.4228296,6.36579146 L17.4228296,6.36579146 Z"
+                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                    
+                    <a target="_blank" data-track="social_share"
+                        href="https://pinterest.com/pin/create/button/?url=https://{{ fullDomain }}/&amp;media={{ $seoInfo.ShareImg }}&amp;description={{ $seoInfo.Description }}"
+                        class="tw-w-8 tw-h-8 tw-rounded tw-bg-black tw-bg-opacity-5 tw-text-current tw-no-underline tw-flex tw-justify-center tw-items-center share-pinterest dj_skin_text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20">
+                            <path
+                                d="M10.7720351,13.5608462 C10.1791367,13.5794703 9.61676647,13.2983812 9.2760611,12.8128113 L8.86959548,14.3576494 C8.6757707,14.9603398 8.40236161,15.5345181 8.05676023,16.0648243 C8.02805611,16.1519926 7.79035916,16.3248893 7.79035916,16.3248893 C7.70875884,16.1932728 7.65432662,16.0466802 7.63042252,15.8936556 C7.54440618,15.2738771 7.55199021,14.6447866 7.65279061,14.0272161 C7.77115908,13.5191821 8.41522566,10.7951712 8.41522566,10.7951712 C8.28312913,10.49037 8.21679287,10.1610886 8.22082488,9.82883132 C8.22082488,8.9255637 8.74556298,8.248857 9.39682959,8.248857 C9.84803139,8.24213697 10.2193609,8.60233041 10.2263689,9.05362821 C10.2270409,9.09078036 10.2252169,9.12793251 10.2208009,9.16479666 C10.1035844,9.9010236 9.92348769,10.6258265 9.68243073,11.3311413 C9.55455822,11.8366793 9.86070344,12.3500894 10.3660495,12.4778659 C10.4563858,12.500714 10.5495062,12.510122 10.6423386,12.50561 C11.7976072,12.50561 12.6871467,11.2871731 12.6871467,9.52806211 C12.7298669,8.11109644 11.6160705,6.92789171 10.1992008,6.88478754 C10.1219205,6.88209953 10.0445442,6.88315553 9.96716787,6.88805155 C8.41388166,6.82161929 7.1007884,8.02709611 7.03435614,9.58047832 L7.03435614,9.58086232 C7.03282013,9.62348649 7.03205213,9.66611066 7.03205213,9.70883084 C7.03109212,10.242977 7.1990928,10.7637791 7.51205405,11.1968368 C7.55851823,11.246853 7.5759903,11.3172213 7.55842223,11.3831735 C7.50955804,11.5871743 7.39838959,12.0344401 7.37678951,12.1231445 C7.34798939,12.245641 7.28405314,12.2705051 7.15915664,12.2128089 C6.31012924,11.6597506 5.81006324,10.7048348 5.83915136,9.69203077 C5.83915136,7.64242257 7.33042132,5.75678303 10.1368005,5.75678303 C12.243145,5.6507986 14.0368161,7.27205309 14.1431846,9.37839751 C14.1459686,9.4248617 14.1475046,9.47094188 14.1480064,9.51683007 C14.1544166,11.755175 12.740043,13.5608462 10.7720351,13.5608462 M10,2 C5.58167833,2 2,5.58167833 2,10 C2,14.4183217 5.58167833,18 10,18 C14.4182257,18 18,14.4183217 18,10 C18,5.58167833 14.4182257,2 10,2"
+                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                </div>
+                {{/if}}
+                {{if $pageConfig.conventional_setting.secure_payment_icon }}
+                <div style="padding-bottom:9.091%;" class="tw-relative tw-mt-3 secure_payment_icon">
+                    <img data-sizes="auto" data-src="{{$pageConfig.conventional_setting.secure_payment_icon.image }}"
+                        src="{{$pageConfig.conventional_setting.secure_payment_icon.image }}"
+                        class="tw-absolute tw-inset-0 tw-m-auto tw-w-full tw-h-full lazyload secure_payment_img" />
+                </div>
+                {{/if}}
+                {{if $pageConfig.conventional_setting.description_position == "side" }}
+
+                {{if $pageConfig.conventional_setting.description_position == 'tab' }}
+                <div class="plugin__bundle-combination tw-col-span-12 tw-row-span-1 tw-mt-5 empty:tw-hidden"></div>
+                {{/if}}
+                <div class="tw-col-span-12 tw-row-span-1 tw-mt-5 tw-flex tw-flex-wrap product-info__desc-tab product-info__desc bottom {{$pageConfig.conventional_setting.description_position }}"
+                    style="-ms-grid-column-span: 12; -ms-grid-row: 3;">
+                    {{if $pageConfig.conventional_setting.description_position == "tab" }}
+                    <div class="tw-flex tw-w-full tw-mx-5 lg:tw-mx-0 hide-scrollbar product-info__label_tabs">
+                        <label
+                            class="tw-text-title-color type-heading-font-family tw-pt-5 tw-pb-5 tw-cursor-pointer tw-text-base dj_skin_text product-info__desc-tab-header product-info__label_tabs_checked"
+                            for="r-{{$product.ID}}-1">
+                            {{ get_macro_value("shop_nav_description") }}
+                        </label>
+                        {{if $enable_comment}}
+                        <label
+                            class="tw-text-title-color type-heading-font-family tw-pt-5 tw-pb-5 shopview-reviews-header-label tw-hidden tw-cursor-pointer tw-text-base dj_skin_text product-info__desc-tab-header"
+                            for="r-{{$product.ID}}-2" style="display: inline;">
+                            {{ get_macro_value("shop_reviews") }}
+                        </label>
+                        {{/if}}
+                    </div>
+                    {{/if}}
+
+                    <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-1"
+                        class="tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-1" checked />
+                    <label
+                        class="tw-text-title-color tw-text-base type-heading-font-family tw-items-center tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_description_label"
+                        for="r-{{$product.ID}}-1">
+                        {{ get_macro_value("shop_nav_description") }}
+                    </label>
+                    <div
+                        class="tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar tw-overflow-hidden mce__content product-info__desc-tab-content product_detail_description_content">
+                        {{@ $product.Description }}
+                    </div>
+                    {{if $enable_comment}}
+                    <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-2"
+                        class=" tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-2" />
+                    <label
+                        class="tw-text-title-color tw-text-base type-heading-font-family tw-hidden tw-items-center tw-border-light-border-color tw-border-solid tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_reviews_label"
+                        for="r-{{$product.ID}}-2">
+                        {{ get_macro_value("shop_reviews") }}
+                    </label>
+                    <div class="tw-w-full tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar product_detail_reviews_content">
+                        <div class="shopview-reviews-container bootstrap">
+                            <h4 class="shopview-reviews-header__h">{{ get_macro_value("shop_review_title") }}</h4>
+                            <div class="shopview-reviews">
+                                <div class="shopview-reviews-header">
+                                    <div class="shopview-reviews-header__rating bootstrap">
+                                        <div class="shopview-reviews-header__rating_sum">
+                                            <div class="shopview-reviews-header__rating_sum-stars">
+                                                <div style="display: flex;align-items: center;justify-content: center;">
+                                                    <div
+                                                        class="shopview-reviews-rating-wrap d-inline-flex align-items-center">
+                                                        <div class="shopview-reviews-rating">
+                                                            <span class="shopview-reviews__rating-active"
+                                                                style="color:#FFC700;">
+                                                                <img class="comment-form-content-star score1"
+                                                                    src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                            </span>
+                                                            <span class="shopview-reviews__rating-active"
+                                                                style="color:#FFC700;">
+                                                                <img class="comment-form-content-star score2"
+                                                                    src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                            </span>
+                                                            <span class="shopview-reviews__rating-active"
+                                                                style="color:#FFC700;">
+                                                                <img class="comment-form-content-star score3"
+                                                                    src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                            </span>
+                                                            <span class="shopview-reviews__rating-active"
+                                                                style="color:#FFC700;">
+                                                                <img class="comment-form-content-star score4"
+                                                                    src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                            </span>
+                                                            <span class="shopview-reviews__rating-active"
+                                                                style="color:#FFC700;">
+                                                                <img class="comment-form-content-star score5"
+                                                                    src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="score-view"></div>
+                                                </div>
+                                                <p class="shopview-reviews-header__rating_sum-text">
+                                                    <span class="all-reviews-num"> 0 </span> {{
+                                                    get_macro_value("shop_reviews") }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="shopview-reviews-content">
+                                    <ul class="shopview-reviews-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+                {{/if}}
+                <div class="tw-block lg:tw-hidden" id="product-info__desc-tab-below_m"></div>
+            </div>
+        </form>
+        {{set isLayoutGrid = $pageConfig.general_settings.gallery_layout === 'grid'}}
+        {{set isDescPositionBelow = $pageConfig.conventional_setting.description_position === "below"}}
+        {{set isDescPositionTab = $pageConfig.conventional_setting.description_position === "tab"}}
+        {{set isDescPositionAccordion = $pageConfig.conventional_setting.description_position === "accordion"}}
+        
+        <div class="tw-col-span-12 {{if isLayoutGrid }}lg:tw-col-span-8{{else}}lg:tw-col-span-7{{/if}} lg:tw-row-span-1 {{if isDescPositionBelow }} lg:tw-row-span-1 {{/if}} lg:tw-pr-20 lg:tw-block product-info__desc-tab-below_pc"
+            id="product-info__desc-tab-below_pc" style="-ms-grid-row: 2;">
+            {{if isDescPositionBelow }}
+            <div class="tw-col-span-12 tw-row-span-1 tw-mt-5 tw-flex tw-flex-wrap product-info__desc-tab product-info__desc bottom {{$pageConfig.conventional_setting.description_position }}"
+                style="-ms-grid-column-span: 12; -ms-grid-row: 3;">
+                <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-1"
+                    class="tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-1" checked />
+                <label
+                    class="tw-text-title-color tw-px-5 lg:tw-px-0 tw-text-base type-heading-font-family tw-items-center tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_description_label"
+                    for="r-{{$product.ID}}-1">
+                    {{ get_macro_value("shop_nav_description") }}
+                </label>
+                <div
+                    class="tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar tw-overflow-hidden mce__content product-info__desc-tab-content product_detail_description_content">
+                    {{@ $product.Description }}
+                </div>
+                {{if $enable_comment}}
+                <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-2"
+                    class=" tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-2" />
+                <label
+                    class="tw-text-title-color tw-text-base tw-px-5 type-heading-font-family tw-hidden tw-items-center tw-border-light-border-color tw-border-solid tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_reviews_label"
+                    for="r-{{$product.ID}}-2">
+                    {{ get_macro_value("shop_reviews") }}
+                </label>
+                <div class="tw-w-full tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar product_detail_reviews_content">
+                    <div class="shopview-reviews-container bootstrap">
+                        <h4 class="shopview-reviews-header__h">{{ get_macro_value("shop_review_title") }}</h4>
+                        <div class="shopview-reviews">
+                            <div class="shopview-reviews-header">
+                                <div class="shopview-reviews-header__rating bootstrap">
+                                    <div class="shopview-reviews-header__rating_sum">
+                                        <div class="shopview-reviews-header__rating_sum-stars">
+                                            <div style="display: flex;align-items: center;justify-content: center;">
+                                                <div
+                                                    class="shopview-reviews-rating-wrap d-inline-flex align-items-center">
+                                                    <div class="shopview-reviews-rating">
+                                                        <span class="shopview-reviews__rating-active"
+                                                            style="color:#FFC700;">
+                                                            <img class="comment-form-content-star score1"
+                                                                src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                        </span>
+                                                        <span class="shopview-reviews__rating-active"
+                                                            style="color:#FFC700;">
+                                                            <img class="comment-form-content-star score2"
+                                                                src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                        </span>
+                                                        <span class="shopview-reviews__rating-active"
+                                                            style="color:#FFC700;">
+                                                            <img class="comment-form-content-star score3"
+                                                                src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                        </span>
+                                                        <span class="shopview-reviews__rating-active"
+                                                            style="color:#FFC700;">
+                                                            <img class="comment-form-content-star score4"
+                                                                src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                        </span>
+                                                        <span class="shopview-reviews__rating-active"
+                                                            style="color:#FFC700;">
+                                                            <img class="comment-form-content-star score5"
+                                                                src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="score-view"></div>
+                                            </div>
+                                            <p class="shopview-reviews-header__rating_sum-text">
+                                                <span class="all-reviews-num"> 0 </span> {{
+                                                get_macro_value("shop_reviews") }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shopview-reviews-content">
+                                <ul class="shopview-reviews-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+        </div>
+        {{if isDescPositionTab }}
+        <div class="plugin__bundle-combination tw-col-span-12 tw-row-span-1 tw-mt-10 empty:tw-hidden"></div>
+        <div class="tw-col-span-12 tw-row-span-1 tw-mt-5 tw-border-light-border-color tw-border-solid tw-flex tw-flex-wrap product-info__desc-tab product-info__desc bottom {{$pageConfig.conventional_setting.description_position }}"
+            style="-ms-grid-column-span: 12; -ms-grid-row: 3;">
+            <div class="tw-flex tw-w-full tw-mx-5 lg:tw-mx-0 hide-scrollbar product-info__label_tabs">
+                <label
+                    class="tw-text-title-color type-heading-font-family tw-pt-5 tw-pb-5 tw-cursor-pointer tw-text-base dj_skin_text product-info__desc-tab-header product-info__label_tabs_checked"
+                    for="r-{{$product.ID}}-1">
+                    {{ get_macro_value("shop_nav_description") }}
+                </label>
+                {{if $enable_comment}}
+                <label
+                    class="tw-text-title-color type-heading-font-family tw-pt-5 tw-pb-5 shopview-reviews-header-label tw-hidden tw-cursor-pointer tw-text-base dj_skin_text product-info__desc-tab-header"
+                    for="r-{{$product.ID}}-2" style="display: inline;">
+                    {{ get_macro_value("shop_reviews") }}
+                </label>
+                {{/if}}
+            </div>
+            <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-1"
+                class="tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-1" checked />
+            <label
+                class="tw-text-title-color tw-text-base type-heading-font-family tw-items-center tw-border-light-border-color tw-border-solid tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_description_label"
+                for="r-{{$product.ID}}-1">
+                {{ get_macro_value("shop_nav_description") }}
+            </label>
+            <div
+                class="tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar tw-overflow-hidden mce__content product-info__desc-tab-content product_detail_description_content">
+                {{@ $product.Description }}
+            </div>
+            {{if $enable_comment}}
+            <input autocomplete="off" type="checkbox" name="r-{{$product.ID}}-2"
+                class=" tw-hidden product-info__desc-tab-cb" id="r-{{$product.ID}}-2" />
+            <label
+                class="tw-text-title-color tw-text-base type-heading-font-family tw-hidden tw-items-center tw-border-light-border-color tw-border-solid tw-cursor-pointer dj_skin_text product-info__desc-tab-header product_detail_reviews_label"
+                for="r-{{$product.ID}}-2">
+                {{ get_macro_value("shop_reviews") }}
+            </label>
+            <div
+                class="tw-w-full tw-pt-1 tw-px-5 lg:tw-px-0 hide-scrollbar tw-overflow-hidden mce__content product-info__desc-tab-content product_detail_reviews_content">
+                <div class="shopview-reviews-container bootstrap">
+                    <div class="shopview-reviews">
+                        <div class="shopview-reviews-header">
+                            <div class="shopview-reviews-header__rating bootstrap">
+                                <div class="shopview-reviews-header__rating_sum">
+                                    <div class="shopview-reviews-header__rating_sum-stars">
+                                        <div class="shopview-reviews-header__h">{{ get_macro_value("shop_review_title")
+                                            }}</div>
+                                        <div style="display: flex;align-items: center;justify-content: center;">
+                                            <div class="shopview-reviews-rating-wrap d-inline-flex align-items-center">
+                                                <div class="shopview-reviews-rating">
+                                                    <span class="shopview-reviews__rating-active"
+                                                        style="color:#FFC700;">
+                                                        <img class="comment-form-content-star score1"
+                                                            src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                    </span>
+                                                    <span class="shopview-reviews__rating-active"
+                                                        style="color:#FFC700;">
+                                                        <img class="comment-form-content-star score2"
+                                                            src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                    </span>
+                                                    <span class="shopview-reviews__rating-active"
+                                                        style="color:#FFC700;">
+                                                        <img class="comment-form-content-star score3"
+                                                            src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                    </span>
+                                                    <span class="shopview-reviews__rating-active"
+                                                        style="color:#FFC700;">
+                                                        <img class="comment-form-content-star score4"
+                                                            src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                    </span>
+                                                    <span class="shopview-reviews__rating-active"
+                                                        style="color:#FFC700;">
+                                                        <img class="comment-form-content-star score5"
+                                                            src="/publicshare/resource/90/a378a161-e1ac-4b9f-bddd-da96dfd684ac.PNG" />
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="score-view"></div>
+                                        </div>
+                                        <p class="shopview-reviews-header__rating_sum-text">
+                                            <span class="all-reviews-num"> 0 </span> {{ get_macro_value("shop_reviews")
+                                            }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shopview-reviews-content">
+                            <ul class="shopview-reviews-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/if}}
+        </div>
+        {{/if}}
+        {{if $pageConfig.conventional_setting.description_position == "accordion" }}
+        <div
+            class="tw-text-title-color type-heading-font-family tw-text-base tw-col-span-12 tw-row-span-1 tw-leading-none tw-mt-15 lg:tw-mt-20 tw-px-5 lg:tw-px-0 tw-pb-8 tw-hidden customers_review_tilte">
+            {{ get_macro_value("shop_review_title") }}</div>
+        <div class="tw-col-span-12 tw-row-span-1 customers_review customers_review_below_desc tw-px-5 lg:tw-px-0"></div>
+        {{/if}}
+    </div>
+    <div class="tw-max-w-page tw-mx-auto lg:tw-px-general-layout-spacing">
+        {{if $pageConfig.conventional_setting.relative_products }}
+        {{ if $recommendProduct }}
+        <div id="relative_product__container"
+            class="tw-col-span-12 tw-row-span-1 tw-overflow-hidden tw-relative  tw-px-5 lg:tw-px-0 hide-scrollbar relative_product lazyload"
+            style="-ms-grid-column-span: 12; -ms-grid-row: 4;">
+            <div
+                class="tw-text-base tw-mt-5 lg:tw-mt-20 tw-mb-6 lg:tw-mb-9 tw-leading-tight tw-text-title-color type-heading-font-family relative_product__title ">
+                {{ get_macro_value("shop_user_also_like") }}
+            </div>
+            <div class="tw-group tw-flex tw-relative tw--mx-1.5 lg:tw--mx-2.5">
+                {{ if $recommendProduct > 4 }}
+                <div class="tw-w-full tw-absolute" style="padding-bottom: 25%;">
+                    <div class="tw-hidden lg:tw-block tw-opacity-0 lg:group-hover:tw-opacity-100 tw-absolute tw-z-10 tw-top-1/2 tw-left-6 lg:tw-left-7 tw-transform tw--translate-y-1/2 tw-cursor-pointer relative_product__pagination"
+                        data-direction="prev">
+                        <div class="tw-max-w-11 tw-max-h-11 tw-min-w-11 tw-min-h-11 tw-transform tw-transition-transform tw-duration-300 hover:tw-scale-110 tw-flex tw-items-center tw-justify-center tw-w-full tw-h-full tw-shadow-3 tw-rounded-full"
+                            style="color: #000000; background: #ffffff;">
+                            <svg class="tw-text-btn-bg-color" xmlns="http://www.w3.org/2000/svg" width="20px"
+                                height="20px" viewBox="0 0 20 20">
+                                <polygon
+                                    points="13.5050253 1.50502525 14.4949747 2.49497475 6.989 10 14.4949747 17.5050253 13.5050253 18.4949747 5.01005051 10"
+                                    fill="currentColor"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="tw-hidden lg:tw-block tw-opacity-0 lg:group-hover:tw-opacity-100 tw-absolute tw-z-10 tw-top-1/2 tw-right-6 lg:tw-right-7 tw-transform tw--translate-y-1/2 tw-cursor-pointer relative_product__pagination"
+                        data-direction="next">
+                        <div class="tw-max-w-11 tw-max-h-11 tw-min-w-11 tw-min-h-11 tw-transform tw-transition-transform tw-duration-300 hover:tw-scale-110 tw-flex tw-items-center tw-justify-center tw-w-full tw-h-full tw-shadow-3 tw-rounded-full"
+                            style="color: #000000; background: #ffffff;">
+                            <svg class="tw-transform tw-rotate-180 tw-text-btn-bg-color"
+                                xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20">
+                                <polygon
+                                    points="13.5050253 1.50502525 14.4949747 2.49497475 6.989 10 14.4949747 17.5050253 13.5050253 18.4949747 5.01005051 10"
+                                    fill="currentColor"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
+                <div class="tw-flex tw-w-full tw-overflow-auto relative_product__content"
+                    data-track="relative_products">
+                    {{ each $recommendProduct }}
+                    <div
+                        class="tw-w-38 lg:tw-w-1/4 tw-px-1.5 lg:tw-px-2.5 tw-flex-shrink-0 tw-box-border relative_product__item">
+                        <div class="product-snippet {{if $globalConfig.product_quick_view_on }}tw-relative tw-pb-5 tw-h-full tw-box-border {{/if}} tw-text-{{$globalConfig.product_layout }}"
+                            data-track-id="{{$value.ID}}">
+                            <a href="{{$value.URL}}"
+                                class="tw-relative tw-block tw-overflow-hidden tw-w-full {{if $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} product-snippet__img-wrapper common__img-wrapper_lazy product-snippet__img-hover"
+                                style="padding-bottom: 100%;">
+                                <img src="{{ $value.Images[0].Url }}"
+                                    class="tw-absolute tw-inset-0 tw-m-auto tw-h-full tw-w-full tw-object-cover {{if  $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} lazyload"
+                                    data-sizes="auto" alt="">
+                                {{ if $value.Images > 1 }}
+                                <img src="{{ $value.Images[1].Url }}"
+                                    class="tw-absolute tw-inset-0 tw-m-auto tw-h-full tw-w-full tw-object-cover tw-invisible {{if $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} lazyload"
+                                    data-sizes="auto" alt="">
+                                {{ else }}
+                                <img src="{{ $value.Images[0].Url }}"
+                                    class="tw-absolute tw-inset-0 tw-m-auto tw-h-full tw-w-full tw-object-cover tw-invisible {{if $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} lazyload"
+                                    data-sizes="auto" alt="">
+                                {{/if}}
+                                {{if $globalConfig.product_label_discount_on }}
+                                {{ if $value.OriginalPrice > $value.Price }}
+                                <div
+                                    class="tw-absolute tw-top-2 tw-left-2 lg:tw-top-4 lg:tw-left-4 tw-uppercase tw-leading-4 lg:tw-leading-5 tw-tracking-tight tw-text-xs tw-px-1 tw-bg-discount-label-bg-color tw-text-discount-label-text-color {{if $globalConfig.general_style == 'round'}}tw-rounded-full{{/if}}  product-info__header_tag">
+                                    {{if $globalConfig.product_label_discount_format == "percentage" }}
+                                    -{{$value.SavePercent}}
+                                    {{else $globalConfig.product_label_discount_format == "amount" }}
+                                    {{ get_macro_value("all_save") }} <span class='money symbol-price'
+                                        data-price="{{$value.SavePrice}}">{{ format_price($value.SavePrice, currencyRate) }}</span>
+                                    {{/if}}
+                                </div>
+                                {{/if}}
+                                {{/if}}
+                            </a>
+                            <h3 class="tw-m-0 tw-p-0 tw-mt-5 product-snippet__title-normal dj_skin_product_list_title">
+                                <a href="{{$value.URL}}"
+                                    class="tw-block tw-no-underline tw-text-title-color type-heading-font-family tw-text-sm lg:tw-text-snippet-font-size tw-tracking-snippet-letter-spacing tw-leading-snippet-line-height {{if $globalConfig.type_snippet_text_uppercase_on}} tw-uppercase {{/if}} lg:tw-transition-opacity lg:tw-duration-300 lg:hover:tw-opacity-60">
+                                    {{$value.Name}}
+                                </a>
+                            </h3>
+                            {{if $value.SubTitle}}
+                            <h4
+                                class="tw-m-0 tw-p-0 tw-mt-1 product-snippet__title-normal dj_skin_product_list_title dj_skin_product_list_subtitle">
+                                <a href="{{$value.URL}}"
+                                    class="tw-block tw-no-underline tw-text-title-color type-heading-font-family tw-text-xs tw-tracking-snippet-letter-spacing tw-leading-snippet-line-height {{if $globalConfig.type_snippet_text_uppercase_on}} tw-uppercase {{/if}} lg:tw-transition-opacity lg:tw-duration-300 lg:hover:tw-opacity-60">
+                                    {{$value.SubTitle}}
+                                </a>
+                            </h4>
+                            {{/if}}
+                            <div class="tw-mt-2.5 tw-text-0 tw-leading-none product-snippet__price-wrapper">
+                                <div
+                                    class="tw-inline-block tw-flex tw-mr-2 tw-max-w-full tw-truncate tw-text-price-color tw-text-sm lg:tw-text-price-font-size {{if $globalConfig.type_price_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}}">
+                                    {{ if $value.OriginalPrice > $value.Price }}
+                                      {{if $globalConfig.product_label_discount_format === 'percentage' }}
+                                      {{ get_macro_value("shop_header_from") }} <span class="money symbol-price tw-ml-1"
+                                          data-price="{{$value.OriginalPrice}}">{{format_price($value.OriginalPrice, currencyRate)}}</span>
+                                      {{ else }}
+                                      <span class="money symbol-price tw-mr-2" data-price="{{$value.Price}}">{{format_price($value.Price, currencyRate)}}</span>
+                                      <del class="tw-inline-block tw-max-w-full tw-truncate tw-text-sm tw-text-compare-at-price-color lg:tw-text-price-font-size 
+                                        money symbol-price" data-price="{{$value.OriginalPrice}}">{{format_price($value.OriginalPrice, currencyRate)}}</del>
+                                      {{/if}}
+                                    {{ else }}
+                                    <span class="money symbol-price"
+                                        data-price="{{$value.OriginalPrice}}">{{format_price($value.OriginalPrice, currencyRate)}}</span>
+                                    {{/if}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+        {{/if}}
+        {{/if}}
+        {{if $pageConfig.conventional_setting.description_position == "accordion" }}
+        <div
+            class="tw-text-title-color type-heading-font-family tw-text-base tw-col-span-12 tw-row-span-1 tw-leading-none tw-mt-15 lg:tw-mt-20 tw-px-5 lg:tw-px-0 tw-pb-8 tw-hidden customers_review_tilte">
+            {{ get_macro_value("shop_review_title") }}</div>
+        <div
+            class="tw-col-span-12 tw-row-span-1 customers_review customers_review_below_recent_view tw-px-5 lg:tw-px-0">
+        </div>
+        {{/if}}
+    </div>
+    <div class="tw-reviews-z-modal tw-reviews-flex tw-reviews-items-center tw-reviews-justify-center tw-reviews-fixed tw-reviews-inset-0 tw-reviews-w-full tw-reviews-overflow-auto tw-reviews-bg-black tw-reviews-bg-opacity-50 shopview-reviews__modal"
+        id="shopview-write-review" style="display: none;">
+        <div class="tw-reviews-absolute tw-reviews-inset-0 tw-reviews-m-auto tw-reviews-bg-white tw-reviews-overflow-auto tw-reviews-flex tw-reviews-flex-col shopview-reviews__write-review"
+            id="shopview-write-reviews-dialog">
+            <i
+                class="tw-reviews-p-4 tw-reviews-absolute tw-reviews-top-4 lg:tw-reviews-top-2 lg:tw-reviews-right-2 lg:tw-reviews-left-auto tw-reviews-cursor-pointer shopview-reviews__write-review__close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 16 16">
+                    <path
+                        d="M9.08373973,8 L14.7840494,2.29705621 C15.0719835,2.00668579 15.0719835,1.53834033 14.7840494,1.24796991 L14.7500176,1.21817841 C14.4595331,0.928700933 13.9897734,0.928700933 13.6992889,1.21817841 L8.00110629,6.92750609 L2.30505063,1.21605044 C2.01481433,0.927983186 1.54668519,0.927983186 1.25644889,1.21605044 L1.2224172,1.24584194 C1.08024702,1.38371894 1,1.57335537 1,1.77144907 C1,1.96954277 1.08024702,2.15917921 1.2224172,2.29705621 L6.92272682,8 L1.2224172,13.7029438 C0.934483002,13.9933142 0.934483002,14.4616597 1.2224172,14.7520301 L1.25432191,14.7839496 C1.54455821,15.0720168 2.01268734,15.0720168 2.30292364,14.7839496 L8.00323328,9.08100577 L13.7035429,14.7839496 C13.9937792,15.0720168 14.4619083,15.0720168 14.7521446,14.7839496 L14.7819224,14.7520301 C15.0698566,14.4616597 15.0698566,13.9933142 14.7819224,13.7029438 L9.08161274,8 L9.08373973,8 Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </i>
+            <div class="tw-reviews-w-full shopview-reviews__write-review__title">
+                <div
+                    class="tw-reviews-mt-8 tw-reviews-mb-5 lg:tw-reviews-mb-4 tw-reviews-text-center tw-reviews-text-base tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family">
+                    <font style="vertical-align: inherit;">
+                        <font style="vertical-align: inherit;">{{ get_macro_value("shop_review_writebutton") }}</font>
+                    </font>
+                </div>
+            </div>
+            <div
+                class="tw-reviews-overflow-auto tw-reviews-pb-8 tw-reviews-px-4 lg:tw-reviews-px-10 shopview-reviews__write-review__content">
+                <div
+                    class="tw-reviews-mt-8 lg:tw-reviews-mt-6 tw-reviews-text-sm tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family shopview-reviews__write-review__item">
+                    <span class="tw-reviews-mb-4 shopview-reviews__write-review__item-title">{{
+                        get_macro_value("shop_review_rating") }}*</span>
+                    <div class="tw-reviews-mt-4 shopview-reviews__write-review__item-edit_star">
+                        <div
+                            class="tw-reviews-inline-block tw-reviews-whitespace-no-wrap tw-reviews-leading-none tw-reviews-align-middle tw-reviews-text-0 shopview-reviews-rating-wrap">
+                            <div class="tw-reviews-inline-block tw-reviews-text-0 tw-reviews-text-review-color tw-reviews-align-middle shopview-reviews-rating"
+                                data-grade="5">
+                                <span class="shopview-reviews__rating-active" style=" color:#000000;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M8.38952243,2.73228964 L10.0085145,5.88178008 L13.6268078,6.38719035 C13.984352,6.43734556 14.1262983,6.85787777 13.8678488,7.09965164 L11.2498757,9.5495411 L11.8685476,13.0102511 C11.930147,13.3510494 11.5565334,13.6121137 11.2378236,13.4513598 L7.99983947,11.8168141 L4.76319444,13.4500738 C4.44448466,13.6108277 4.07087111,13.3510494 4.13247048,13.0089651 L4.75114239,9.54825507 L2.13183014,7.09965164 C1.87338062,6.85787777 2.01666611,6.43605953 2.37287115,6.38719035 L5.99116444,5.88178008 L7.6088174,2.73357567 C7.7695114,2.42235612 8.23016755,2.42235612 8.38952243,2.73228964 Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                                <span class="shopview-reviews__rating-active" style=" color:#000000;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M8.38952243,2.73228964 L10.0085145,5.88178008 L13.6268078,6.38719035 C13.984352,6.43734556 14.1262983,6.85787777 13.8678488,7.09965164 L11.2498757,9.5495411 L11.8685476,13.0102511 C11.930147,13.3510494 11.5565334,13.6121137 11.2378236,13.4513598 L7.99983947,11.8168141 L4.76319444,13.4500738 C4.44448466,13.6108277 4.07087111,13.3510494 4.13247048,13.0089651 L4.75114239,9.54825507 L2.13183014,7.09965164 C1.87338062,6.85787777 2.01666611,6.43605953 2.37287115,6.38719035 L5.99116444,5.88178008 L7.6088174,2.73357567 C7.7695114,2.42235612 8.23016755,2.42235612 8.38952243,2.73228964 Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                                <span class="shopview-reviews__rating-active" style=" color:#000000;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M8.38952243,2.73228964 L10.0085145,5.88178008 L13.6268078,6.38719035 C13.984352,6.43734556 14.1262983,6.85787777 13.8678488,7.09965164 L11.2498757,9.5495411 L11.8685476,13.0102511 C11.930147,13.3510494 11.5565334,13.6121137 11.2378236,13.4513598 L7.99983947,11.8168141 L4.76319444,13.4500738 C4.44448466,13.6108277 4.07087111,13.3510494 4.13247048,13.0089651 L4.75114239,9.54825507 L2.13183014,7.09965164 C1.87338062,6.85787777 2.01666611,6.43605953 2.37287115,6.38719035 L5.99116444,5.88178008 L7.6088174,2.73357567 C7.7695114,2.42235612 8.23016755,2.42235612 8.38952243,2.73228964 Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                                <span class="shopview-reviews__rating-active" style=" color:#000000;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M8.38952243,2.73228964 L10.0085145,5.88178008 L13.6268078,6.38719035 C13.984352,6.43734556 14.1262983,6.85787777 13.8678488,7.09965164 L11.2498757,9.5495411 L11.8685476,13.0102511 C11.930147,13.3510494 11.5565334,13.6121137 11.2378236,13.4513598 L7.99983947,11.8168141 L4.76319444,13.4500738 C4.44448466,13.6108277 4.07087111,13.3510494 4.13247048,13.0089651 L4.75114239,9.54825507 L2.13183014,7.09965164 C1.87338062,6.85787777 2.01666611,6.43605953 2.37287115,6.38719035 L5.99116444,5.88178008 L7.6088174,2.73357567 C7.7695114,2.42235612 8.23016755,2.42235612 8.38952243,2.73228964 Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                                <span class="shopview-reviews__rating-active" style=" color:#000000;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M8.38952243,2.73228964 L10.0085145,5.88178008 L13.6268078,6.38719035 C13.984352,6.43734556 14.1262983,6.85787777 13.8678488,7.09965164 L11.2498757,9.5495411 L11.8685476,13.0102511 C11.930147,13.3510494 11.5565334,13.6121137 11.2378236,13.4513598 L7.99983947,11.8168141 L4.76319444,13.4500738 C4.44448466,13.6108277 4.07087111,13.3510494 4.13247048,13.0089651 L4.75114239,9.54825507 L2.13183014,7.09965164 C1.87338062,6.85787777 2.01666611,6.43605953 2.37287115,6.38719035 L5.99116444,5.88178008 L7.6088174,2.73357567 C7.7695114,2.42235612 8.23016755,2.42235612 8.38952243,2.73228964 Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="tw-reviews-mt-8 lg:tw-reviews-mt-6 tw-reviews-text-sm tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family shopview-reviews__write-review__item">
+                    <div class="tw-reviews-mb-4 shopview-reviews__write-review__item-title">{{
+                        get_macro_value("shop_review_empty_name") }}*</div>
+                    <input
+                        class="tw-reviews-h-9 tw-reviews-w-full tw-reviews-px-3 tw-reviews-border tw-reviews-border-solid tw-reviews-border-light-border-color tw-reviews-box-border tw-reviews-text-text-color lg:tw-reviews-text-text-font-size type-text-font-family tw-reviews-leading-text-line-height  shopview-reviews-placeholder-color "
+                        name="write-review-name" type="text" id="shopview-reviews__write-review__username"
+                        placeholder="{{ get_macro_value('shop_review_empty_name') }}">
+                    <div
+                        class="tw-reviews-relative tw-reviews-mt-1 tw-reviews-text-sm tw-reviews-text-red-600 shopview-reviews__write-review__tips">
+                    </div>
+                </div>
+                <div
+                    class="tw-reviews-mt-8 lg:tw-reviews-mt-6 tw-reviews-text-sm tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family shopview-reviews__write-review__item">
+                    <div class="tw-reviews-mb-4 shopview-reviews__write-review__item-title">{{
+                        get_macro_value("shop_review_empty_email") }}*</div>
+                    <input
+                        class="tw-reviews-h-9 tw-reviews-w-full tw-reviews-px-3 tw-reviews-border tw-reviews-border-solid tw-reviews-border-light-border-color tw-reviews-box-border tw-reviews-text-text-color lg:tw-reviews-text-text-font-size type-text-font-family tw-reviews-leading-text-line-height  shopview-reviews-placeholder-color "
+                        name="write-review-email" type="text" id="shopview-reviews__write-review__email"
+                        placeholder="{{ get_macro_value('shop_review_empty_email') }}">
+                    <div
+                        class="tw-reviews-relative tw-reviews-mt-1 tw-reviews-text-sm tw-reviews-text-red-600 shopview-reviews__write-review__tips">
+                    </div>
+                </div>
+                <div
+                    class="tw-reviews-mt-8 lg:tw-reviews-mt-6 tw-reviews-text-sm tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family shopview-reviews__write-review__item">
+                    <div class="tw-reviews-mb-4 shopview-reviews__write-review__item-title">{{
+                        get_macro_value("shop_form_textarea") }}*</div>
+                    <div class="tw-reviews-relative shopview-reviews__write-review__content-wrapper" number="0/1500">
+                        <textarea
+                            class="tw-reviews-h-20 tw-reviews-w-full tw-reviews-p-3 tw-reviews-border tw-reviews-border-solid tw-reviews-border-light-border-color tw-reviews-resize-none tw-reviews-box-border tw-reviews-text-text-color lg:tw-reviews-text-text-font-size type-text-font-family tw-reviews-leading-text-line-height  shopview-reviews-placeholder-color "
+                            name="write-review-content" cols="40" rows="5" id="shopview-reviews__write-review__content"
+                            maxlength="1500" placeholder="{{ get_macro_value('shop_form_textarea') }}"></textarea>
+                        <div
+                            class="tw-reviews-relative tw-reviews-mt-1 tw-reviews-text-sm tw-reviews-text-red-600 shopview-reviews__write-review__tips">
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="tw-reviews-mt-8 lg:tw-reviews-mt-6 tw-reviews-text-sm tw-reviews-leading-none tw-reviews-text-title-color type-heading-font-family shopview-reviews__write-review__item">
+                    <div class="tw-reviews-mb-4 shopview-reviews__write-review__item-title">{{
+                        get_macro_value("shop_review_photo") }}</div>
+                    <form id="shopview-reviews-file-form" class="tw-reviews-flex tw-reviews-flex-wrap"
+                        action="/api/file/upload" method="post" enctype="multipart/form-data">
+                        <div
+                            class="tw-reviews-relative tw-reviews-w-30 tw-reviews-h-30 tw-reviews-mr-2.5 tw-reviews-inline-flex tw-reviews-items-center tw-reviews-justify-center tw-reviews-cursor-pointer tw-reviews-border tw-reviews-border-solid tw-reviews-border-light-border-color  shopview-reviews__write-review__image">
+                            <label
+                                class="tw-reviews-w-full tw-reviews-h-full tw-reviews-inline-flex tw-reviews-items-center tw-reviews-justify-center tw-reviews-cursor-pointer shopview-reviews__write-review__upload">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24">
+                                    <path
+                                        d="M13.4310423,4 C13.9668639,4 14.6885025,4.21314368 15.1818516,4.5085205 L15.3372781,4.60984553 L16.3632226,5.33970442 C16.6561473,5.54832017 17.1929061,5.7323516 17.5962795,5.77067197 L17.7405553,5.77797532 L19.7241693,5.77797532 C20.9179711,5.77797532 21.9102127,6.63282183 21.9942378,7.73100589 L22,7.88220913 L22,17.8957662 C22,19.0156587 21.0604958,19.9183829 19.8857534,19.9947636 L19.7241693,20 L4.27583068,20 C3.07767508,20 2.08940874,19.1467802 2.00573748,18.0471816 L2,17.8957662 L2,7.88220913 C2,6.76231658 2.93783842,5.85959246 4.11402932,5.78321171 L4.27583068,5.77797532 L6.4005462,5.77797532 C6.42268684,5.77797532 6.44445824,5.77951909 6.46575371,5.78250241 L6.53072371,5.77797532 C6.73941737,5.77797534 7.16068785,5.62619458 7.4883897,5.42745028 L7.6222121,5.33970442 L8.64815658,4.60984553 C9.08484297,4.29861096 9.79509331,4.05362374 10.3687829,4.00773864 L10.5543924,4 L13.4310423,4 Z M13.4310423,4.88898767 L10.5543924,4.88898767 C10.1999317,4.88898767 9.66983386,5.0448522 9.32147174,5.24163969 L9.18434228,5.32814757 L8.15839781,6.05800644 C7.67865271,6.4002667 6.98406918,6.66696299 6.53072371,6.66696299 C6.50858308,6.66696299 6.48681167,6.66541923 6.4655162,6.66243591 L6.4005462,6.66696299 L4.27583068,6.66696299 C3.56150433,6.66696299 2.98639481,7.14982915 2.91729645,7.75883235 L2.91033228,7.88220913 L2.91033228,17.8957662 C2.91033228,18.5200022 3.43919622,19.0418831 4.13463028,19.1046798 L4.27583068,19.1110123 L19.723259,19.1110123 C20.4367319,19.1110123 21.0125882,18.6273649 21.0817832,18.0189965 L21.0887574,17.8957662 L21.0887574,7.88220913 C21.0887574,7.25963995 20.5566931,6.73630056 19.8638593,6.67331505 L19.723259,6.66696299 L17.7405553,6.66696299 C17.1981793,6.66696299 16.4751479,6.4538193 15.9822494,6.15909056 L15.8270369,6.05800644 L14.8010924,5.32814757 C14.5119481,5.12201357 13.9886208,4.94038227 13.5921427,4.89819529 L13.4310423,4.88898767 Z M11.9927173,7.98977664 C14.2551492,7.98977664 16.0892126,9.78083665 16.0892126,11.9902211 C16.0892126,14.1996056 14.2551492,15.9906656 11.9927173,15.9906656 C9.7302855,15.9906656 7.89622212,14.1996056 7.89622212,11.9902211 C7.89622212,9.78083665 9.7302855,7.98977664 11.9927173,7.98977664 Z M11.9927173,8.87876431 C10.2330481,8.87876431 8.8065544,10.271811 8.8065544,11.9902211 C8.8065544,13.7086313 10.2330481,15.101678 11.9927173,15.101678 C13.7523865,15.101678 15.1788803,13.7086313 15.1788803,11.9902211 C15.1788803,10.271811 13.7523865,8.87876431 11.9927173,8.87876431 Z M17.9098369,8.55325882 C18.1915151,8.39442622 18.5385714,8.39442622 18.8202496,8.55325882 C19.1019278,8.71209141 19.2754253,9.00562102 19.2753755,9.32325814 C19.2754253,9.64089525 19.1019278,9.93442486 18.8202496,10.0932575 C18.5385714,10.2520901 18.1915151,10.2520901 17.9098369,10.0932575 C17.6281586,9.93442486 17.4546612,9.64089525 17.4547109,9.32325814 C17.4546612,9.00562102 17.6281586,8.71209141 17.9098369,8.55325882 Z"
+                                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                </svg>
+                                <input name="photo[]" type="file" accept="image/*"
+                                    class="tw-reviews-hidden shopview-reviews-file-input">
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <button
+                    class="tw-reviews-mt-6 tw-reviews-leading-10 tw-reviews-h-10 tw-reviews-w-38 tw-reviews-p-0 tw-reviews-cursor-pointer tw-reviews-outline-none tw-reviews-border-none tw-reviews-text-btn-text-color tw-reviews-bg-btn-bg-color tw-reviews-border tw-reviews-border-btn-bg-color lg:tw-reviews-text-btn-font-size tw-reviews-tracking-btn-letter-spacing type-heading-font-family hover:tw-reviews-opacity-75 active:tw-reviews-opacity-75 shopview-reviews-header__write-btn-container shopview-reviews__write-review__post"
+                    style="display: block;">
+                    {{ get_macro_value("all_Submit") }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<button class="back-to-top" type="button" data-back-to-top="" aria-hidden="true" tabindex="-1">
+    <svg width="50px" height="29px" viewBox="0 0 50 29" version="1.1" xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g fill="#FFF">
+                <path
+                    d="M27.1706587,0.898203593 L49.1017964,22.754491 C50.2994012,24.0269461 50.2994012,25.9730539 49.1017964,27.1706587 C47.9041916,28.3682635 45.8832335,28.3682635 44.6856287,27.1706587 L25,7.48502994 L5.31437126,27.1706587 C4.04191617,28.3682635 2.09580838,28.3682635 0.898203593,27.1706587 C-0.299401198,25.9730539 -0.299401198,24.0269461 0.898203593,22.754491 L22.754491,0.898203593 C24.0269461,-0.299401198 25.9730539,-0.299401198 27.1706587,0.898203593 Z">
+                </path>
+            </g>
+        </g>
+    </svg>
+</button>
+<div class="plugin-container__bottom-fixed bootstrap d-md-none">
+    <div class="bootstrap shoplazza-add-to-cart shoplazza-add-to-cart-simple shoplazza-add-to-cart__fixed-down"
+        style="top: unset; bottom: -100%; z-index: 1029; max-height: 0px; position: initial;">
+        <div class="d-md-none">
+            <button class="shoplazza-add-to-cart__btn shoplazza-add-to-cart-simple__btn product-info__add-to-cart"
+                data-sku="{{$product.GetSKU}}" data-id="{{ $product.ID }}" data-price="{{$product.Price}}"
+                data-uniqueid="{{ $product.UniqueID }}">{{ get_macro_value("shop_add_to_cart") }} </button>
+        </div>
+        {{if $landing_coupon_alert}}
+        <span class="d-md-none coupon-msg d-none">{{ get_macro_value("alert_msg_2") }}1</span>
+        {{else}}
+        <span class="d-md-none">{{ get_macro_value("all_awayfromshippingfee_4") }} {{ format_price(69.0, currencyRate)}}</span>
+        {{/if}}
+    </div>
+</div>
+</div>
+<div class="sale_alert-div">
+    <div class="sale_alert-content">
+        {{if $product.Images.length}} <img class="sale_product-img" src="{{ $product.Images[0].Url }}"> {{/if}}
+        <div class="sale_product-info">
+            <div class="sale_product-shopping">🛍️</div>
+            <div class="sale_product-info-name">O***e</div>
+            <div class="sale_product-info-pname">purchased【MYSTERY-BOX GET 2】</div>
+        </div>
+    </div>
+</div>
+{{if $landing_coupon_alert}}
+<button class="pt_popup">
+    <svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M360 180C360 279.411 279.411 360 180 360C80.5887 360 0 279.411 0 180C0 80.5887 80.5887 0 180 0C279.411 0 360 80.5887 360 180Z" fill="white" fill-opacity="0.75"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M180 355C276.65 355 355 276.65 355 180C355 83.3502 276.65 5 180 5C83.3502 5 5 83.3502 5 180C5 276.65 83.3502 355 180 355ZM180 360C279.411 360 360 279.411 360 180C360 80.5887 279.411 0 180 0C80.5887 0 0 80.5887 0 180C0 279.411 80.5887 360 180 360Z" fill="#DDDDDD"/>
+        <path d="M243.538 128.933C238.244 128.933 233.348 130.481 229.1 132.999C229.207 131.658 229.306 130.31 229.306 128.933C229.306 115.69 224.059 102.989 214.718 93.6251C205.376 84.2608 192.707 79 179.497 79C166.287 79 153.618 84.2608 144.277 93.6251C134.935 102.989 129.688 115.69 129.688 128.933C129.688 130.31 129.78 131.658 129.894 132.999C125.536 130.362 120.547 128.957 115.456 128.933C110.073 128.934 104.8 130.466 100.25 133.351C95.6994 136.236 92.0587 140.355 89.7499 145.231C87.4412 150.106 86.5593 155.538 87.2064 160.896C87.8535 166.254 90.0032 171.319 93.406 175.501C96.8087 179.683 101.325 182.813 106.43 184.525C111.536 186.238 117.021 186.464 122.25 185.177C127.478 183.89 132.235 181.143 135.969 177.254C139.702 173.366 142.259 168.496 143.343 163.209C147.984 168.155 153.586 172.095 159.804 174.788C166.022 177.481 172.724 178.869 179.497 178.867C186.27 178.869 192.972 177.481 199.19 174.788C205.408 172.095 211.01 168.155 215.651 163.209C217.079 170.125 221.014 176.265 226.695 180.442C232.376 184.618 239.401 186.534 246.41 185.82C253.419 185.106 259.915 181.812 264.641 176.575C269.368 171.337 271.99 164.529 272 157.467C272 149.899 269.001 142.642 263.664 137.291C258.326 131.94 251.086 128.933 243.538 128.933V128.933Z" fill="#F7E2CA"/>
+        <path d="M102.021 190.52L115.8 279.951C116.059 281.635 116.913 283.17 118.208 284.28C119.502 285.389 121.151 285.999 122.857 286H237.143C238.849 285.999 240.498 285.389 241.792 284.28C243.087 283.17 243.941 281.635 244.2 279.951L257.986 190.52C264.497 187.813 270.062 183.243 273.979 177.385C277.896 171.528 279.991 164.644 280 157.6C280 137.933 263.979 121.933 244.286 121.933C241.771 121.933 239.264 122.219 236.793 122.768C233.65 94.256 209.371 72 180 72C150.629 72 126.357 94.256 123.207 122.768C120.748 122.216 118.235 121.936 115.714 121.933C96.0214 121.933 80 137.933 80 157.6C80.0097 164.645 82.1057 171.529 86.0242 177.387C89.9427 183.245 95.5086 187.814 102.021 190.52ZM231.014 271.733H208.571L214.382 199.277C214.382 198.331 214.005 197.424 213.336 196.755C212.666 196.086 211.758 195.71 210.81 195.71C209.863 195.71 208.955 196.086 208.285 196.755C207.615 197.424 207.239 198.331 207.239 199.277L201.429 271.733H158.571L152.471 196.755C152.471 195.809 152.095 194.902 151.425 194.233C150.756 193.564 149.847 193.188 148.9 193.188C147.953 193.188 147.044 193.564 146.375 194.233C145.705 194.902 145.329 195.809 145.329 196.755L151.429 271.733H128.986L116.886 193.188C122.951 192.982 128.865 191.241 134.073 188.13C139.282 185.018 143.614 180.637 146.664 175.398C156.355 182.416 168.029 186.176 180 186.133C191.971 186.173 203.646 182.411 213.336 175.391C216.385 180.634 220.718 185.017 225.927 188.13C231.137 191.243 237.054 192.984 243.121 193.188L231.007 271.733H231.014ZM115.714 136.2C119.543 136.219 123.294 137.279 126.564 139.267C127.689 139.931 128.974 140.274 130.28 140.26C131.586 140.245 132.864 139.873 133.973 139.184C135.082 138.494 135.981 137.515 136.571 136.351C137.161 135.187 137.421 133.884 137.321 132.583C137.216 131.414 137.156 130.241 137.143 129.067C137.143 105.462 156.364 86.2667 180 86.2667C203.636 86.2667 222.857 105.462 222.857 129.067C222.857 130.244 222.764 131.399 222.671 132.548C222.569 133.85 222.825 135.156 223.413 136.323C224.002 137.491 224.899 138.474 226.008 139.168C227.117 139.861 228.395 140.238 229.703 140.257C231.012 140.275 232.3 139.936 233.429 139.274C236.879 137.234 240.536 136.2 244.286 136.2C256.1 136.2 265.714 145.801 265.714 157.6C265.714 169.399 256.1 179 244.286 179C239.353 178.989 234.575 177.285 230.751 174.173C226.928 171.061 224.292 166.731 223.286 161.909C223.024 160.63 222.416 159.448 221.529 158.492C220.641 157.535 219.507 156.84 218.251 156.482C216.994 156.124 215.664 156.118 214.404 156.464C213.145 156.809 212.004 157.493 211.107 158.442C207.123 162.693 202.305 166.079 196.953 168.389C191.601 170.698 185.83 171.882 180 171.867C174.171 171.882 168.401 170.697 163.05 168.388C157.7 166.078 152.883 162.692 148.9 158.442C148.002 157.492 146.861 156.806 145.6 156.46C144.339 156.113 143.007 156.119 141.749 156.477C140.491 156.835 139.356 157.53 138.467 158.488C137.578 159.446 136.969 160.629 136.707 161.909C135.701 166.73 133.066 171.059 129.244 174.171C125.422 177.282 120.645 178.987 115.714 179C103.9 179 94.2857 169.399 94.2857 157.6C94.2857 145.801 103.9 136.2 115.714 136.2Z" fill="#6B3601"/>
+        <path d="M242.834 61.1832C241.504 58.3418 239.022 56.4341 235.387 55.4602C230.413 54.1274 226.533 55.0636 223.747 58.2686C222.144 60.1203 220.625 63.3392 219.191 67.925L203.294 63.6653C205.446 56.7054 208.25 51.3664 211.707 47.6484C218.278 40.5691 227.131 38.5211 238.265 41.5044C247.065 43.8624 253.415 48.1711 257.315 54.4306C261.225 60.6521 262.111 67.7538 259.972 75.7358C258.332 81.8553 255.039 86.7985 250.093 90.5655C246.837 93.0744 241.935 95.5292 235.387 97.9299L227.607 100.795C222.739 102.587 219.367 103.924 217.49 104.806C215.652 105.698 213.987 106.862 212.495 108.295L248.824 118.029L244.989 132.34L188 117.07C189.742 111.181 192.475 106.108 196.199 101.851C200.01 96.9649 207.083 92.6067 217.418 88.7764C226.391 85.4367 232.298 82.9049 235.138 81.1809C239.511 78.4825 242.273 74.9857 243.424 70.6906C244.361 67.1938 244.164 64.0246 242.834 61.1832Z" fill="#F7E2CA"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M207.565 53.4214C208.822 51.1901 210.203 49.2656 211.707 47.648C218.278 40.5687 227.131 38.5207 238.265 41.504C247.065 43.8619 253.415 48.1707 257.315 54.4301C261.225 60.6516 262.111 67.7533 259.972 75.7353C258.332 81.8548 255.039 86.7981 250.093 90.5651C246.837 93.074 241.935 95.5288 235.387 97.9295L227.607 100.795C227.522 100.826 227.437 100.857 227.353 100.888C222.622 102.633 219.334 103.939 217.49 104.805C215.651 105.698 213.986 106.861 212.495 108.295L248.824 118.029L244.989 132.339L188 117.069C189.1 113.348 190.597 109.953 192.489 106.884C193.591 105.096 194.828 103.418 196.199 101.85C200.01 96.9645 207.082 92.6063 217.418 88.776C226.391 85.4363 232.298 82.9044 235.138 81.1805C239.511 78.482 242.273 74.9852 243.424 70.6902C244.361 67.1933 244.164 64.0242 242.834 61.1827C241.504 58.3413 239.022 56.4336 235.387 55.4597C230.413 54.1269 226.533 55.0631 223.747 58.2682C222.143 60.1199 220.625 63.3387 219.191 67.9246L203.294 63.6649C204.509 59.7331 205.933 56.3186 207.565 53.4214ZM231.786 65.9199C231.981 65.951 232.231 66.002 232.54 66.0849C232.725 66.1345 232.872 66.1822 232.985 66.2237C233.028 66.5221 233.019 67.0196 232.799 67.8432C232.493 68.9818 231.777 70.2904 229.514 71.724C229.577 71.5541 229.635 71.3818 229.69 71.2071C230.304 69.2417 230.87 67.7904 231.354 66.7646C231.526 66.3997 231.672 66.1229 231.786 65.9199ZM214.605 78.0839L200.447 74.2901C197.558 73.5162 195.11 71.6 193.664 68.9826C192.219 66.3652 191.901 63.2721 192.784 60.4155C195.227 52.517 198.685 45.5017 203.645 40.1642C203.646 40.1631 203.647 40.1621 203.648 40.1611C203.649 40.1601 203.65 40.159 203.65 40.158C213.585 29.4604 226.959 27.0865 241.112 30.8788C251.934 33.7786 260.937 39.4526 266.64 48.5957C272.38 57.7402 273.417 68.0582 270.597 78.5823C268.343 86.9956 263.692 94.0269 256.783 99.2972C253.663 101.696 249.815 103.819 245.458 105.739L251.671 107.404C257.539 108.976 261.021 115.008 259.449 120.876L255.615 135.186C254.042 141.055 248.01 144.537 242.142 142.965L185.153 127.694C182.287 126.927 179.853 125.034 178.403 122.446C176.953 119.858 176.61 116.794 177.452 113.949C179.576 106.768 182.971 100.333 187.726 94.8311C193.45 87.648 202.761 82.4774 213.588 78.4642C213.933 78.3357 214.272 78.209 214.605 78.0839Z" fill="#6B3601"/>
+    </svg>
+</button>
+
+{{if pageConfig.datas[1]}}
+{{set $textConfig = {data: pageConfig.datas[1].data, datas:pageConfig.datas[1], ...$data } }}
+{{include "/src/components/text/index.html" $textConfig}}
+{{/if}}
+<div class="alert-plug alert-hidden">
+    <div class="alert-bg"></div>
+    <div class="alert-div">
+        <img class="alert-close_btn close-alert-window" src="/publicshare/resource/86/c607b5da-d623-4d54-95c4-3d37d49db040.PNG">
+        <div class="source-a">
+            <div class="alert_bg1">
+                <img src='{{get_macro_value("coupon_alert_img4")}}' />
+            </div>
+            <div class="alert_bg_bot">
+                <img class="mb-image" src="/publicshare/resource/81/01be4a05-a07d-4213-a7b9-1c286e1a8be6.PNG" />
+                <img class="pc-image" src="/publicshare/resource/81/b7232e28-b63f-4ba4-8dc7-8fa677a7bcaa.PNG" />
+            </div>
+            <div class="alert-content">
+                <div class="alert_msg_3">{{ get_macro_value("coupon_alert_title") }}</div>
+                <div class="alert-content_input">
+                    <input type="email" id="u_email" placeholder='{{ get_macro_value("alert_msg_4") }}'>
+                    <button class="alert-submit" disabled>{{ get_macro_value("alert_msg_5") }}</button>
+                </div>
+                <div class="alert_msg_11 alert-hidden">{{ get_macro_value("alert_msg_11") }}</div>
+                <div class="btn-div">
+                    <a class="no-thanks close-alert-window" href="#">{{ get_macro_value("alert_msg_7") }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="source-b alert-hidden">
+            <div class="alert_bg1">
+                <img src='{{ get_macro_value("coupon_alert_img3") }}' />
+            </div>
+            <div class="alert_bg_bot">
+                <img class="mb-image" src="/publicshare/resource/81/01be4a05-a07d-4213-a7b9-1c286e1a8be6.PNG" />
+                <img class="pc-image" src="/publicshare/resource/81/b7232e28-b63f-4ba4-8dc7-8fa677a7bcaa.PNG" />
+            </div>
+            <div class="alert-content">
+                <span class="alert_msg_7">{{ get_macro_value("coupon_alert_title1") }}</span>
+                <div class="alert_msg_8">{{ get_macro_value("alert_msg_source") }}</div>
+                <div class="alert-code_div">CODE : </div>
+                <div class="alert-time_div">{{ get_macro_value("coupon_alert_title2") }}</div>
+                <div class="btn-div">
+                    <a class="no-thanks close-alert-window" href="#">{{ get_macro_value("alert_msg_1") }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{/if}}
+
+
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+
+<script>
+    window.product = JSON.parse(decodeURIComponent("{{@ $product | to_json | url_encode }}"))
+    window.productObj ={
+        ProductInfo: window.product,
+        VariationRows: JSON.parse(decodeURIComponent("{{@ product.VariationRows | to_json | url_encode }}")),
+        Variations: JSON.parse(decodeURIComponent("{{@ product.Variations | to_json | url_encode }}"))
+    }
+    window.comments = JSON.parse(decodeURIComponent("{{@ comments | to_json | url_encode }}"))
+    window.siteSettings = {
+        currencyRate: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}")),
+        commentEnabled: "{{commentEnabled}}".toLowerCase() === 'true',
+        lang: '{{language}}',
+        coupon: JSON.parse(decodeURIComponent("{{@ coupon | to_json | url_encode }}")),
+        siteID: '{{siteID}}',
+        landing_coupon_alert_time: Number('{{landingCouponTime}}'), 
+        globalSave: JSON.parse(decodeURIComponent("{{@ globalSave | to_json | url_encode }}"))
+    }
+    window.globalConfig = JSON.parse(decodeURIComponent("{{@ $globalConfig | to_json | url_encode }}"))
+    window.pageConfig = JSON.parse(decodeURIComponent("{{@ $pageConfig | to_json | url_encode }}")),
+    window.macroValue = {
+        shop_thank_text1: "{{ get_macro_value('shop_thank_text1') }}",
+        all_failed : '{{ get_macro_value("all_failed") }}',
+        shop_review_wrong_email: '{{ get_macro_value("shop_review_wrong_email")}}',
+        off_label:'{{ get_macro_value("off_label") }}',
+        order_over_label: '{{@ get_macro_value("order_over_label") }}',
+        get_label: '{{ get_macro_value("get_label") }}',
+        copy_code: '{{ get_macro_value("copy_code") }}',
+        all_success: '{{ get_macro_value("all_success") }}',
+        global_save_html: '{{@ get_macro_value("global_save_html") }}',
+        global_discount_html: '{{@ get_macro_value("global_discount_html") }}',
+        global_save_discount_html: '{{@ get_macro_value("global_save_discount_html") }}',
+        all_failed: '{{ get_macro_value("all_failed") }}',
+        no_reviews: '{{@ get_macro_value("no_reviews") }}',
+        comment_style: '{{@ get_macro_value("comment_style") }}',
+        comment_date: '{{@ get_macro_value("comment_date") }}',
+        copy_successfully: '{{@ get_macro_value("copy_successfully") }}',
+        alert_msg_9: '{{@ get_macro_value("alert_msg_9") }}',
+        comment_style: '{{@ get_macro_value("comment_style") }}',
+        comment_date: '{{@ get_macro_value("comment_date") }}',
+    }
+    window.breakpoint = 960;
+
+</script>
+
+{{if $pageConfig.conventional_setting.description_position=="below" }}
+<style>
+@media (min-width: 960px) {
+    .product-info__desc-tab-below_pc {
+        min-height: 600px;
+    }
+}
+</style>
+{{/if}}
+</div>
+</body>
+{{else}}
+<script>
+    window.location.href = "/"
+</script>
+{{/if}}
+
+</html>
+
+
+

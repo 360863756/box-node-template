@@ -1,0 +1,119 @@
+{
+    "type": "object",
+    "properties": {
+        "graphic_settings": {
+            "type": "object",
+            "properties": {
+                "img_src_pc": {
+                    "type": "object",
+                    "default": {
+                        "image": "/publicshare/resource/73/76fd7433-49f0-4902-976d-453b498b5bda.PNG",
+                        "alt": "PC端图片"
+                    },
+                    "ui": {
+                        "label": "PC端图片",
+                        "widget": "widget-image-picker",
+                        "description": "建议尺寸(宽*高)：1920*700",
+                        "widgetConfig": {
+                            "label": "PC端图片",
+                            "attrs": {
+                                "width": 1920,
+                                "height": 700
+                            }
+                        }
+                    }
+                },
+                "image_src_ph": {
+                    "type": "string",
+                    "default": {
+                        "image": "/publicshare/resource/65/b4d6645f-31ca-4e3f-89cf-887aa2f14627.PNG",
+                        "alt": "手机端图片"
+                    },
+                    "ui": {
+                        "label": "手机端图片",
+                        "widget": "widget-image-picker",
+                        "description": "建议尺寸(宽*高)：375*350",
+                        "widgetConfig": {
+                            "label": "手机端图片",
+                            "attrs": {
+                                "width": 375,
+                                "height": 350
+                            }
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "图片设置",
+                "showLegend": false
+            }
+        },
+        "word_settings": {
+            "type": "object",
+            "properties": {
+                "sub_title": {
+                    "type": "string",
+                    "default": "Hello Spring 2023",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "input",
+                        "placeholder": "输入标题",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "title1": {
+                    "type": "string",
+                    "default": "MAN",
+                    "ui": {
+                        "label": "按钮文案1",
+                        "widget": "input",
+                        "placeholder": "输入按钮文案",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "link1": {
+                    "type": "object",
+                    "default": {
+                        "link": "-1",
+                        "param": ""
+                    },
+                    "ui": {
+                        "label": "跳转链接",
+                        "widget": "widget-link"
+                    }
+                },
+                "title2": {
+                    "type": "string",
+                    "default": "MAN",
+                    "ui": {
+                        "label": "按钮文案2",
+                        "widget": "input",
+                        "placeholder": "输入按钮文案",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "link2": {
+                    "type": "object",
+                    "default": {
+                        "link": "",
+                        "param": ""
+                    },
+                    "ui": {
+                        "label": "跳转链接",
+                        "widget": "widget-link"
+                    }
+                }
+            },
+            "ui": {
+                "label": "文字设置",
+                "showLegend": false
+            }
+        }
+    }
+}

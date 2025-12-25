@@ -1,0 +1,60 @@
+{
+    "type": "object",
+    "properties": {
+        "category_settings": {
+            "type": "object",
+            "ui": {
+                "label": "选择类目",
+                "showLegend": false
+            },
+            "properties": {
+                "collection": {
+                    "type": "string",
+                    "default": {
+                        "id": 0,
+                        "type": "collection",
+                        "title": "",
+                        "content": "{{ get_one_category_limit 1 6 }}"
+                    },
+                    "ui": {
+                        "widget": "widget-collection",
+                        "label": "添加专辑"
+                    }
+                }
+            }
+        },
+        "common_settings": {
+            "type": "object",
+            "ui": {
+                "label": "常规设置",
+                "showLegend": false
+            },
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "default": "Best Sellers",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "input",
+                        "placeholder": "输入标题",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "sub_title": {
+                    "type": "string",
+                    "default": "The most comfortable winter boots for women and men on the market",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "input",
+                        "placeholder": "请输入副标题",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

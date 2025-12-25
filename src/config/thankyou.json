@@ -1,0 +1,147 @@
+{
+    "type": "object",
+    "properties": {
+        "recommend": {
+            "type": "object",
+            "properties": {
+                "product_recommend_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch",
+                        "showLegend": false
+                    }
+                },
+                "recommend_title": {
+                    "type": "string",
+                    "default": "Guess you like?",
+                    "ui": {
+                        "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                        "label": "标题",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "product_num": {
+                    "type": "string",
+                    "default": "4",
+                    "ui": {
+                        "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                        "label": "展示商品数量",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "1",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "2",
+                                    "value": "2"
+                                },
+                                {
+                                    "label": "4",
+                                    "value": "4"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "max_product_num": {
+                    "type": "number",
+                    "default": 4,
+                    "ui": {
+                        "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                        "label": "最多推荐商品数量",
+                        "widget": "input-number",
+                        "widgetConfig": {
+                            "max": 16,
+                            "min": 1
+                        },
+                        "showLegend": false
+                    }
+                },
+                "product_recommend_list": {
+                    "type": "string",
+                    "ui": {
+                        "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                        "widget": "widget-select-recom-products",
+                        "label": "推荐商品",
+                        "widgetConfig": {
+                            "selectFirst": true
+                        }
+                    }
+                },
+                "buy_all_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                        "widget": "widget-switch",
+                        "label": "Buy Them All",
+                        "showLegend": false,
+                        "widgetConfig": {
+                            "info": "提示：推荐商品为不同站点商品时，该功能不生效"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "商品推荐",
+                "showLegend": false
+            }
+        },
+        "marketing": {
+            "type": "object",
+            "properties": {
+                "activity_content_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "活动内容",
+                        "widget": "switch",
+                        "showLegend": false
+                    }
+                },
+                "activity_content": {
+                    "type": "string",
+                    "default": "Get an extra 10% off the following items <Countdown>",
+                    "ui": {
+                        "hidden": "dx: !{{$root.marketing.activity_content_on}}",
+                        "label": "",
+                        "widget": "widget-textarea",
+                        "widgetConfig": {
+                            "info": "提示：<Countdown>代表倒计时"
+                        }
+                    }
+                },
+                "countdown_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "营销倒计时",
+                        "widget": "switch",
+                        "showLegend": false
+                    }
+                },
+                "countdown_date": {
+                    "type": "string",
+                    "default": "00:05:00",
+                    "ui": {
+                        "hidden": "dx: !{{$root.marketing.countdown_on}}",
+                        "label": "",
+                        "widget": "widget-time-picker"
+                    }
+                }
+            },
+            "ui": {
+                "hidden": "dx: !{{$root.recommend.product_recommend_on}}",
+                "label": "营销活动",
+                "showLegend": false
+            }
+        }
+    }
+}

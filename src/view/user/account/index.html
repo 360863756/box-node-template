@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{set $user = userInfo}}
+  {{set $seoInfo = seoInfo }}
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>{{seoInfo.Title}}</title>
+      <link
+          href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+          rel="stylesheet"
+      >
+  </head>
+  {{if $user}}
+  {{set $globalConfig = globalConfig.settings}}
+  {{if orders && orders.list }} 
+    {{set $orders = orders.list}}
+  {{else}}
+    {{set $orders = []}}
+  {{/if}}
+  {{set $country = country}}
+  <style>
+    :root {
+      --color-button-bg: {{ $globalConfig.color_button_bg }};
+      --color-button-text: {{ $globalConfig.color_button_text }};
+    }
+  </style>
+  <body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+    <!-- model end-->
+    <div class="title-breadcumbs" style="padding-top:25px;"></div>
+    <!--order view-->
+    <div class="page-content default-page single">
+        <article id="post-14" class="post-14 page type-page status-publish hentry">
+            <div class="container">
+                <div class="row">
+                    <nav class="woocommerce-MyAccount-navigation col-md-4">
+                        <ul>
+                            <li class="woocommerce-MyAccount-navigation-link woocommerce-MyAccount-navigation-link--dashboard is-active" id="Dashboard">
+                                {{ "account_myAccount" | get_macro_value }}
+                                <span class="icon"><img src="/pubassets/static/43acec9d-bf5d-48d7-8245-771b50f64859/user.png"></span>
+                            </li>
+                            <div style="height:1px;background:#ebebeb;"></div>
+                            <li class="woocommerce-MyAccount-navigation-link woocommerce-MyAccount-navigation-link--orders" id="Orders">
+                                {{ "account_orders" | get_macro_value }} 
+                                <span class="icon">
+                                    <img src="/pubassets/static/43acec9d-bf5d-48d7-8245-771b50f64859/order.png">
+                                </span>
+                            </li>
+                            <div style="height:1px;background:#ebebeb;"></div>
+                            <li class="woocommerce-MyAccount-navigation-link woocommerce-MyAccount-navigation-link--customer-logout">
+                                <a href="/auth/logout">{{ "account_logout" | get_macro_value }}</a>
+                                <span class="icon">
+                                    <img src="/pubassets/static/43acec9d-bf5d-48d7-8245-771b50f64859/logout.png">
+                                </span>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- Dashboard(edit)  -->
+                    <div class="woocommerce-MyAccount-content col-md-7 col-md-offset-1" id="my-account">
+                        <div class="account_container">
+                            <div class="account_hello">{{ "account_hello" | get_macro_value }}
+                                {{ $user.FirstName }}&nbsp{{ $user.LastName }}!</div>
+                            <div class="account_hello_text">{{ "account_desc" | get_macro_value }} {{ $user.Email }}</div>
+                            <p class="before_pwd">
+                                <span class="before_pwd_label">{{ "all_name" | get_macro_value }}: </span>
+                                <span class="before_pwd_text">{{ $user.FirstName }}&nbsp{{ $user.LastName }}</span>
+                            </p>
+                            <p class="before_pwd">
+                                <span class="before_pwd_label">{{ "all_email" | get_macro_value }}</span>
+                                <span class="before_pwd_text">{{ $user.Email }}</span>
+                            </p>
+                            <p class="before_pwd">
+                                <span class="before_pwd_label">{{ "all_password" | get_macro_value }}:</span>
+                                <span class="before_pwd_text">{{ "account_*" | get_macro_value }}</span>
+                            </p>
+                            <p class="account_notes">{{ "account_first_note" | get_macro_value }}</p>
+                            <p class="account_success_notes">{{ "account_change_success" | get_macro_value }}</p>
+                            <div class="change_style change_psd">{{ "account_new_psw" | get_macro_value }}:
+                                <input id="user_psd" type="password" value="">
+                            </div>
+                            <div class="change_style change_psd">{{ "account_confirm_psw" | get_macro_value }}:
+                                <input id="user_psd_confirm" type="password" value="">
+                            </div>
+                            <p class="psd_notes psw_blank_notes">{{ "account_psw_blank" | get_macro_value }}</p>
+                            <p class="psd_notes psw_same_notes">{{ "account_same_note" | get_macro_value }}</p>
+                            <div class="account_btn" id="Edit-btn" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_change" | get_macro_value }}</div>
+                            <div class="account_btn" id="Save-btn" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_update" | get_macro_value }}</div>
+                            <div class="account_btn account_cancel_btn" id="cancel-btn" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "all_cancel" | get_macro_value }}</div>
+                        </div>
+                    </div>
+                    <!-- Orders -->
+                    <div class="woocommerce-MyAccount-content col-md-7 col-md-offset-1" id="my-Orders" style="display: none;">
+
+                        <div class="order-user-welcome">
+                            <h3 style="font-size: 30px;color: #000;font-weight: 600;">
+                                {{ "account_hello" | get_macro_value }}, {{$user.FirstName}} {{$user.LastName}}!
+                            </h3>
+                            <p>{{ "account_desc" | get_macro_value }} {{$user.Email}}</p>
+                            <div class="order-user-welcome-bread">
+                                <a href="/account">Home</a> >
+                                <a href="javascript:void(0)">Account</a> > Orders
+                            </div>
+                        </div>
+                        {{ if $orders.length  }}
+                            {{each $orders $item $index }}
+                                {{ if 3 > $index }}
+                                <div class="my-order" id="orderID-{{$item.ID}}" style="padding-bottom: 0;">
+                                    <div class="order-detail">
+                                        <div class="order-title">{{ "account_order" | get_macro_value }}{{$index + 1}}</div>
+                                        <div class="order-detail-info">
+                                            <div class="order-detail-left" style="width: 36%;">
+                                                <div class="order-number">{{ "account_order" | get_macro_value }}:</div>
+                                                <div class="order-time">{{ "account_date" | get_macro_value }}:</div>
+                                                <div class="order-amount">{{ "account_amount" | get_macro_value }}:</div>
+                                                <div class="order-status">{{ "account_order_status" | get_macro_value }}:</div>
+                                                <div class="order-tracking">{{ "account_tracking" | get_macro_value }}:</div>
+                                            </div>
+                                            <div class="order-detail-right">
+                                                <div class="order-number">{{$item.OrderID}}</div>
+                                                <div class="order-time order-time-{{$index}}"></div>
+                                                <div class="order-amount">{{ format_price($item.PaymentTotal,  currencyRate)}}</div>
+                                                <div class="order-status {{$item.State}}">
+                                                    {{if $item.State === "usercanceled" || $item.State === "paid_cancelled"}}
+                                                        {{ "account_order_paid_cancelled" | get_macro_value }}
+                                                    {{else}}
+                                                        {{  ("account_order_" + $item.State) | get_macro_value }}
+                                                    {{/if}}
+                                                </div>
+                                                <div class="order-tracking">
+                                                    {{ if $item.State === "shipped"}}
+                                                    <a href="{{$item.TrackingURL}}" style="text-decoration: underline;color: #ff9600">
+                                                        {{ "click_to_tracking" | get_macro_value }}
+                                                    </a>
+                                                    {{else}}
+                                                    {{ "account_tracking_empty" | get_macro_value }}
+                                                    {{/if}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="order-shopInfo">
+                                        <div class="order-title mb-15">
+                                            <span>{{ "account_shipping_info" | get_macro_value }}</span>
+                                        </div>
+                                        <div class="order-shopping-info">
+                                            <div class="order-shopping-info-item order-shopping-info-address orderid-{{$item.ID}}">
+                                                {{$item.ShippingAddress.FirstName}} {{$item.ShippingAddress.LastName}} <br>
+                                                {{$item.ShippingAddress.Address2}} {{$item.ShippingAddress.Address1}} ,
+                                                {{$item.ShippingAddress.City}},
+                                                {{$item.ShippingAddress.State}} {{$item.ShippingAddress.PostCode}} ,<br>
+                                                {{$item.ShippingAddress.Country}}, {{$item.ShippingAddress.Phone}}
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="order-goods">
+                                        <div class="order-title">{{ "account_order_sum" | get_macro_value }}</div>
+                                        <div class="order-goods-detail">
+                                            {{if $item.OrderItems}}
+                                            {{each $item.OrderItems $goods_item }}
+                                            <div class="order-goods-detail-top order-goods-detail-top-item">
+                                                <div class="order-goods-detail-top-left">
+                                                    <div class="order-goods-img">
+                                                        <img src='{{ $goods_item.Image }}' alt="goods" width="100%">
+                                                    </div>
+                                                    <div class="order-goods-content">{{@ $goods_item.PName }}</div>
+                                                </div>
+                                                <div class="order-goods-detail-top-right">
+                                                    <div class="order-goods-total">{{ format_price($goods_item.Price,  currencyRate)}}</div>
+                                                    <div class="order-goods-QTY">{{ "account_QTY" | get_macro_value }}:{{$goods_item.Quantity}}</div>
+                                                </div>
+                                            </div>
+                                            {{/each}}
+                                            {{/if}}
+                                            {{if $item.GiftItems}}
+                                            {{each $item.GiftItems $gift_item}}
+                                            {{ if $gift_item.SizeVariation.ColorVariation.Product.ID > 0 }}
+                                            <div class="order-goods-detail-top order-gift-detail-top-item">
+                                                <div class="order-goods-detail-top-left">
+                                                    <div class="order-goods-img">
+                                                        <div class="flag-icon">{{ "all_free" | get_macro_value }}</div>
+                                                        <img src='{{ $gift_item.Image }}' alt="goods" width="100%">
+                                                    </div>
+                                                    <div class="order-goods-content">{{@ $gift_item.PName }}(complimentary)</div>
+                                                </div>
+                                                <div class="order-goods-detail-top-right">
+                                                    <div class="order-goods-total">0</div>
+                                                    <div class="order-goods-QTY">{{ "account_QTY" | get_macro_value }}:{{$gift_item.Quantity}}</div>
+                                                </div>
+                                            </div>
+                                            {{/if}}
+                                            {{/each}}
+                                            {{/if}}
+                                            <div class="order-goods-detail-bottom">
+                                                <div class="order-goods-detail-bottom-price">
+                                                    <div class="order-goods-detail-bottom-price-left">
+                                                        <div class="order-goods-detail-bottom-sub">{{ "account_sub" | get_macro_value }}:</div>
+                                                        <div class="order-goods-detail-bottom-shipping">{{ "account_shipping" | get_macro_value }}:</div>
+                                                        <div class="order-goods-detail-bottom-discount">{{ "account_dis" | get_macro_value }}:</div>
+                                                        {{if $item.Insurance}}
+                                                        <div class="order-goods-detail-bottom-insurance">{{ "insurance" | get_macro_value }}:</div>
+                                                        {{/if}}
+                                                        {{if $item.Tax}}
+                                                        <div class="order-goods-detail-bottom-insurance">{{ "tax" | get_macro_value }}:</div>
+                                                        {{/if}}
+                                                    </div>
+                                                    <div class="order-goods-detail-bottom-price-right">
+                                                        <div class="order-goods-detail-bottom-sub">
+                                                            {{ format_price($item.OriginalAmount, currencyRate)}}
+                                                        </div>
+                                                        <div class="order-goods-detail-bottom-shipping">
+                                                            {{ format_price($item.RealDeliveryFee, currencyRate)}}
+                                                        </div>
+                                                        <div class="order-goods-detail-bottom-discount">
+                                                            {{ format_price($item.GetDiscountWithShipFee, currencyRate)}}
+                                                        </div>
+                                                        {{if $item.Insurance}}
+                                                        <div class="order-goods-detail-bottom-insurance">
+                                                            {{ format_price($item.Insurance,  currencyRate)}}
+                                                        </div>
+                                                        {{/if}}
+                                                        {{if $item.Tax}}
+                                                        <div class="order-goods-detail-bottom-insurance">
+                                                            {{ format_price($item.Tax, currencyRate)}}
+                                                        </div>
+                                                        {{/if}}
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="order-goods-detail-bottom-total" style="padding-top: 22px;">
+                                                    {{ if $item.WrapCanBeModifiedOrder }}
+                                                    <button order_id="{{ $item.ID }}" type="button" class="cancel_order btn  mr-15" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "all_cancel" | get_macro_value }}</button>
+                                                    {{ else }}
+                                                    <!--  <button style="float: left;" type="button" class="cannotCancelBtn{{ $item.ID }} btn black-btn mr-15" disabled="disabled" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "all_cancel" | get_macro_value }}</button>  -->
+                                                    {{/if}}
+                                                    <div class="order-goods-total" style="line-height: 25px;">
+                                                        {{ "account_total" | get_macro_value }}:
+                                                        <span>{{ format_price($item.PaymentTotal,  currencyRate)}}</span>
+                                                    </div>
+                                                </div>
+                                                {{ if $item.WrapCanBeModifiedOrder }}
+                                                {{ else }}
+                                                <div class="cannotCancel{{ $item.ID }}" style="display: flex;flex-flow: column;align-items: flex-start;margin-top: 5px;">
+                                                    {{@ "account_cannotCancel" | get_macro_value }}
+                                                    <button style="margin-top: 10px;" type="button" class="btn  mr-15 sendContactService1" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_customer_service" | get_macro_value }}</button>
+                                                </div>
+                                                {{/if}}
+                                            </div>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {{/if}}
+                            {{/each}}
+                        {{else}}
+                            {{ "account_you_have_no_order" | get_macro_value }}!
+                        {{/if}}
+                        <div class="modal fade" id="userinfoSuccessModal" tabindex="-1" aria-hidden='true' data-backdrop='static' role="dialog" aria-labelledby="exampleModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-header">
+                                    <button type="button" class="close" aria-label="Close" data-dismiss="modal">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-content">
+                                    <div class="modal-body" style="padding: 14px 36px 36px 36px">
+                                        <section class="payment_step2 payment_step">
+                                            <div class="payment_step2_container">
+                                                <div class="payment_step_content payment_step2_content">
+                                                    <form action="/order/modifyAddress" id="form_shippingAddress" method="PUT" onsubmit="return false">
+                                                        <input type="hidden" id="orderId">
+                                                        <div class="fieldset js-fieldset">
+                                                            <div class="address-box">
+                                                                <div id="shipping_address_content">
+                                                                    <div class="field field_half">
+                                                                        <div class="form-group string required checkout_shipping_address_last_name field__input-wrapper checkout-mr-8 w-98--">
+                                                                            <label class="control-label string required field__label"
+                                                                                for="checkout_shipping_address_attributes_first_name">
+                                                                                <abbr title="required">*</abbr>{{ "checkout_first_name" | get_macro_value }}
+                                                                            </label>
+                                                                            <input class="form-control string required field__input"
+                                                                                required="required" aria-required="required"
+                                                                                placeholder='{{ "checkout_first_name" | get_macro_value }}'
+                                                                                type="text" value="" name="FirstName"
+                                                                                id="checkout_shipping_address_attributes_first_name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="field field_half">
+                                                                        <div class="form-group string required checkout_shipping_address_last_name field__input-wrapper">
+                                                                            <label class="control-label string required field__label"
+                                                                                for="checkout_shipping_address_attributes_last_name">
+                                                                                <abbr title="required">*</abbr>{{ "checkout_last_name" | get_macro_value }}</label>
+                                                                            <input
+                                                                                class="form-control string required field__input"
+                                                                                required="required" aria-required="required"
+                                                                                placeholder='{{ "checkout_last_name" | get_macro_value }}'
+                                                                                type="text" value="" name="LastName"
+                                                                                id="checkout_shipping_address_attributes_last_name">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="field">
+                                                                        <div class="form-group string required checkout_shipping_address_last_name field__input-wrapper">
+                                                                            <label class="control-label string required field__label"
+                                                                                for="checkout_shipping_address_attributes_address1">
+                                                                                <abbr title="required">*</abbr>{{ "checkout_address" | get_macro_value }}</label>
+                                                                            <input onfocus="geolocate()"
+                                                                                class="form-control string required field__input pac-target-input"
+                                                                                required="required" aria-required="required"
+                                                                                placeholder='{{ "checkout_address" | get_macro_value }}'
+                                                                                type="text" value="" name="Address1"
+                                                                                id="checkout_shipping_address_attributes_address1"
+                                                                                autocomplete="off">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id="user-form-group">
+                                                                        <div class="field">
+                                                                            <div class="form-group string  checkout_shipping_address_last_name field__input-wrapper">
+                                                                                <label class="control-label string  field__label" for="checkout_shipping_address_attributes_address2">
+                                                                                    {{ "checkout_address2" | get_macro_value }}</label>
+                                                                                <input class="form-control string  field__input" placeholder='{{ "checkout_address2_place" | get_macro_value }}'
+                                                                                    type="text" value="" name="Address2" id="checkout_shipping_address_attributes_address2">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="field field_half field_city ">
+                                                                            <div class="form-group string optional checkout_shipping_address_city field__input-wrapper checkout-mr-8 w-98--">
+                                                                                <label class="control-label string optional field__label"
+                                                                                    for="checkout_shipping_address_attributes_city">{{ "checkout_city" | get_macro_value }}</label>
+                                                                                <input class="form-control string optional field__input" required="required" placeholder="City"
+                                                                                    type="text" value="" name="City" id="checkout_shipping_address_attributes_city">
+                                                                            </div>
+                                                                        </div>
+                                                                        {{if $country !== "gb"}}
+                                                                        <div class="field checkout__province field_state field--half">
+                                                                            {{ if $country === "us"}}
+                                                                            <div class="form-group select required checkout_shipping_address_province field__input-wrapper field__input-wrapper--select field--show-floating-label">
+                                                                                <label class="control-label select required field__label"
+                                                                                    for="checkout_shipping_address_attributes_province">{{ "checkout_state" | get_macro_value }}</label>
+                                                                                <span id="checkout_shipping_address_attributes_province_span">
+                                                                                    <select class="form-control select region-select field__input field__input--select"
+                                                                                        placeholder="state" id="checkout_shipping_address_attributes_province" name="State">
+                                                                                        <option value="AL">Alabama</option>
+                                                                                        <option value="AK">Alaska</option>
+                                                                                        <option value="AZ">Arizona</option>
+                                                                                        <option value="AR">Arkansas</option>
+                                                                                        <option value="CA">California</option>
+                                                                                        <option value="CO">Colorado</option>
+                                                                                        <option value="CT">Connecticut</option>
+                                                                                        <option value="DE">Delaware</option>
+                                                                                        <option value="DC">District of Columbia</option>
+                                                                                        <option value="FL">Florida</option>
+                                                                                        <option value="GA">Georgia</option>
+                                                                                        <option value="HI">Hawaii</option>
+                                                                                        <option value="ID">Idaho</option>
+                                                                                        <option value="IL">Illinois</option>
+                                                                                        <option value="IN">Indiana</option>
+                                                                                        <option value="IA">Iowa</option>
+                                                                                        <option value="KS">Kansas</option>
+                                                                                        <option value="KY">Kentucky</option>
+                                                                                        <option value="LA">Louisiana</option>
+                                                                                        <option value="ME">Maine</option>
+                                                                                        <option value="MD">Maryland</option>
+                                                                                        <option value="MA">Massachusetts</option>
+                                                                                        <option value="MI">Michigan</option>
+                                                                                        <option value="MN">Minnesota</option>
+                                                                                        <option value="MS">Mississippi</option>
+                                                                                        <option value="MO">Missouri</option>
+                                                                                        <option value="MT">Montana</option>
+                                                                                        <option value="NE">Nebraska</option>
+                                                                                        <option value="NV">Nevada</option>
+                                                                                        <option value="NH">New Hampshire</option>
+                                                                                        <option value="NJ">New Jersey</option>
+                                                                                        <option value="NM">New Mexico</option>
+                                                                                        <option value="NY">New York</option>
+                                                                                        <option value="NC">North Carolina</option>
+                                                                                        <option value="ND">North Dakota</option>
+                                                                                        <option value="OH">Ohio</option>
+                                                                                        <option value="OK">Oklahoma</option>
+                                                                                        <option value="OR">Oregon</option>
+                                                                                        <option value="PA">Pennsylvania</option>
+                                                                                        <option value="RI">Rhode Island</option>
+                                                                                        <option value="SC">South Carolina</option>
+                                                                                        <option value="SD">South Dakota</option>
+                                                                                        <option value="TN">Tennessee</option>
+                                                                                        <option value="TX">Texas</option>
+                                                                                        <option value="UT">Utah</option>
+                                                                                        <option value="VT">Vermont</option>
+                                                                                        <option value="VA">Virginia</option>
+                                                                                        <option value="WA">Washington</option>
+                                                                                        <option value="WV">West Virginia</option>
+                                                                                        <option value="WI">Wisconsin</option>
+                                                                                        <option value="WY">Wyoming</option>
+                                                                                    </select>
+                                                                                </span>
+                                                                            </div>
+                                                                            {{else}}
+                                                                            <div class="form-group select required checkout_shipping_address_province field__input-wrapper field__input-wrapper--select field--show-floating-label">
+                                                                                <label class="control-label select required field__label"
+                                                                                    for="checkout_shipping_address_attributes_province">{{ "checkout_state" | get_macro_value }}</label>
+                                                                                <input type="input" id="checkout_shipping_address_attributes_province"
+                                                                                    class="form-control string field__input"
+                                                                                    placeholder='{{ "checkout_state" | get_macro_value }}'
+                                                                                    type="text" value="" name="State">
+                                                                            </div>
+                                                                            {{/if}}
+                                                                        </div>
+                                                                        {{/if}}
+                                                                        <div class="field checkout__country field--half">
+                                                                            <div class="field__input-wrapper field__input-wrapper--select field--show-floating-label">
+                                                                                <div class="checkout-mr-8 form-group select required checkout_shipping_address_attributes_country field__input-wrapper field__input-wrapper--select field--show-floating-label w-98--">
+                                                                                    <label class="control-label select required field__label"
+                                                                                        for="checkout_shipping_address_attributes_country">{{ "checkout_diff_country" | get_macro_value }}</label>
+                                                                                    <select class="form-control select required region-select field__input field__input--select"
+                                                                                        placeholder='{{ "checkout_diff_country" | get_macro_value }}'
+                                                                                        required="required" aria-required="true" name="Country"
+                                                                                        id="checkout_shipping_address_attributes_country">
+                                                                                    </select>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="field field_half">
+                                                                            <div class="form-group string optional checkout_shipping_address_address2 field__input-wrapper">
+                                                                                <label class="control-label string optional field__label"
+                                                                                    for="checkout_shipping_address_attributes_postcode">{{ "checkout_zip" | get_macro_value }}</label>
+                                                                                <input class="form-control string optional field__input"
+                                                                                    placeholder='{{ "checkout_zip" | get_macro_value }}'
+                                                                                    required="required" aria-required="required" type="text"
+                                                                                    value="" name="PostCode" id="checkout_shipping_address_attributes_postcode">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="field">
+                                                                            <div class="form-group tel required checkout_shipping_address_phone field__input-wrapper">
+                                                                                <label class="control-label tel required field__label"
+                                                                                    for="checkout_shipping_address_attributes_phone">
+                                                                                    <abbr title="required">*</abbr>{{ "checkout_phone" | get_macro_value }}</label>
+                                                                                <input class="form-control string tel required field__input"
+                                                                                    required="required" aria-required="required"
+                                                                                    placeholder='{{ "checkout_phone" | get_macro_value }}'
+                                                                                    type="tel" value="" name="Phone" id="checkout_shipping_address_attributes_phone">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="field field-checkout-text" style="font-size: 12px">
+                                                                            <div>{{ "checkout_text" | get_macro_value }}</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                        <!--<div class="payment_step2_confirm">-->
+                                                        <!--<button type="submit" id="payment_step2_confirm"> CONTINUE CHECKOUT </button>-->
+                                                        <!--</div>-->
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-default" style="background-color:var(--color-button-bg);color:var(--color-button-text);" data-dismiss="modal">{{ "all_close" | get_macro_value }}</button>
+                                                            <button type="submit" class="btn btn-primary green-btn" id="sendUserInfo" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "all_Submit" | get_macro_value }}</button>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </form>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="areYouSureModal" tabindex="-1" role="dialog" data-backdrop="static"
+                            aria-labelledby="exampleModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button style="top: 10px;color:#000;" type="button" class="close" aria-label="Close" data-dismiss="modal">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <!--  <div class="top">
+                                            <img src="/images/cancelOrder_kefu.svg" alt="">
+                                        </div>  -->
+                                        <div class="title">{{ "account_any_problems" | get_macro_value }}</div>
+                                        <div class="center">{{ "account_any_problems_content" | get_macro_value }}</div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn  mr-15" id="sendContactService" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_customer_service" | get_macro_value }}</button>
+                                            <button type="button" class="btn btn-default" id="showCancelErrorModal" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_cancel_anyway" | get_macro_value }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="formModal" tabindex="-1" role="dialog" data-backdrop='static'
+                            aria-labelledby="exampleModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header" style="padding: 0;">
+                                        <button style="position: static;color: #000000;margin: 0;padding: 15px 20px;" type="button" class="close" aria-label="Close" data-dismiss="modal">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="title">{{ "account_form_problem_desc" | get_macro_value }}</div>
+                                        <div class="center">
+                                            <form action="/addemailcontact" id="sendCancelForm" onsubmit="return false">
+                                                <input type="hidden" id="UserName" name="Name" value="{{ $user.FirstName }} {{ $user.LastName }}">
+                                                <input type="hidden" id="UserEmail" name="Email" value="{{ $user.Email }}">
+                                                <input type="hidden" id="Subject" name="Subject" value="">
+                                                <textarea class="form-control" rows="7" name="Content" required></textarea>
+                                                <div class="modal-footer">
+                                                    <button type="submit" class="btn " id="sendFormInfoBtn" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_submit" | get_macro_value }}</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="formModalSendSuccess" tabindex="-1" role="dialog" data-backdrop='static' aria-labelledby="exampleModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" aria-label="Close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="top">
+                                            <img src="/images/cancelOrder_true.svg" alt="">
+                                        </div>
+                                        <div class="center">{{ "account_send_problem_success" | get_macro_value }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal fade" id="cancelErrorModal" tabindex="-1" role="dialog" data-backdrop='static'
+                            aria-labelledby="exampleModalLabel">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-body" style="padding: 20px 30px 30px 30px;">
+                                        <div class="top">
+                                            <img src="/images/zhuyi.svg" alt="">
+                                        </div>
+                                        <div class="center">{{ "account_order_close_msg" | get_macro_value }}</div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn p-tb40" data-dismiss="modal" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_later" | get_macro_value }}</button>
+                                            <button type="button" class="btn btn-default" id="sendCancelOrder" style="background-color:var(--color-button-bg);color:var(--color-button-text);">{{ "account_cancelNow" | get_macro_value }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="comments" class="comments-area"></div><!-- #comments .comments-area -->
+            </div>
+        </article>
+    </div>
+    <!-- Modal -->
+    <div style="background: transparent" class="modal fade" id="myModal1" tabindex="-1" role="dialog"
+        aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Logistics status</h4>
+                </div>
+                <div id="body1" class="modal-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" style="background-color: var(--color-button-bg);color:var(--color-button-text);">CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+</div>
+
+<script>
+
+  window.ACCOUNT_DATA = {
+    orders: JSON.parse(decodeURIComponent("{{@ orders.list | to_json | url_encode }}")),
+    userInfo: JSON.parse(decodeURIComponent("{{@ userInfo | to_json | url_encode }}")),
+    country: "{{ country }}",
+  }
+
+  window.ACCOUNT_MACRO_VALUE = {
+    shop_add_to_cart: '{{ "shop_add_to_cart" | get_macro_value  }}',
+  }
+</script>
+
+</body>
+{{else}}
+  <script>
+     window.location.href = '/auth/login';
+  </script>
+{{/if}}
+</html>

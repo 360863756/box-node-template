@@ -1,0 +1,306 @@
+{
+    "type": "object",
+    "properties": {
+        "general_settings": {
+            "type": "object",
+            "properties": {
+                "layout": {
+                    "type": "string",
+                    "default": "left-logo",
+                    "ui": {
+                        "label": "头部布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "value": "left-logo",
+                                    "label": "LOGO 靠左"
+                                },
+                                {
+                                    "value": "center-logo",
+                                    "label": "LOGO 在中间,与菜单分开"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "header_height": {
+                    "type": "number",
+                    "default": 60,
+                    "ui": {
+                        "label": "头部高度",
+                        "widget": "input-number"
+                    }
+                },
+                "menu_height": {
+                    "type": "number",
+                    "default": 50,
+                    "ui": {
+                        "label": "菜单栏高度",
+                        "widget": "input-number",
+                        "hidden": "dx: {{$root.general_settings.layout}}  === 'left-logo'"
+                    }
+                },
+                "mobile_header_height": {
+                    "type": "number",
+                    "default": 50,
+                    "ui": {
+                        "label": "移动端头部高度",
+                        "widget": "input-number"
+                    }
+                },
+                "enable_sticky_header": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启头部置顶",
+                        "widget": "switch"
+                    }
+                },
+                "enable_search": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启搜索",
+                        "widget": "switch"
+                    }
+                },
+                "search_style": {
+                    "type": "string",
+                    "default": "default_expand",
+                    "ui": {
+                        "label": "搜索样式",
+                        "widget": "select",
+                        "hidden": "dx: !{{$root.general_settings.enable_search}}",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "value": "default_expand",
+                                    "label": "默认展开"
+                                },
+                                {
+                                    "value": "click_expand",
+                                    "label": "点击后展开"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "enable_account": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启账户",
+                        "widget": "switch"
+                    }
+                },
+                "account_style": {
+                    "type": "string",
+                    "default": "icon",
+                    "ui": {
+                        "label": "账户样式",
+                        "widget": "select",
+                        "hidden": "dx: !{{$root.general_settings.enable_account}}",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "value": "text",
+                                    "label": "文字"
+                                },
+                                {
+                                    "value": "icon",
+                                    "label": "图标"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "常规设置",
+                "showLegend": false
+            }
+        },
+        "bulletin": {
+            "type": "object",
+            "properties": {
+                "announcement_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch"
+                    }
+                },
+                "announcement_content": {
+                    "type": "string",
+                    "default": "Free shipping on international order of $150+",
+                    "ui": {
+                        "label": "内容",
+                        "widget": "widget-richtext",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                },
+                "announcement_min_height": {
+                    "type": "number",
+                    "default": 40,
+                    "ui": {
+                        "label": "最小高度",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                },
+                "announcement_bg": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "背景颜色",
+                        "widget": "color-picker",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                },
+                "announcement_text_color": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "文字颜色",
+                        "widget": "color-picker",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                },
+                "announcement_font_size": {
+                    "type": "number",
+                    "default": 14,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 16,
+                            "min": 12
+                        },
+                        "label": "字号",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                },
+                "announcement_letter_spacing": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 2,
+                            "min": -2,
+                            "step": 0.1
+                        },
+                        "label": "字间距",
+                        "hidden": "dx: !{{$root.bulletin.announcement_on}}"
+                    }
+                }
+            },
+            "ui": {
+                "label": "公告栏",
+                "showLegend": false
+            }
+        },
+        "menu": {
+            "type": "object",
+            "properties": {
+                "menu_id": {
+                    "type": "object",
+                    "default": {
+                        "Code": "[]",
+                        "id": "",
+                        "source": "\"\"",
+                        "title": ""
+                    },
+                    "ui": {
+                        "label": "菜单导航设置",
+                        "widget": "widget-menu"
+                    }
+                },
+                "mobile_menu_id": {
+                    "type": "object",
+                    "default": {
+                        "Code": "[]",
+                        "id": "",
+                        "source": "\"\"",
+                        "title": ""
+                    },
+                    "ui": {
+                        "label": "移动端菜单导航设置",
+                        "widget": "widget-menu"
+                    }
+                }
+            },
+            "ui": {
+                "label": "菜单",
+                "showLegend": false
+            }
+        },
+        "logo": {
+            "type": "object",
+            "properties": {
+                "logo_image": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "PC端LOGO图片",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "PC端LOGO图片",
+                            "info": "建议上传LOGO图片的尺寸为设置的LOGO宽度的2倍",
+                            "attrs": {
+                                "width": "",
+                                "height": ""
+                            }
+                        }
+                    }
+                },
+                "logo_width": {
+                    "type": "number",
+                    "default": 80,
+                    "ui": {
+                        "label": "PC端LOGO宽度 (px)",
+                        "widget": "input-number"
+                    }
+                },
+                "mobile_logo_image": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "移动端LOGO图片",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "移动端LOGO图片",
+                            "info": "建议上传LOGO图片的尺寸为设置的LOGO宽度的2倍",
+                            "attrs": {
+                                "width": "",
+                                "height": ""
+                            }
+                        }
+                    }
+                },
+                "mobile_logo_width": {
+                    "type": "number",
+                    "default": 80,
+                    "ui": {
+                        "label": "移动端LOGO宽度 (px)",
+                        "widget": "input-number"
+                    }
+                }
+            },
+            "ui": {
+                "label": "Logo",
+                "showLegend": false
+            }
+        }
+    }
+}

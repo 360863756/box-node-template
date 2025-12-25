@@ -1,0 +1,25 @@
+[data-section-id="footer"] .dj-mce-view > p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+[data-section-id="footer"] .newsletter_sub_title > p,
+[data-section-id="footer"] .dj-mce-view > p:first-child,
+[data-section-id="footer"] .footer-copyright-content > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+[data-section-id="footer"] a {
+  text-decoration: none;
+  color: inherit;
+}
+
+[data-section-id="footer"] a:hover {
+  opacity: 0.7;
+}
+
+[data-section-id="footer"] .icon_turn {
+  transform: rotate(0deg);
+}

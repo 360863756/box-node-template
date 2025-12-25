@@ -1,0 +1,6 @@
+.page_template a {
+  color: var(--color-general-heading-text)
+}
+.page_template a:hover{
+  color: var(--color-general-light-text)
+}

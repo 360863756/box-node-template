@@ -1,0 +1,68 @@
+<!-- START 时尚图文 -->
+{{set $globalConfig = globalConfig.settings}}
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="fashion_graphic"
+    data-section-style="">
+    <div class="tw-text-center" style="background:{{data.color.color_section_bg}}">
+        <div
+            class="md:tw-flex-col-reverse tw-flex tw-justify-between tw-items-center tw-px-5 tw-mx-auto fashion_graphic-{{datas.id}}-container">
+            <div
+                class="tw-box-border tw-text-left md:tw-mt-10 lg:tw-z-20 tw-w-full lg:tw-w-1/2 {{if data.setting.layout == 'image_position_left' }}lg:tw-order-1 lg:tw-ml-0 lg:tw-pl-30{{else}}lg:tw-mr-0 lg:tw-pr-30{{/if}}">
+                {{if data.setting.subtitle != '' }}
+                <h5
+                    class="empty:tw-hidden tw-m-0 tw-text-xs lg:tw-text-sm tw-leading-none tw-tracking-2 lg:tw-tracking-4 {{if data.setting.subtitle_uppercase_on}}tw-uppercase{{/if}} type-heading-font-family"
+                    style="color:{{data.color.color_subtitle_text}};">
+                    {{data.setting.subtitle}}</h5>
+                {{/if}}
+                {{if data.setting.title != '' }}
+                <h3
+                    class="empty:tw-hidden tw-relative tw-mt-2.5 lg:tw-mt-3 tw-mb-0 tw-text-xl tw-leading-1.1 tw-font-semibold {{if data.setting.title_uppercase_on}}tw-uppercase{{/if}} type-heading-font-family fashion_graphic-{{datas.id}}-title"
+                    style="color:{{data.color.color_title_text}};">
+                    {{data.setting.title}}</h3>
+                {{/if}}
+                <p class="tw-mt-6 lg:tw-mt-10 tw-mb-0 lg:tw-text-lg tw-leading-normal type-text-font-family"
+                   style="color:{{data.color.color_desc_text}};">{{data.setting.desc}}</p>
+                {{if data.setting.button_label != '' }}
+                <a
+
+                    href="
+                    {{if data.setting.button_link.link}}
+                    {{if data.setting.button_link.link == '-1'}}{{ data.setting.button_link.param}}
+                   {{else}}
+                        {{data.setting.button_link.link + (data.setting.button_link.param)}}
+                    {{/if}}
+                    {{/if}}
+
+"
+                >
+                    <button
+                        class="tw-h-10 tw-mt-6 lg:tw-mt-10 tw-py-0 tw-px-5 lg:tw-px-10 tw-outline-none tw-cursor-pointer tw-border-solid tw-border lg:tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} hover:tw-opacity-75 active:tw-opacity-75 {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}}"
+                        style="border-color:{{data.color.color_btn_border}};background:{{data.color.color_btn_bg}};color:{{data.color.color_btn_text}};">
+                        {{data.setting.button_label}}
+                    </button>
+                </a>
+                {{/if}}
+            </div>
+            <div class="tw-relative tw-w-full lg:tw-w-1/2 fashion_graphic-{{datas.id}}-image">
+                <div class="tw-relative" style="padding-bottom:133.2%">
+                    <img
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+                        class="{{if $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} tw-absolute tw-w-full tw-inset-0 tw-m-auto tw-z-10 lazyload"
+                        data-sizes="auto"
+                        data-src="{{data.setting.image.image || '/publicshare/img/20210917081205-0596/036e2ac985e890225e74b9d4f387d340.png'}}">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        window.fashionSetting = {
+            id: '{{datas.id}}',
+            data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+            globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        };
+    </script>
+</div>
+<!-- END 时尚图文 -->

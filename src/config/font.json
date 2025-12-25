@@ -1,0 +1,33 @@
+{
+    "type": "object",
+    "properties": {
+        "gb_font_style": {
+            "type": "string",
+            "default": "#2E8346",
+            "ui": {
+                "label": "全局字体方案",
+                "noLabelSpace": false,
+                "widget": "select",
+                "widgetConfig": {
+                    "enumSource": [
+                        {
+                            "label": "Nunito",
+                            "value": "Nunito"
+                        },
+                        {
+                            "label": "Roboto",
+                            "value": "Roboto"
+                        },
+                        {
+                            "label": "Made Tommy",
+                            "value": "Made Tommy"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+
+
+

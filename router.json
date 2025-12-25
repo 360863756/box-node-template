@@ -1,0 +1,142 @@
+[
+    {
+        "path": "/",
+        "route": "/",
+        "html": "index/index.html"
+    },
+    {
+        "path": "/categories/",
+        "route": "/categories/:id",
+        "html": "categories/index.html"
+    },
+    {
+        "path": "/cart",
+        "route": "/cart",
+        "html": "cart/index.html"
+    },
+    {
+        "path": "/checkout/information",
+        "route": "/:shopid/checkouts/:code",
+        "html": "checkout/information/index.html"
+    },
+    {
+        "path": "/checkout/shipping",
+        "route": "/:shopid/checkouts/:code",
+        "html": "checkout/shipping/index.html"
+    },
+    {
+        "path": "/checkout/payment",
+        "route": "/:shopid/checkouts/:code",
+        "html": "checkout/payment/index.html"
+    },
+    {
+        "path": "/thankyou",
+        "route": "/:shopid/checkouts/:code/thank_you",
+        "html": "checkout/thankyou/index.html"
+    },
+    {
+        "path": "/cancel",
+        "route": "/:shopid/checkouts/:code/cancel",
+        "html": "checkout/cancel/index.html"
+    },
+    {
+        "path": "/checkout/error",
+        "route": "/:shopid/checkouts/:code/error",
+        "html": "checkout/error/index.html"
+    },
+    {
+        "path": "/search",
+        "route": "/search",
+        "html": "search/index.html"
+    },
+    {
+        "path": "/products/",
+        "route": "/products/:slug",
+        "html": "products/index.html"
+    },
+    {
+        "path": "/combination/",
+        "route": "/combination/:slug",
+        "html": "products/index.html"
+    },
+    {
+        "path": "/orderinformation",
+        "route": "/:shopid/orders/:code",
+        "html": "orderDetail/index.html"
+    },
+    {
+        "path": "/contact-customer",
+        "route": "/contact-customer",
+        "html": "contactCustomer/index.html"
+    },
+    {
+        "path": "/warranty",
+        "route": "/warranty",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/privacy",
+        "route": "/privacy",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/return-policy",
+        "route": "/return-policy",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/faq",
+        "route": "/faq",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/cookie",
+        "route": "/cookie",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/contact-us",
+        "route": "/contact-us",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/notfound",
+        "route": "/notfound",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/terms-of-use",
+        "route": "/terms-of-use",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/payment",
+        "route": "/payment",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/intellectual",
+        "route": "/intellectual",
+        "html": "customize/index.html"
+    },
+    {
+        "path": "/auth/login",
+        "route": "/auth/login",
+        "html": "user/login/index.html"
+    },
+    {
+        "path": "/auth/password/new",
+        "route": "/auth/password/new",
+        "html": "user/passwordnew/index.html"
+    },
+    {
+        "path": "/auth/password/edit",
+        "route": "/auth/password/edit",
+        "html": "user/passwordedit/index.html"
+    },
+    {
+        "path": "/account",
+        "route": "/account",
+        "html": "user/account/index.html"
+    }
+]

@@ -1,0 +1,119 @@
+{
+    "type": "object",
+    "properties": {
+        "crumb": {
+            "type": "object",
+            "ui": {
+                "label": "面包",
+                "showLegend": false
+            },
+            "properties": {
+                "gb_is_show_crumbs": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "显示面包屑",
+                        "widget": "switch"
+                    }
+                }
+            }
+        },
+        "goods_info": {
+            "type": "object",
+            "ui": {
+                "label": "商品信息",
+                "showLegend": false
+            },
+            "properties": {
+                "gb_is_show_save": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "折扣标签",
+                        "widget": "switch",
+                        "description": "开启后，当原价大于售价，才展示"
+                    }
+                },
+                "gb_save_text": {
+                    "type": "string",
+                    "default": "SALE",
+                    "ui": {
+                        "label": "标签文案",
+                        "widget": "input",
+                        "hidden": "dx: !{{$root.goods_info.gb_is_show_save}}",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "gb_product_title_hdstyle": {
+                    "type": "number",
+                    "default": 1,
+                    "ui": {
+                        "label": "商品标题样式",
+                        "widget": "select",
+                        "hidden": "dx: !{{$root.goods_info.gb_is_show_save}}",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "超过一行隐藏",
+                                    "value": 1
+                                },
+                                {
+                                    "label": "超过两行隐藏",
+                                    "value": 2
+                                },
+                                {
+                                    "label": "超过三行隐藏",
+                                    "value": 3
+                                }
+                            ]
+                        }
+                    }
+                },
+                "gb_product_hover": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "鼠标hover显示第二张商品图",
+                        "widget": "switch"
+                    }
+                },
+                "gb_product_magnifier": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启放大镜",
+                        "widget": "switch"
+                    }
+                },
+                "gb_product_cart": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启购物车",
+                        "widget": "switch"
+                    }
+                },
+                "is_show_rement": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "商品评论星级、数量",
+                        "widget": "switch",
+                        "description": "若商品本身无任何评论，开启后会显示0评价"
+                    }
+                },
+                "is_show_color": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "商品色卡",
+                        "widget": "switch",
+                        "description": "若商品本身无色卡规格，开启后也不展示"
+                    }
+                }
+            }
+        }
+    }
+}

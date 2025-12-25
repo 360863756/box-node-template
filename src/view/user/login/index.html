@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" style="height: 100%;font-size: 16px;" >
+  {{set $globalConfig = globalConfig.settings}}
+  {{set $seoInfo = seoInfo }}
+  {{set $country = country}}
+  {{ set currency_code = currencyRate.Value }}
+  {{set $flashes = authFlashes}}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+    <style>
+      :root {
+        --color-button-bg: {{ $globalConfig.color_button_bg }};
+        --color-button-text: {{ $globalConfig.color_button_text }};
+      }
+    </style>
+</head>
+
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+    <script>
+
+  </script>
+
+  <div class="opal-wrapper login-view">
+      <div id="page" class="site" style="overflow: auto;">
+          <div class="top_position" style="padding-top: 50px;display: none;"></div>
+          <div class="top-bgc" style="display: none;">
+              <p>{{ "account_myAccount" | get_macro_value }}</p>
+          </div>
+          <div class="login_remind" id="login_remind">
+              <div id="notice">
+                  {{if $flashes}}
+                  <ul class="errors animated shake" style="color:red">
+                      {{set $flash = $flashes[0]}}
+                      <li class="animated shake delay-2s">{{$flash.Message}}</li>
+                  </ul>
+                  {{/if}}
+              </div>
+          </div>
+          <div class="site-content-contain">
+              <div id="content" class="site-content" style="padding-bottom: 0;">
+                  <div class="wrap">
+                      <div id="primary" class="content-area">
+                          <main id="main" class="site-main" style="padding-bottom: 40px;">
+                              <article id="post-9" class="post-9 page type-page status-publish hentry">
+                                  <div class="entry-content">
+                                      <div class="woocommerce">
+                                          <div class="entry-button">
+                                              <div class="login-button button-check custom-font-authlogin-one">
+                                                  {{@  "all_login" | get_macro_value }}</div>
+                                              <div class="register-button button-another custom-font-authlogin-one">
+                                                  {{@  "all_Register" | get_macro_value }}</div>
+                                          </div>
+                                          <div class="u-columns col2-set" id="customer_login">
+                                              <div id="login-form" class="marginLR u-column1">
+                                                  <form class="woocommerce-form woocommerce-form-login login"
+                                                      onsubmit="return false" id="login_form" method="post">
+                                                      <div class="woocommerce-form-login-wrap" style="margin-bottom: 0;">
+                                                          <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                                                              <label for="username" class="custom-font-authlogin-one">{{@  "all_address" | get_macro_value }}&nbsp;<span
+                                                                      class="required">*</span></label>
+                                                              <input type="text"
+                                                                  class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                                  id="login_email" name="login" value="" />
+                                                          </p>
+                                                          <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide login_password">
+                                                              <label for="password"
+                                                                  class="custom-font-authlogin-one">{{@ "all_password" | get_macro_value }}&nbsp;<span
+                                                                      class="required">*</span></label>
+                                                              <input
+                                                                  class="woocommerce-Input woocommerce-Input--text input-text"
+                                                                  type="password" id="login_pwd" name="password"
+                                                                  id="password" />
+                                                          </p>
+                                                          <p class="woocommerce-LostPassword lost_password pull-right font-calibri-light">
+                                                              <a class="custom-font-authlogin-one"
+                                                                  href="/auth/password/new">{{@  "login_lost_psw" | get_macro_value }}</a>
+                                                          </p>
+                                                          <div class="login_notice"
+                                                              style="display: none;color: red;text-align: center;clear: both;">
+                                                              {{@  "login_notice_wrong" | get_macro_value }}
+                                                          </div>
+                                                          <button type="submit" id="login_btn"
+                                                              class="woocommerce-Button button submit font-calibri-light custom-font-authlogin-one"
+                                                              value="Log in" onclick="return false"
+                                                              style="background-color:var(--color-button-bg);color:var(--color-button-text);height: 3.125rem;font-size: 1.025rem;font-weight: 500;letter-spacing: 1px;">{{@  "all_login" | get_macro_value }}</button>
+                                                          <div class="entry_register" style="margin-top: 15px;">
+                                                              <p class="custom-font-authlogin-one">
+                                                                  {{@  "login_online" | get_macro_value }}</p>
+                                                              <p id="Register-font"
+                                                                  class="woocommerce-LostPassword lost_password pull-left font-calibri-light custom-font-authlogin-one"
+                                                                  style="cursor: pointer;">
+                                                                  {{@  "login_register" | get_macro_value }}</p>
+                                                          </div>
+                                                      </div>
+                                                  </form>
+                                                  <div id="shejiao" style="display: none;">
+                                                      <div class="FacebookLogin">
+                                                          <a href="/auth/facebook/login">
+                                                              <img src="/images/FacebookLogin.png" alt="FacebookLogin">
+                                                          </a>
+                                                      </div>
+                                                      <div class="googleLogin">
+                                                          <a href="/auth/google/login">
+                                                              <img src="/images/googleLogin.png" alt="googleLogin">
+                                                          </a>
+                                                      </div>
+                                                  </div>
+                                              </div>
+                                              <div class="u-column2 register-form" id="register-form">
+                                                  <form id="registerform1" class="woocommerce-form woocommerce-form-register register" onsubmit="return false;">
+                                                      <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                                                          <label class="custom-font-authlogin-one" for="reg_email">{{ "checkout_first_name" | get_macro_value }}&nbsp;</label>
+                                                          <input type="text"
+                                                              class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                              id="Fname" name="fname" value="" />
+                                                      </p>
+                                                      <p
+                                                          class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                                                          <label class="custom-font-authlogin-one"
+                                                              for="reg_email">{{ "checkout_last_name" | get_macro_value }}&nbsp;</label>
+                                                          <input type="text"
+                                                              class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                              id="Lname" name="lname" value="" />
+                                                      </p>
+                                                      <p
+                                                          class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                                                          <label class="custom-font-authlogin-one"
+                                                              for="reg_email">{{ "all_address" | get_macro_value }}&nbsp;<span
+                                                                  class="required">*</span></label>
+                                                          <input type="email"
+                                                              class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                              id="Em" name="login" id="reg_email" value="" required />
+                                                      </p>
+                                                      <p
+                                                          class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                                                          <label class="custom-font-authlogin-one"
+                                                              for="reg_email">{{@  "all_password" | get_macro_value }}&nbsp;<span
+                                                                  class="required">*</span></label>
+                                                          <input type="password"
+                                                              class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                              name="password" id="PW" value="" required />
+                                                      </p>
+                                                      <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide"
+                                                          style="margin-bottom:0">
+                                                          <label class="custom-font-authlogin-one"
+                                                              for="reg_email">{{@  "all_confirm_password" | get_macro_value }}&nbsp;<span
+                                                                  class="required">*</span></label>
+                                                          <input type="password"
+                                                              class="woocommerce-Input woocommerce-Input--text input-text custom-font-authlogin-two"
+                                                              name="confirm_password" id="CPW" value="" required />
+                                                      </p>
+                                                      <div id="register_notice" style="padding:5px 0;color:red;"></div>
+                                                      <p class="woocommerce-FormRow form-row">
+                                                          <button type="submit" id="subBtn" class="woocommerce-Button button register custom-font-authlogin-one"
+                                                              style="background-color:var(--color-button-bg); color: var(--color-button-text);height: 3.125rem;font-size: 1.025rem;font-weight: 500;letter-spacing: 1px;">{{@ "login_complete_register" | get_macro_value }}</button>
+                                                      </p>
+                                                  </form>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </article>
+                          </main>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel">
+      <div class="modal-dialog" role="document" style="margin-top: 100px;">
+          <div class="modal-content">
+              <div class="modal-header" style="align-items: center;justify-content: center;">
+                  <h4 class="modal-title" style="display: inline-block;" id="exampleModalLabel">{{@ "login_notice" | get_macro_value }}</h4>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="position: static;padding: 0;color: #000;margin: -10px 0 0 0;display: inline-block; float: right;">&times;</button>
+              </div>
+              <div class="modal-body" style="padding: 0 36px 42px;">{{@ "login_notice_text" | get_macro_value }}</div>
+          </div>
+      </div>
+  </div>
+
+
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+</div>
+</body>
+</html>

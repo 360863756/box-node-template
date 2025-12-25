@@ -1,0 +1,1655 @@
+#input_email_footer_newsletter{
+    height: 38px;
+    border: none;
+}
+
+.side-right .side-view {
+    left: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .site-content-contain {
+        padding-top: 30px !important;
+    }
+}
+
+.row.border-view {
+    margin-left: 0 !important;
+    display: block !important;
+}
+
+.row.pay-img {
+    display: block !important;
+}
+
+.row.copy-right {
+    display: block !important;
+}
+
+#page {
+    overflow: auto !important;
+}
+@media screen and (orientation:portrait) {
+    /*  */
+}
+
+@media screen and (orientation:landscape) {
+    /*  */
+}
+/*  */
+@media screen and (max-width: 768px) {
+    .pc-feature-img {
+        display: none !important;
+    }
+
+    .phone-feature-img {
+        display: block !important;
+    }
+}
+
+
+@media (max-width: 991px) {
+    .topic-title {
+        font-size: 2rem;
+    }
+
+    .topic-content {
+        font-size: 1.6rem;
+    }
+}
+.feature-item{
+    float: left;
+    padding-right: 15px;
+    padding-left: 15px;
+    position: relative;
+}
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+    .feature-2,.feature-3,.feature-4,.feature-6 {
+        width: 100%;
+    }
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+    .footer-menu p{
+        margin-bottom: 10px !important;
+    }
+    .hidden-adress{
+        width: 50% !important;
+        max-width: 50% !important;
+        flex: auto;
+    }
+    .hidden-adress p{
+        margin-bottom: 10px !important;
+    }
+    .hidden-subscribe {
+        /* width: 50%;
+        max-width: 50% !important;
+        flex: auto; */
+    }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+    .footer-menu p{
+        margin-bottom: 10px !important;
+    }
+    .hidden-adress p{
+        margin-bottom: 10px !important;
+    }
+    .footer-menu{
+        /* width: 33%;
+        max-width: 33% !important;
+        flex: auto; */
+    }
+    .hidden-subscribe {
+        /* width: 33%;
+        max-width: 33% !important;
+        flex: auto; */
+    }
+    .hidden-adress{
+        width: 33%;
+        max-width: 33% !important;
+        flex: auto;
+    }
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (min-width: 992px) {
+    /*  */
+}
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+    /*  */
+}
+.woocommerce-form-login-wrap .policy{
+    padding-top:26px;
+}
+.woocommerce-form-login-wrap .policy a{
+    color:#337ab7;
+    text-decoration: none;
+}
+
+#search_input{
+  width: 12.5rem;
+  border-color: var(--color-header-text);
+  border-width: 0;
+  border-bottom-width: 1px;
+  padding: 0;
+  padding-right: 1.25rem;
+}
+.header__search-icon{
+  border-style: none !important;
+  background-color: transparent !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+#customer_login form button:hover {
+  color: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(51, 51, 51, 1) !important;
+  background: rgba(51, 51, 51, 1) !important;
+  opacity: .9 !important;
+}
+
+
+/* login */
+body,
+input,
+button,
+button[type="submit"],
+select,
+textarea {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  color: #666666
+}
+
+body,
+input,
+select,
+textarea {
+  font-size: 14px;
+}
+
+.c-heading {
+  color: #000000;
+}
+
+.c-primary {
+  color: #cc9b76;
+}
+
+.bg-primary {
+  background-color: #cc9b76;
+}
+
+.b-primary {
+  border-color: #cc9b76;
+}
+
+.button-primary:hover {
+  background-color: #be8050;
+  border-color: #be8050;
+}
+
+.c-secondary {
+  color: #213258;
+}
+
+.bg-secondary {
+  background-color: #213258;
+}
+
+.b-secondary {
+  border-color: #213258;
+}
+
+.button-secondary:hover {
+  background-color: #141e34;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="range"],
+input[type="date"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="color"],
+textarea,
+.mainmenu-container ul ul .menu-item>a,
+.mainmenu-container li a span,
+.opal-header-skin-custom .site-header .sub-menu a:not(.vc_btn3),
+.opal-header-skin-custom .site-header .sub-menu-inner a:not(.vc_btn3),
+.opal-header-skin-custom .site-header-account .account-links-menu li a,
+.opal-header-skin-custom .site-header-account .account-dashboard li a,
+.opal-header-sticky-skin-custom #opal-header-sticky .sub-menu-inner a:not(.vc_btn3),
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-links-menu li a,
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-dashboard li a,
+.breadcrumb a,
+.breadcrumb span,
+.opal-header-skin-custom .site-header .site-header-account .account-links-menu li a,
+.opal-header-skin-custom .site-header .site-header-account .account-dashboard li a,
+.widget a,
+.opal-custom-menu-inline .widget_nav_menu li ul a,
+.c-body,
+.blog article.type-post .more-link:hover,
+.blog article.type-page .more-link:hover,
+.archive article.type-post .more-link:hover,
+.archive article.type-page .more-link:hover,
+.search article.type-post .more-link:hover,
+.search article.type-page .more-link:hover,
+.site-header-account .account-links-menu li a,
+.site-header-account .account-dashboard li a,
+.column-item .post-inner .posted-on .entry-date,
+.cart-collaterals .cart_totals th,
+#payment .payment_methods li.woocommerce-notice,
+#payment .payment_methods li.woocommerce-notice--info,
+#payment .payment_methods li.woocommerce-info,
+table.woocommerce-checkout-review-order-table th,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-prev,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-next,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-prev,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-prev,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-next,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-next,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next,
+.owl-theme .products.nav-style-4 .owl-nav .owl-prev,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-prev,
+.owl-theme .products.nav-style-4 .owl-nav .owl-next,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-next,
+.mc4wp-form .widget-title p .c-body,
+.mc4wp-form .widget-title p .site-header-account .account-links-menu li a,
+.site-header-account .account-links-menu li .mc4wp-form .widget-title p a,
+.mc4wp-form .widget-title p .site-header-account .account-dashboard li a,
+.site-header-account .account-dashboard li .mc4wp-form .widget-title p a,
+.mc4wp-form .widget-title p .cart-collaterals .cart_totals th,
+.cart-collaterals .cart_totals .mc4wp-form .widget-title p th,
+.mc4wp-form .widget-title p table.woocommerce-checkout-review-order-table th,
+table.woocommerce-checkout-review-order-table .mc4wp-form .widget-title p th,
+.woocommerce-shipping-fields .select2-container--default .select2-selection--single .select2-selection__rendered,
+.woocommerce-billing-fields .select2-container--default .select2-selection--single .select2-selection__rendered,
+.opal-currency_switcher .list-currency button[type="submit"],
+.select-selected,
+.select-items div,
+.widget .woof_list_label li .woof_label_term,
+.opal-style-1.search-form-wapper .search-submit span,
+.opal-style-1.search-form-wapper .search-submit span:before {
+  color: #666666;
+}
+
+h2.widget-title,
+h2.widgettitle,
+.c-heading,
+.form-group .form-row label,
+fieldset legend,
+.vertical-navigation .menu-open-label,
+.related-heading,
+.author-wrapper .author-name,
+.post-navigation .nav-title,
+.search .entry-header a,
+.page .entry-header .entry-title,
+.site-header-account .login-form-title,
+.comments-title,
+.column-item .post-inner .entry-title a,
+table.shop_table_responsive tbody th,
+.site-header-cart .widget_shopping_cart p.total .woocommerce-Price-amount,
+.site-header-cart .shopping_cart_nav p.total .woocommerce-Price-amount,
+.filter-toggle,
+.filter-close,
+table.cart:not(.wishlist_table) th,
+table.cart:not(.wishlist_table) .product-name a,
+table.cart:not(.wishlist_table) .product-subtotal .woocommerce-Price-amount,
+.cart-collaterals .cart_totals .order-total .woocommerce-Price-amount,
+.cart-collaterals .cart_totals .amount,
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info,
+#payment .payment_methods>.wc_payment_method>label,
+table.woocommerce-checkout-review-order-table .order-total .woocommerce-Price-amount,
+table.woocommerce-checkout-review-order-table .product-name,
+.woocommerce-billing-fields label,
+.woocommerce-billing-fields>h3,
+.cart th,
+.shop_table th,
+.woocommerce-account .woocommerce-MyAccount-content strong,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Price-amount,
+.osf-sorting .display-mode button.active,
+.osf-sorting .display-mode button:hover,
+.woocommerce-Tabs-panel table.shop_attributes th,
+#osf-accordion-container table.shop_attributes th,
+.single-product div.product .product_meta .sku_wrapper,
+.single-product div.product .product_meta .posted_in,
+.single-product div.product .product_meta .tagged_as,
+.woocommerce-tabs#osf-accordion-container [data-accordion] [data-control],
+.widget .woof_list_checkbox input[type="checkbox"]+label:after,
+.widget .woof_list_checkbox input[type="checkbox"]:checked+label,
+.widget .woof_list_radio input[type="radio"]:checked+label {
+  color: #000000;
+}
+
+.btn-link,
+.button-link,
+.more-link,
+.mainmenu-container .menu>li.current-menu-item>a,
+.mainmenu-container ul ul .menu-item>a:hover,
+.mainmenu-container ul ul .menu-item>a:active,
+.mainmenu-container ul ul .menu-item>a:focus,
+.mainmenu-container li.current-menu-parent>a,
+.mainmenu-container .menu-item>a:hover,
+.opal-header-skin-dark #opal-header-sticky .main-navigation .top-menu>li>a:hover,
+.opal-header-sticky-skin-dark #opal-header-sticky .main-navigation .top-menu>li>a:hover,
+.opal-header-skin-custom .site-header a:not(.vc_btn3):hover,
+.opal-header-skin-custom .site-header a:not(.vc_btn3):active,
+.opal-header-skin-custom .site-header a:not(.vc_btn3):focus,
+.opal-header-skin-custom .site-header .main-navigation .top-menu>li>a:hover,
+.opal-header-skin-custom .site-header .main-navigation .top-menu>li>a:active,
+.opal-header-skin-custom .site-header .main-navigation .top-menu>li>a:focus,
+.opal-header-sticky-skin-custom #opal-header-sticky a:not(.vc_btn3):hover,
+.opal-header-sticky-skin-custom #opal-header-sticky a:not(.vc_btn3):active,
+.opal-header-sticky-skin-custom #opal-header-sticky a:not(.vc_btn3):focus,
+.opal-header-sticky-skin-custom #opal-header-sticky .main-navigation .top-menu>li>a:hover,
+.opal-header-sticky-skin-custom #opal-header-sticky .main-navigation .top-menu>li>a:active,
+.opal-header-sticky-skin-custom #opal-header-sticky .main-navigation .top-menu>li>a:focus,
+.opal-menu-canvas .current-menu-item>a,
+.breadcrumb a:hover,
+.button-outline-primary,
+.c-primary,
+.opal-header-skin-custom .site-header-account .account-dropdown a.lostpass-link,
+.opal-header-skin-custom .site-header-account .account-dropdown a.register-link,
+.opal-header-skin-custom .site-header-account .account-links-menu li a:hover,
+.opal-header-skin-custom .site-header-account .account-dashboard li a:hover,
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-dropdown a.lostpass-link,
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-dropdown a.register-link,
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-links-menu li a:hover,
+.opal-header-sticky-skin-custom #opal-header-sticky .site-header-account .account-dashboard li a:hover,
+.main-navigation .menu-item>a:hover,
+.site-header .header-group .search-submit:hover,
+.navigation-button .menu-toggle:hover,
+.navigation-button .menu-toggle:focus,
+.entry-title a:hover,
+.entry-meta a:hover,
+body.single-post.opal-single-post-style .navigation .nav-link a:hover,
+.opal-post-navigation-2 .post-navigation .nav-links .nav-previous a:hover:before,
+.opal-post-navigation-2 .post-navigation .nav-links .nav-next a:hover:before,
+.blog article.type-post .more-link,
+.blog article.type-page .more-link,
+.archive article.type-post .more-link,
+.archive article.type-page .more-link,
+.search article.type-post .more-link,
+.search article.type-page .more-link,
+.search .entry-header a:hover,
+.error404 .go-back:hover,
+.scrollup:hover .icon,
+.site-header-account .account-dropdown a.register-link,
+.site-header-account .account-dropdown a.lostpass-link,
+.site-header-account .account-links-menu li a:hover,
+.site-header-account .account-dashboard li a:hover,
+.opal-header-skin-custom .site-header .site-header-account .account-dropdown a:not(.vc_btn3),
+.opal-header-skin-custom .site-header .site-header-account .account-links-menu li a:hover,
+.opal-header-skin-custom .site-header .site-header-account .account-dashboard li a:hover,
+.opal-comment-4 .comment-content h1,
+.opal-comment-4 .comment-content h2,
+.opal-comment-4 .comment-content h3,
+.opal-comment-4 .comment-content h4,
+.opal-comment-4 .comment-content h5,
+.opal-comment-4 .comment-content h6,
+.comment-form a:hover,
+#secondary .widget_product_categories ul li.current-cat>a,
+.widget a:hover,
+.widget_search button[type="submit"]:hover,
+.widget_search button[type="submit"]:focus,
+.opal-custom-menu-inline .widget ul li a:hover,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-prev:hover,
+.entry-gallery .woocommerce-carousel.nav-style-4.gallery .owl-nav .owl-prev:hover,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-next:hover,
+.entry-gallery .woocommerce-carousel.nav-style-4.gallery .owl-nav .owl-next:hover,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-prev:hover,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-prev:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev:hover,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev:hover,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-next:hover,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-next:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next:hover,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next:hover,
+.owl-theme .products.nav-style-4 .owl-nav .owl-prev:hover,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-prev:hover,
+.owl-theme .products.nav-style-4 .owl-nav .owl-next:hover,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-next:hover,
+.elementor-nav-menu-popup .mfp-close,
+.column-item .post-inner .entry-title a:hover,
+.column-item.post-style-5 .post-inner .entry-title a:hover,
+#secondary .elementor-widget-container h5:first-of-type,
+.site-header-cart .widget_shopping_cart .product_list_widget li a:hover,
+.site-header-cart .widget_shopping_cart .product_list_widget li a:focus,
+.site-header-cart .shopping_cart_nav .product_list_widget li a:hover,
+.site-header-cart .shopping_cart_nav .product_list_widget li a:focus,
+.site-header-cart .woocommerce-mini-cart__empty-message:before,
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info a,
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info a:hover,
+.woocommerce-privacy-policy-link,
+.opal-currency_switcher .list-currency button[type="submit"]:hover,
+.opal-currency_switcher .list-currency li.active button[type="submit"],
+ul.products li.product.osf-product-list .price,
+ul.products li.product .posfed_in a:hover,
+.select-items div:hover,
+.single-product div.product .summary .price,
+.woocommerce-tabs#osf-accordion-container [data-accordion] [data-control]:hover,
+.button-wrapper #chart-button,
+#reviews .reviews-summary .review-summary-total .review-summary-result,
+.link-comment,
+#secondary section.widget .current-cat>a,
+.widget_product_categories ul li a:hover,
+.widget_rating_filter ul li a:hover,
+.woocommerce-widget-layered-nav ul li a:hover,
+.widget_product_brands ul li a:hover,
+.widget_product_categories ul li.chosen a,
+.widget_rating_filter ul li.chosen a,
+.woocommerce-widget-layered-nav ul li.chosen a,
+.widget_product_brands ul li.chosen a,
+.product_list_widget a:hover,
+.product_list_widget a:active,
+.product_list_widget a:focus,
+.woocommerce-product-list a:hover,
+.woocommerce-product-list a:active,
+.woocommerce-product-list a:focus,
+.product-style-1 li.product .price,
+.product-style-1 li.product .price ins,
+.product-style-2 li.product:not(.otf-product-list) .price,
+.product-style-2 li.product:not(.otf-product-list) .price ins,
+.product-style-3 li.product .price,
+.product-style-3 li.product .price ins,
+.owl-theme.woocommerce-carousel.nav-style-2 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .woocommerce-carousel.nav-style-2.gallery .owl-nav [class*=owl]:hover:before,
+.owl-theme.owl-carousel.nav-style-2 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .nav-style-2.gallery .owl-nav [class*=owl]:hover:before,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-2.products .owl-nav [class*=owl]:hover:before,
+.woocommerce-product-carousel ul.owl-theme.nav-style-2.products .owl-nav [class*=owl]:hover:before,
+.owl-theme .products.nav-style-2 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .gallery .products.nav-style-2 .owl-nav [class*=owl]:hover:before,
+.owl-theme.woocommerce-carousel.nav-style-3 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .woocommerce-carousel.nav-style-3.gallery .owl-nav [class*=owl]:hover:before,
+.owl-theme.owl-carousel.nav-style-3 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .nav-style-3.gallery .owl-nav [class*=owl]:hover:before,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-3.products .owl-nav [class*=owl]:hover:before,
+.woocommerce-product-carousel ul.owl-theme.nav-style-3.products .owl-nav [class*=owl]:hover:before,
+.owl-theme .products.nav-style-3 .owl-nav [class*=owl]:hover:before,
+.entry-gallery .gallery .products.nav-style-3 .owl-nav [class*=owl]:hover:before,
+.column-item .study-case-inner .entry-category a:hover,
+.elementor-widget-opal-box-overview .elementor-box-overview-wrapper .entry-header a,
+.single-case_study .entry-title,
+.single-case_study .entry-meta a:hover,
+.single-case_study .information h4,
+.single-case_study .information li a:hover,
+.single-case_study .information li .meta-label,
+#secondary .elementor-widget-wp-widget-recent-posts a,
+.woocommerce-MyAccount-navigation ul li.is-active a {
+  color: #cc9b76;
+}
+
+.cat-tags-links .tags-links a:hover,
+.page-links .page-number,
+.opal-comment-form-2 .comment-form input[type="submit"],
+.opal-comment-form-3 .comment-form input[type="submit"],
+#secondary .widget_product_categories ul li.current-cat>a:before,
+section.widget_price_filter .ui-slider .ui-slider-range,
+.button-primary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input.secondary[type="button"],
+input.secondary[type="reset"],
+input.secondary[type="submit"],
+button[type="submit"],
+.page .edit-link a.post-edit-link,
+.wc-proceed-to-checkout .button,
+.woocommerce-cart .return-to-shop a,
+.wishlist_table .product-add-to-cart a.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button,
+.widget_shopping_cart .buttons .button,
+.button-outline-primary:hover,
+.button-outline-primary:active,
+.button-outline-primary.active,
+.show>.button-outline-primary.dropdown-toggle,
+.bg-primary,
+[class*="after-title"]:after,
+.before-title-primary:before,
+.owl-theme.woocommerce-carousel .owl-dots .owl-dot:hover,
+.owl-theme.woocommerce-carousel .owl-dots .owl-dot.active,
+.owl-theme.owl-carousel .owl-dots .owl-dot:hover,
+.entry-gallery .gallery .owl-dots .owl-dot:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.products .owl-dots .owl-dot:hover,
+.woocommerce-product-carousel ul.owl-theme.products .owl-dots .owl-dot:hover,
+.owl-theme.owl-carousel .owl-dots .owl-dot.active,
+.entry-gallery .gallery .owl-dots .owl-dot.active,
+.woocommerce .woocommerce-carousel ul.owl-theme.products .owl-dots .owl-dot.active,
+.woocommerce-product-carousel ul.owl-theme.products .owl-dots .owl-dot.active,
+.owl-theme .products .owl-dots .owl-dot:hover,
+.owl-theme .products .owl-dots .owl-dot.active,
+.elementor-widget-divider .elementor-divider-separator:before,
+.column-item .post-inner .post-author:before,
+.column-item.post-style-5 .post-inner .entry-title:hover:before,
+.header-button,
+.notification-added-to-cart .ns-content,
+#payment .place-order .button:hover,
+form.register .button[type="submit"]:hover,
+.opal-label-sale-circle li.product .onsale:before,
+#yith-quick-view-modal::-webkit-scrollbar-thumb,
+#yith-quick-view-modal:window-inactive::-webkit-scrollbar-thumb,
+.woocommerce-tabs ul.tabs li a:after,
+.single-product .single_add_to_cart_button,
+.single-product button.disabled.single_add_to_cart_button[type="submit"],
+.title-heading:after,
+.woocommerce-widget-layered-nav ul li.chosen a.osf-label-type,
+.widget_price_filter .ui-slider .ui-slider-handle,
+.widget_price_filter .ui-slider .ui-slider-range,
+.handheld-footer-bar .cart .footer-cart-contents .count,
+.product-style-1 li.product .yith-wcqv-button,
+.product-style-1 li.product .yith-wcwl-add-to-wishlist>div>a,
+.product-style-1 li.product .compare,
+.product-style-1 li.product a[class*="product_type_"],
+.product-style-2 li.product:not(.otf-product-list) .yith-wcqv-button,
+.product-style-2 li.product:not(.otf-product-list) .yith-wcwl-add-to-wishlist>div>a,
+.product-style-2 li.product:not(.otf-product-list) .compare,
+.product-style-2 li.product:not(.otf-product-list) a[class*="product_type_"]:hover,
+.product-style-2 li.product:not(.otf-product-list) a.loading[class*="product_type_"],
+.product-style-3 li.product .yith-wcqv-button,
+.product-style-3 li.product .yith-wcwl-add-to-wishlist>div>a,
+.product-style-3 li.product .compare,
+.product-style-3 li.product a[class*="product_type_"]:hover,
+.product-style-3 li.product a.loading[class*="product_type_"] {
+  background-color: #f2bb33;
+}
+
+.form-control:focus,
+.error404 .go-back,
+.opal-comment-form-2 .comment-form input[type="submit"],
+.opal-comment-form-3 .comment-form input[type="submit"],
+#secondary .widget_product_categories ul li.current-cat>a:before,
+.button-primary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input.secondary[type="button"],
+input.secondary[type="reset"],
+input.secondary[type="submit"],
+button[type="submit"],
+.page .edit-link a.post-edit-link,
+.wc-proceed-to-checkout .button,
+.woocommerce-cart .return-to-shop a,
+.wishlist_table .product-add-to-cart a.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button,
+.widget_shopping_cart .buttons .button,
+.button-outline-primary,
+.button-outline-primary:hover,
+.button-outline-primary:active,
+.button-outline-primary.active,
+.show>.button-outline-primary.dropdown-toggle,
+.b-primary,
+.owl-theme.woocommerce-carousel.nav-style-2 .owl-nav [class*=owl]:hover,
+.owl-theme.owl-carousel.nav-style-2 .owl-nav [class*=owl]:hover,
+.entry-gallery .nav-style-2.gallery .owl-nav [class*=owl]:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-2.products .owl-nav [class*=owl]:hover,
+.woocommerce-product-carousel ul.owl-theme.nav-style-2.products .owl-nav [class*=owl]:hover,
+.owl-theme .products.nav-style-2 .owl-nav [class*=owl]:hover,
+.entry-gallery .gallery .products.nav-style-2 .owl-nav [class*=owl]:hover,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-prev:hover,
+.owl-theme.woocommerce-carousel.nav-style-4 .owl-nav .owl-next:hover,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-prev:hover,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-prev:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev:hover,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-prev:hover,
+.owl-theme.owl-carousel.nav-style-4 .owl-nav .owl-next:hover,
+.entry-gallery .nav-style-4.gallery .owl-nav .owl-next:hover,
+.woocommerce .woocommerce-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next:hover,
+.woocommerce-product-carousel ul.owl-theme.nav-style-4.products .owl-nav .owl-next:hover,
+.owl-theme .products.nav-style-4 .owl-nav .owl-prev:hover,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-prev:hover,
+.owl-theme .products.nav-style-4 .owl-nav .owl-next:hover,
+.entry-gallery .gallery .products.nav-style-4 .owl-nav .owl-next:hover,
+.elementor-widget-opal-portfolio .elementor-portfolio__filter.elementor-active,
+.elementor-widget-opal-portfolio .elementor-portfolio__filter:hover,
+#payment .place-order .button:hover,
+form.register .button[type="submit"]:hover,
+.single-product div.product .woocommerce-product-gallery .flex-control-thumbs li img.flex-active,
+.single-product div.product .woocommerce-product-gallery .flex-control-thumbs li:hover img,
+.single-product .single_add_to_cart_button,
+.single-product button.disabled.single_add_to_cart_button[type="submit"],
+.woocommerce-widget-layered-nav ul li.chosen a.osf-label-type,
+.osf-product-deal .woocommerce-product-list .opal-countdown .day,
+.otf-product-recently-content li:hover .product-thumbnail img,
+.product-style-3 li.product a[class*="product_type_"] {
+  border-color: #f2bb33;
+}
+
+.btn-link:focus,
+.btn-link:hover,
+.button-link:focus,
+.more-link:focus,
+.button-link:hover,
+.more-link:hover,
+a:hover,
+a:active {
+  color: #f2bb33;
+}
+
+.button-primary:hover,
+input:hover[type="button"],
+input:hover[type="submit"],
+input:hover[type="reset"],
+button:hover[type="submit"],
+.page .edit-link a.post-edit-link:hover,
+.wc-proceed-to-checkout .button:hover,
+.woocommerce-cart .return-to-shop a:hover,
+.wishlist_table .product-add-to-cart a.button:hover,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:hover,
+.widget_shopping_cart .buttons .button:hover,
+.button-primary:active,
+input:active[type="button"],
+input:active[type="submit"],
+input:active[type="reset"],
+button:active[type="submit"],
+.page .edit-link a.post-edit-link:active,
+.wc-proceed-to-checkout .button:active,
+.woocommerce-cart .return-to-shop a:active,
+.wishlist_table .product-add-to-cart a.button:active,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:active,
+.widget_shopping_cart .buttons .button:active,
+.button-primary.active,
+input.active[type="button"],
+input.active[type="submit"],
+input.active[type="reset"],
+button.active[type="submit"],
+.page .edit-link a.active.post-edit-link,
+.wc-proceed-to-checkout .active.button,
+.woocommerce-cart .return-to-shop a.active,
+.wishlist_table .product-add-to-cart a.active.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .active.woocommerce-button,
+.widget_shopping_cart .buttons .active.button,
+.show>.button-primary.dropdown-toggle,
+.show>input.dropdown-toggle[type="button"],
+.show>input.dropdown-toggle[type="submit"],
+.show>input.dropdown-toggle[type="reset"],
+.show>button.dropdown-toggle[type="submit"],
+.page .edit-link .show>a.dropdown-toggle.post-edit-link,
+.wc-proceed-to-checkout .show>.dropdown-toggle.button,
+.woocommerce-cart .return-to-shop .show>a.dropdown-toggle,
+.wishlist_table .product-add-to-cart .show>a.dropdown-toggle.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .show>.dropdown-toggle.woocommerce-button,
+.widget_shopping_cart .buttons .show>.dropdown-toggle.button,
+.single-product .single_add_to_cart_button:hover,
+.single-product button.disabled.single_add_to_cart_button[type="submit"]:hover,
+.product-style-1 li.product .yith-wcqv-button:hover,
+.product-style-1 li.product .yith-wcwl-add-to-wishlist>div>a:hover,
+.product-style-1 li.product .compare:hover,
+.product-style-2 li.product:not(.otf-product-list) .yith-wcqv-button:hover,
+.product-style-2 li.product:not(.otf-product-list) .yith-wcwl-add-to-wishlist>div>a:hover,
+.product-style-2 li.product:not(.otf-product-list) .compare:hover,
+.product-style-3 li.product .yith-wcqv-button:hover,
+.product-style-3 li.product .yith-wcwl-add-to-wishlist>div>a:hover,
+.product-style-3 li.product .compare:hover {
+  background-color: #f2bb33;
+}
+
+.button-primary:hover,
+input:hover[type="button"],
+input:hover[type="submit"],
+input:hover[type="reset"],
+button:hover[type="submit"],
+.page .edit-link a.post-edit-link:hover,
+.wc-proceed-to-checkout .button:hover,
+.woocommerce-cart .return-to-shop a:hover,
+.wishlist_table .product-add-to-cart a.button:hover,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:hover,
+.widget_shopping_cart .buttons .button:hover,
+.button-primary:active,
+input:active[type="button"],
+input:active[type="submit"],
+input:active[type="reset"],
+button:active[type="submit"],
+.page .edit-link a.post-edit-link:active,
+.wc-proceed-to-checkout .button:active,
+.woocommerce-cart .return-to-shop a:active,
+.wishlist_table .product-add-to-cart a.button:active,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:active,
+.widget_shopping_cart .buttons .button:active,
+.button-primary.active,
+input.active[type="button"],
+input.active[type="submit"],
+input.active[type="reset"],
+button.active[type="submit"],
+.page .edit-link a.active.post-edit-link,
+.wc-proceed-to-checkout .active.button,
+.woocommerce-cart .return-to-shop a.active,
+.wishlist_table .product-add-to-cart a.active.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .active.woocommerce-button,
+.widget_shopping_cart .buttons .active.button,
+.show>.button-primary.dropdown-toggle,
+.show>input.dropdown-toggle[type="button"],
+.show>input.dropdown-toggle[type="submit"],
+.show>input.dropdown-toggle[type="reset"],
+.show>button.dropdown-toggle[type="submit"],
+.page .edit-link .show>a.dropdown-toggle.post-edit-link,
+.wc-proceed-to-checkout .show>.dropdown-toggle.button,
+.woocommerce-cart .return-to-shop .show>a.dropdown-toggle,
+.wishlist_table .product-add-to-cart .show>a.dropdown-toggle.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .show>.dropdown-toggle.woocommerce-button,
+.widget_shopping_cart .buttons .show>.dropdown-toggle.button,
+.single-product .single_add_to_cart_button:hover,
+.single-product button.disabled.single_add_to_cart_button[type="submit"]:hover {
+  border-color: #be8050;
+}
+
+.button-outline-secondary,
+.c-secondary,
+.author-wrapper .author-name h6,
+.list-feature-box>li:before,
+.elementor-widget-opal-box-overview .elementor-box-overview-wrapper .entry-header a:hover,
+.column-item .services-inner .more-link,
+article.type-osf_service .more-link,
+.single-case_study .information li a {
+  color: #213258;
+}
+
+.site-footer .underline-title .vc_custom_heading:before,
+.site-footer .underline-title .widget-title:before,
+.site-footer .underline-title .widgettitle:before,
+.button-secondary,
+.secondary-button .search-submit,
+.button-outline-secondary:hover,
+.button-outline-secondary:active,
+.button-outline-secondary.active,
+.show>.button-outline-secondary.dropdown-toggle,
+.bg-secondary,
+.before-title-secondary:before,
+#secondary .elementor-nav-menu a:before,
+.e--pointer-dot a:before,
+#secondary .elementor-widget-wp-widget-categories a:before {
+  background-color: #213258;
+}
+
+.secondary-border .search-form input[type="text"],
+.secondary-border .search-form input[type="text"]:focus,
+.button-secondary,
+.secondary-button .search-submit,
+.button-outline-secondary,
+.button-outline-secondary:hover,
+.button-outline-secondary:active,
+.button-outline-secondary.active,
+.show>.button-outline-secondary.dropdown-toggle,
+.b-secondary {
+  border-color: #213258;
+}
+
+.button-secondary:hover,
+.secondary-button .search-submit:hover,
+.button-secondary:active,
+.secondary-button .search-submit:active,
+.button-secondary.active,
+.secondary-button .active.search-submit,
+.show>.button-secondary.dropdown-toggle,
+.secondary-button .show>.dropdown-toggle.search-submit {
+  background-color: #141e34;
+}
+
+.button-secondary:hover,
+.secondary-button .search-submit:hover,
+.button-secondary:active,
+.secondary-button .search-submit:active,
+.button-secondary.active,
+.secondary-button .active.search-submit,
+.show>.button-secondary.dropdown-toggle,
+.secondary-button .show>.dropdown-toggle.search-submit {
+  border-color: #141e34;
+}
+
+.row,
+body.opal-content-layout-2cl #content .wrap,
+body.opal-content-layout-2cr #content .wrap,
+[data-opal-columns],
+.opal-archive-style-4.blog .site-main,
+.opal-archive-style-4.archive .site-main,
+.opal-default-content-layout-2cr .site-content .wrap,
+.site-footer .widget-area,
+.opal-comment-form-2 .comment-form,
+.opal-comment-form-3 .comment-form,
+.opal-comment-form-4 .comment-form,
+.opal-comment-form-6 .comment-form,
+.widget .gallery,
+.elementor-element .gallery,
+.single .gallery,
+.list-feature-box,
+[data-elementor-columns],
+.opal-canvas-filter.top .opal-canvas-filter-wrap,
+.opal-canvas-filter.top .opal-canvas-filter-wrap section.WOOF_Widget .woof_redraw_zone,
+.woocommerce-cart .woocommerce,
+.woocommerce-billing-fields .woocommerce-billing-fields__field-wrapper,
+.woocommerce-MyAccount-content form[class^="woocommerce-"],
+.woocommerce-columns--addresses,
+form.track_order,
+.woocommerce-account .woocommerce,
+.woocommerce-account .woocommerce .u-columns.woocommerce-Addresses,
+.woocommerce-Addresses,
+.woocommerce-address-fields__field-wrapper,
+ul.products,
+.osf-sorting,
+.single-product div.product,
+.single-product div.product .woocommerce-product-gallery .flex-control-thumbs {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.container,
+#content,
+.opal-canvas-filter.top,
+.otf-product-recently-content .widget_recently_viewed_products {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (min-width:576px) {
+
+  .container,
+  #content,
+  .opal-canvas-filter.top,
+  .otf-product-recently-content .widget_recently_viewed_products {
+    max-width: 540px;
+  }
+}
+
+@media (min-width:768px) {
+
+  .container,
+  #content,
+  .opal-canvas-filter.top,
+  .otf-product-recently-content .widget_recently_viewed_products {
+    max-width: 720px;
+  }
+}
+
+@media (min-width:992px) {
+
+  .container,
+  #content,
+  .opal-canvas-filter.top,
+  .otf-product-recently-content .widget_recently_viewed_products {
+    max-width: 960px;
+  }
+}
+
+@media (min-width:1200px) {
+
+  .container,
+  #content,
+  .opal-canvas-filter.top,
+  .otf-product-recently-content .widget_recently_viewed_products {
+    max-width: 1140px;
+  }
+}
+
+.site-header-desktop .mainmenu-container .top-menu>li>a,
+.vertical-navigation .menu-open-label {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.otf-vertical-menu .navbar-nav>li>a {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.site-footer .vc_custom_heading,
+.site-footer .widget-title,
+.site-footer .widgettitle,
+.site-footer .elementor-widget h5 {
+  font-size: 30px;
+  letter-spacing: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  margin-top: 0px;
+  margin-bottom: 20px;
+  color: #000000;
+  font-weight: bold;
+}
+
+.elementor-widget-heading .elementor-heading-title {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, Sans-serif;
+}
+
+.elementor-widget-heading .elementor-heading-title,
+.elementor-text-editor b {
+  font-weight: 400;
+}
+
+.elementor-widget-heading .elementor-heading-title {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, Sans-serif;
+}
+
+.elementor-widget-heading .elementor-heading-title,
+.elementor-text-editor b {
+  font-weight: 400;
+}
+
+.typo-heading,
+.author-wrapper .author-name,
+.post-navigation .nav-subtitle,
+.post-navigation .nav-title,
+h2.widget-title,
+h2.widgettitle,
+#secondary .elementor-widget-container h5:first-of-type,
+.osf-product-deal .woocommerce-product-list .opal-countdown {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-weight: bold;
+}
+
+@media screen and (min-width:1200px) {
+
+  .container,
+  #content,
+  .submenu-fullwidth .sub-menu-inner {
+    max-width: 1200px;
+  }
+}
+
+@media screen and (min-width:48em) {
+  body.opal-property-archive .site-content {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+.opal-menu-effect-3 .opal-menu-canvas {
+  -webkit-transform: translate3d(-100%, 0, 0);
+  transform: translate3d(-100%, 0, 0);
+}
+
+.opal-menu-effect-3 .opal-canvas-open #page {
+  -webkit-transform: translate3d(300px, 0, 0);
+  transform: translate3d(300px, 0, 0);
+}
+
+.opal-menu-effect-3 .opal-canvas-open .opal-menu-canvas {
+  visibility: visible;
+  -webkit-transition: -webkit-transform 0.5s;
+  transition: transform 0.5s;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+@media screen and (min-width:48em) {
+  .page-title-bar .wrap {
+    min-height: 160px;
+  }
+}
+
+@media screen and (min-width:48em) {
+  .page-title-bar .wrap {
+    padding-top: 20px;
+  }
+}
+
+@media screen and (min-width:48em) {
+  .page-title-bar .wrap {
+    padding-bottom: 20px;
+  }
+}
+
+.page-title-bar {
+  background-color: #f8f8f8;
+  background-position: top left;
+}
+
+.page-title {
+  color: #000000;
+}
+
+@media screen and (min-width:48em) {
+  .page-title {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-weight: bold;
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+@media screen and (min-width:48em) {
+
+  .breadcrumb,
+  .breadcrumb span,
+  .breadcrumb * {
+    color: #666666;
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
+.breadcrumb {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+}
+
+.breadcrumb a:hover {
+  color: #333333;
+}
+
+blockquote {
+  color: #000000;
+  border-left-color: #e5e5e5;
+}
+
+#secondary .widget-title {
+  font-size: 30px;
+  letter-spacing: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  margin-top: 0px;
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+#secondary .widget-title {
+  font-weight: bold;
+}
+
+@media screen and (min-width:768px) {
+  #secondary .widget {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+  }
+}
+
+.button-primary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input.secondary[type="button"],
+input.secondary[type="reset"],
+input.secondary[type="submit"],
+button[type="submit"],
+.page .edit-link a.post-edit-link,
+.wc-proceed-to-checkout .button,
+.woocommerce-cart .return-to-shop a,
+.wishlist_table .product-add-to-cart a.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button,
+.widget_shopping_cart .buttons .button {
+  background-color: #046c58;
+  border-color: #046c58;
+  color: #fff;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-primary:hover,
+input:hover[type="button"],
+input:hover[type="submit"],
+input:hover[type="reset"],
+button:hover[type="submit"],
+.page .edit-link a.post-edit-link:hover,
+.wc-proceed-to-checkout .button:hover,
+.woocommerce-cart .return-to-shop a:hover,
+.wishlist_table .product-add-to-cart a.button:hover,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:hover,
+.widget_shopping_cart .buttons .button:hover,
+.button-primary:active,
+input:active[type="button"],
+input:active[type="submit"],
+input:active[type="reset"],
+button:active[type="submit"],
+.page .edit-link a.post-edit-link:active,
+.wc-proceed-to-checkout .button:active,
+.woocommerce-cart .return-to-shop a:active,
+.wishlist_table .product-add-to-cart a.button:active,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:active,
+.widget_shopping_cart .buttons .button:active,
+.button-primary.active,
+input.active[type="button"],
+input.active[type="submit"],
+input.active[type="reset"],
+button.active[type="submit"],
+.page .edit-link a.active.post-edit-link,
+.wc-proceed-to-checkout .active.button,
+.woocommerce-cart .return-to-shop a.active,
+.wishlist_table .product-add-to-cart a.active.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .active.woocommerce-button,
+.widget_shopping_cart .buttons .active.button,
+.show>.button-primary.dropdown-toggle,
+.show>input.dropdown-toggle[type="button"],
+.show>input.dropdown-toggle[type="submit"],
+.show>input.dropdown-toggle[type="reset"],
+.show>button.dropdown-toggle[type="submit"],
+.page .edit-link .show>a.dropdown-toggle.post-edit-link,
+.wc-proceed-to-checkout .show>.dropdown-toggle.button,
+.woocommerce-cart .return-to-shop .show>a.dropdown-toggle,
+.wishlist_table .product-add-to-cart .show>a.dropdown-toggle.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .show>.dropdown-toggle.woocommerce-button,
+.widget_shopping_cart .buttons .show>.dropdown-toggle.button {
+  background-color: #be8050;
+  border-color: #be8050;
+  color: #fff;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-primary {
+  color: #cc9b76;
+  border-color: #cc9b76;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-primary:hover,
+.button-outline-primary:active,
+.button-outline-primary.active,
+.show>.button-outline-primary.dropdown-toggle {
+  color: #fff;
+  background-color: #be8050;
+  border-color: #be8050;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-primary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input.secondary[type="button"],
+input.secondary[type="reset"],
+input.secondary[type="submit"],
+button[type="submit"],
+.page .edit-link a.post-edit-link,
+.wc-proceed-to-checkout .button,
+.woocommerce-cart .return-to-shop a,
+.wishlist_table .product-add-to-cart a.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button,
+.widget_shopping_cart .buttons .button {
+  background-color: #046c58;
+  border-color: #046c58;
+  color: #fff;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-primary:hover,
+input:hover[type="button"],
+input:hover[type="submit"],
+input:hover[type="reset"],
+button:hover[type="submit"],
+.page .edit-link a.post-edit-link:hover,
+.wc-proceed-to-checkout .button:hover,
+.woocommerce-cart .return-to-shop a:hover,
+.wishlist_table .product-add-to-cart a.button:hover,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:hover,
+.widget_shopping_cart .buttons .button:hover,
+.button-primary:active,
+input:active[type="button"],
+input:active[type="submit"],
+input:active[type="reset"],
+button:active[type="submit"],
+.page .edit-link a.post-edit-link:active,
+.wc-proceed-to-checkout .button:active,
+.woocommerce-cart .return-to-shop a:active,
+.wishlist_table .product-add-to-cart a.button:active,
+.woocommerce-MyAccount-content .woocommerce-Pagination .woocommerce-button:active,
+.widget_shopping_cart .buttons .button:active,
+.button-primary.active,
+input.active[type="button"],
+input.active[type="submit"],
+input.active[type="reset"],
+button.active[type="submit"],
+.page .edit-link a.active.post-edit-link,
+.wc-proceed-to-checkout .active.button,
+.woocommerce-cart .return-to-shop a.active,
+.wishlist_table .product-add-to-cart a.active.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .active.woocommerce-button,
+.widget_shopping_cart .buttons .active.button,
+.show>.button-primary.dropdown-toggle,
+.show>input.dropdown-toggle[type="button"],
+.show>input.dropdown-toggle[type="submit"],
+.show>input.dropdown-toggle[type="reset"],
+.show>button.dropdown-toggle[type="submit"],
+.page .edit-link .show>a.dropdown-toggle.post-edit-link,
+.wc-proceed-to-checkout .show>.dropdown-toggle.button,
+.woocommerce-cart .return-to-shop .show>a.dropdown-toggle,
+.wishlist_table .product-add-to-cart .show>a.dropdown-toggle.button,
+.woocommerce-MyAccount-content .woocommerce-Pagination .show>.dropdown-toggle.woocommerce-button,
+.widget_shopping_cart .buttons .show>.dropdown-toggle.button {
+  background-color: #f2bb33;
+  border-color: #f2bb33;
+  color: #fff;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-primary {
+  color: #cc9b76;
+  border-color: #cc9b76;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-primary:hover,
+.button-outline-primary:active,
+.button-outline-primary.active,
+.show>.button-outline-primary.dropdown-toggle {
+  color: #fff;
+  background-color: #be8050;
+  border-color: #be8050;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-secondary,
+.secondary-button .search-submit {
+  background-color: #213258;
+  border-color: #213258;
+  color: #fff;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-secondary:hover,
+.secondary-button .search-submit:hover,
+.button-secondary:active,
+.secondary-button .search-submit:active,
+.button-secondary.active,
+.secondary-button .active.search-submit,
+.show>.button-secondary.dropdown-toggle,
+.secondary-button .show>.dropdown-toggle.search-submit {
+  background-color: #141e34;
+  border-color: #141e34;
+  color: #fff;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-secondary {
+  color: #213258;
+  border-color: #213258;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+.button-outline-secondary:hover,
+.button-outline-secondary:active,
+.button-outline-secondary.active,
+.show>.button-outline-secondary.dropdown-toggle {
+  color: #fff;
+  background-color: #141e34;
+  border-color: #141e34;
+  border-radius: 0px;
+  font-size: 12px;
+  line-height: 24px
+}
+
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.button,
+.btn,
+.vc_btn,
+.vc_btn3 {
+  font-size: 12px;
+  line-height: 24px
+}
+
+[class*="product-style-"] li.product .product-block .onsale,
+[class*="product-style-"] li.product .product-block .onsale:before {
+  background-color: #f5c806;
+  color: #ffffff;
+  border-color: #f5c806;
+}
+
+.site-content {
+  padding-top: px !important;
+}
+
+.site-content {
+  padding-bottom: px !important;
+}
+
+body {
+  font-family: Calibri-Bold;
+}
+
+#customer_login form {
+  font-family: Calibri-Bold;
+  text-align: center;
+  background-color: #fafafa;
+  box-shadow: 0px 3px 7px 0px rgba(127, 127, 127, 0.4);
+  border-radius: 5px;
+}
+
+#customer_login form input {
+  background-color: #ffffff;
+  box-shadow: inset 0px 1px 4px 0px rgba(127, 127, 127, 0.35);
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+#customer_login form button {
+  background-color: #046c58;
+  border-radius: 15px;
+  border: none;
+  font-size: 15px;
+}
+
+@media screen and (min-width:780px) {
+  #customer_login .marginLR {
+    margin: 0 30%;
+  }
+
+  #registerform1 {
+    padding: 50px;
+    display: block;
+  }
+
+  #backToLogin {
+    display: none;
+  }
+}
+
+@media screen and (max-width:480px) {
+  #registerform1 {
+    padding: 50px;
+    display: block;
+  }
+
+  #backToLogin {
+    display: block;
+  }
+}
+
+#page .top-bgc {
+  width: 100%;
+  height: 200px;
+  /* background: url(/images/c_bg.jpg) no-repeat; */
+  background-size: cover;
+}
+
+#page .top-bgc p {
+  text-align: center;
+  font-family: Calibri-Bold;
+  font-size: 50px;
+  font-weight: normal;
+  font-stretch: normal;
+  line-height: 200px;
+  color: #046c58;
+}
+
+#shejiao {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  top: 2em;
+}
+
+#shejiao div {
+  margin-left: 5em;
+}
+
+#shejiao img {
+  cursor: pointer;
+}
+
+.other {
+  position: relative;
+  top: 2em;
+  text-align: center;
+}
+
+#login_remind {
+  height: 48px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.login_remind {
+  margin-top: 0;
+  line-height: 42px;
+  height: 48px;
+  color: #c91d0d;
+  font-size: 16px;
+}
+
+.login_remind li {
+  text-align: center;
+  font-size: 1em;
+  text-decoration: none;
+  list-style-type: none;
+}
+
+.modal-dialog {
+  width: 550px;
+}
+
+.modal-content {
+  background-color: #feeae3;
+  box-shadow: 2px 2px 27px 0px rgba(0, 0, 0, 0.18);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.modal-content .close {
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.modal-content .modal-title {
+  font-size: 20px;
+  padding-top: 0;
+  font-family: Calibri-Bold;
+}
+
+.modal-content .modal-body {
+  font-family: Calibri;
+  font-size: 16px;
+}
+
+form.woocommerce-form-login label {
+  font-family: Calibri-Bold;
+}
+
+.top_position {
+  padding-top: 170px;
+}
+
+@media (max-width:768px) {
+  .modal-dialog {
+    width: 95%;
+    margin: 10px auto;
+  }
+
+  .top_position {
+    padding-top: 100px;
+  }
+}
+
+#Register-font,
+form.woocommerce-form-login .woocommerce-LostPassword {
+  font-size: 16px;
+}
+
+#register-form {
+  margin: 0 auto;
+}
+
+#backToLogin {
+  display: block;
+  font-size: 16px;
+}
+
+#login-form {
+  display: none;
+}
+
+.woocommerce-account .form-row {
+  margin: 0 0 0.5em;
+}
+
+form.woocommerce-form-login .woocommerce-form-login-wrap {
+  padding: 42px 50px
+}
+
+#customer_login form button {
+  transition: all 0.5s ease;
+}
+
+#customer_login form button:hover {
+  background: #1c8b76 !important;
+}
+
+/* login1 */
+.site-content-contain{
+  margin-top: 30px;
+}
+.notij-que{
+  display: none;
+}
+#login-form{
+  display: block;
+}
+#login_remind{
+  height: auto;
+}
+#register-form{
+  display: none;
+}
+#customer_login .marginLR,#register-form{
+  margin: 0;
+  width: 100%;
+}
+#content .woocommerce{
+  width: 50%;
+  margin: 0 auto;
+  border: solid 1px #eeeeee;
+  border-radius: 1px;
+}
+#content .woocommerce .entry-button{
+  width: 100%;
+  height: 40px;
+  display: flex;
+}
+#content .woocommerce .entry-button .login-button,
+#content .woocommerce .entry-button .register-button{
+  width: 50%;
+font-size: 16px;
+font-weight: normal;
+  line-height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+#content .woocommerce .entry-button .button-another{
+  font-family: Calibri-Light;
+  background-color: #f7f7f7;
+  color: #666;
+}
+#content .woocommerce .entry-button .button-check{
+  font-family: Calibri-Bold;
+  background-color: #fff;
+  color: #333333;
+}
+form.woocommerce-form-login .woocommerce-form-login-wrap,
+#customer_login form{
+  background-color: #fff;
+}
+#customer_login form{
+  box-shadow: none;
+}
+#woocommerce-remember{
+  text-decoration: none;
+}
+#woocommerce-remember input{
+  width: 16px;
+  height: 16px;
+  background-color: #19b99a !important;
+  border-radius: 1px !important;
+  color: #fff;
+  margin-right: 5px;
+}
+.woocommerce-LostPassword{
+  font-family: Calibri-Light;
+font-size: 14px !important;
+font-weight: normal;
+font-stretch: normal;
+letter-spacing: 0px;
+  color: #333333;
+}
+form.woocommerce-form-login label, form.register label{
+  font-family: Calibri-Light;
+font-size: 14px;
+font-weight: normal;
+font-stretch: normal;
+line-height: 14px;
+letter-spacing: 0px;
+color: #4d4d4d;
+}
+.woocommerce-account .form-row{
+  margin-bottom: 20px;
+}
+#customer_login form button{
+  width: 80%;
+  height: 40px;
+background-color: #19b99a;
+  border-radius: 1px;
+  font-family: Calibri-Bold;
+font-size: 14px;
+font-weight: normal;
+font-stretch: normal;
+line-height: 14px;
+letter-spacing: 0px;
+color: #ffffff;
+}
+.entry_register{
+  margin-top: 30px;
+}
+.entry_register p{
+  width: 100%;
+  font-family: Calibri-Light;
+  font-size: 14px;
+  font-weight: normal;
+  font-stretch: normal;
+  line-height: 14px;
+  letter-spacing: 0px;
+  color: #4d4d4d;
+  margin-bottom: 10px;
+  text-align: center;
+}
+#customer_login form input{
+  box-shadow: none;
+  border-radius: 1px;
+  border: solid 1px #dcdcdc;;
+}
+button.woocommerce-Button.register{
+  margin-left: 10%;
+}
+@media (min-width:769px) and (max-width:1200px) {
+  #content .woocommerce{
+      width: 70%;
+  }
+}
+@media (max-width: 768px) {
+  #content .woocommerce{
+      width: 100%;
+  }
+}

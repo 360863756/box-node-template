@@ -1,0 +1,4 @@
+{
+  "src/**/*.js": ["eslint --fix", "git add"],
+  "packages/**/*.js": ["eslint --fix", "git add"],
+}

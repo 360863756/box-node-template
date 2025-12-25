@@ -1,0 +1,58 @@
+ <!-- START 专辑列表 -->
+ {{set $globalConfig = globalConfig.settings}}
+ <div id="section-{{datas.id}}" class="page-section" data-section-id="{{datas.id}}" data-section-type="slider_classic" data-section-style="">
+  {{set $defaultImg = "/publicshare/img/20210917081205-0596/036e2ac985e890225e74b9d4f387d340.png"}}
+  <style>
+    :root {
+      --bg-color: {{data.color.bg_color}}; 
+      --btn-bg-color: {{data.color.btn_bg_color}};
+      --btn-border-color: {{data.color.btn_border_color}};
+      --btn-text-color: {{data.color.btn_text_color}};
+    }
+  </style>
+  <div class="tw-text-center" style="background:var(--bg-color)">
+      <div class="tw-mx-auto tw-px-5 container{{datas.id}}">
+          <div class="tw-flex tw-flex-nowrap tw-overflow-x-auto hide-scrollbar  tw-space-x-4 lg:tw-space-x-0 lg:tw-grid lg:tw-grid-cols-{{data.setting.columns}} content{{datas.id}}">
+          {{each data.collection}}
+              {{set $cover = $value.cover ? $value.cover.image : $defaultImg}}
+
+              <div class="tw-relative tw-w-3/4 lg:tw-w-auto tw-flex-shrink-0">
+              <div class="tw-relative " style="padding-bottom:133.2%">
+                  <img class="tw-absolute tw-inset-0 tw-m-auto tw-w-full tw-h-full {{if $globalConfig.general_style == 'round'}} tw-rounded-lg{{/if}} lazyload" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg==" data-src="{{$cover }}"  data-sizes="auto">
+              </div>
+              <a href="/categories/{{$value.collection.id}}" class="tw-absolute tw-inset-0 tw-no-underline tw-flex tw-justify-around tw-items-{{data.setting.text_position}} tw-p-10 columns{{datas.id}}{{data.setting.columns}}">
+                  <div>
+                      <h3 class="tw-w-full tw-m-0 tw-text-xs tw-leading-none {{if data.subTitle.sub_title_uppercase }}tw-uppercase{{/if}} type-heading-font-family tw-tracking-2 lg:tw-tracking-4 empty:tw-hidden sub_title{{datas.id}}">{{$value.sub_title}}</h3>
+                      <h2 class="tw-w-full tw-text-lg tw-leading-none tw-mt-4 lg:tw-mt-3 tw-m-0 {{if data.title.title_uppercase }}tw-uppercase{{/if}} type-heading-font-family empty:tw-hidden title{{datas.id}}" >{{$value.title || "collection" }}</h2>
+                      <div style="background-color:var(--btn-bg-color);border-color:var(--btn-border-color);color:var(--btn-text-color)" class="tw-inline-block tw-leading-none tw-py-3 tw-px-7 lg:tw-px-10 tw-mt-4 tw-text-sm lg:tw-mt-5 tw-no-underline tw-border tw-border-solid tw-outline-none tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}} empty:tw-hidden " >{{$value.btn_text}}</div>
+                  </div>
+              </a>
+              </div>
+          {{/each}}
+          </div>
+      </div>
+  </div>
+</div>
+<script>
+  window.collectionListSettings = window.collectionListSettings || [];
+  var collectionListSettingItem = {
+      id: '{{datas.id}}',
+      data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+      globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+      padding: {
+        padding_top: '{{data.layout.padding.top}}' || "0",
+        padding_bottom: '{{data.layout.padding.bottom}}' || "0",
+        padding_right: '{{data.layout.padding.right}}' || "0",
+        padding_left: '{{data.layout.padding.left}}' || "0",
+      },
+  };
+
+  if (collectionListSettingItem.data.layout.padding.right == '' && collectionListSettingItem.data.layout.padding.left == '') {
+    collectionListSettingItem.padding.padding_right =  collectionListSettingItem.globalConfig.general_layout_spacing; 
+    collectionListSettingItem.padding.padding_left = collectionListSettingItem.globalConfig.general_layout_spacing; 
+  }
+
+  window.collectionListSettings.push(collectionListSettingItem);
+
+</script>
+<!-- END 专辑列表 -->

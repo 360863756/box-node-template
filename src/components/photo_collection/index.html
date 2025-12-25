@@ -1,0 +1,46 @@
+<!-- START 图集 -->
+{{set $globalConfig = globalConfig.settings}}
+{{set content = data.content}}
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="photo_collection"
+    data-section-style="">
+    <div class="tw-mx-auto tw-px-5 container{{datas.id}}">
+        <div
+            class="tw-flex tw-flex-nowrap tw-overflow-x-auto hide-scrollbar  tw-space-x-4 lg:tw-space-x-0 lg:tw-grid lg:tw-grid-cols-{{data.setting.columns}}  content{{datas.id}}">
+            {{each content}}
+            <div class="tw-relative tw-w-3/4 lg:tw-w-auto tw-flex-shrink-0"
+                 style="-ms-grid-column: {{$index}};margin: 0 15px;">
+                <a
+                    href="{{if $value.link.link }}
+                                    {{if $value.link === '-1' }}
+                                        {{$value.link.param}}
+                                    {{else}}
+                                        {{ $value.link.link + $value.link.param}}
+                                    {{/if}}
+                                {{else}}
+                                    javascript:;
+                                {{/if}}"
+                    class="tw-relative tw-block" style="padding-bottom:133.2%">
+                    <img
+                        class="tw-absolute tw-inset-0 tw-m-auto tw-w-full tw-h-full {{if $globalConfig.general_style == 'round'}} tw-rounded-lg {{/if}} lazyload"
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+                        data-src="{{ $value.image.image || 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg==' }}"
+                        data-sizes="auto" alt="">
+                </a>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</div>
+<script>
+    window.photoSettings = window.photoSettings || []; // 确保数组已经初始化
+    window.photoSettings.push({
+        id: '{{datas.id}}',
+        data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+        layout: JSON.parse(decodeURIComponent('{{@ data.layout | to_json | url_encode }}'))
+    });
+</script>
+<!-- END 图集 -->

@@ -1,0 +1,9 @@
+
+      input::-webkit-input-placeholder { opacity: 0.32; color: var(--color-general-text); }
+      input::-moz-placeholder { opacity: 0.32; color: var(--color-general-text); }
+      input:-ms-input-placeholder  { opacity: 0.32; color: var(--color-general-text); }
+      @media(min-width:var(--breakpoint)){
+          input::-webkit-input-placeholder { opacity: 0.32; color: var(--color-header-text); }
+          input::-moz-placeholder { opacity: 0.32; color: var(--color-header-text); }
+          input:-ms-input-placeholder  { opacity: 0.32; color: var(--color-header-text); }
+      }

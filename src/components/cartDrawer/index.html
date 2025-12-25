@@ -1,0 +1,47 @@
+
+{{set $globalConfig = globalConfig.settings}}
+<div id="cart_drawer_wrapper" class="tw-hidden tw-fixed tw-left-0 tw-right-0 tw-bottom-0 tw-top-0 tw-z-modal">
+  
+    <div class="tw-bg-black tw-opacity-30 tw-absolute tw-left-0 tw-right-0 tw-bottom-0 tw-top-0 tw-z-10 cart_drawer_mask"></div>
+    <div id="atc-modal" class="tw-transition-all tw-duration-200 tw-ease-linear tw-transform tw-translate-x-full tw-opacity-0 tw-right-0 tw-absolute md:tw-w-full tw-w-100 tw-top-0 tw-bottom-0 tw-bg-bg-color tw-z-20 tw-overflow-y-auto">
+    </div>
+</div>
+
+
+<script>
+
+  window.CART_DRAWER_DATA = {
+    globalConfig: JSON.parse(decodeURIComponent("{{@ $globalConfig | to_json | url_encode }}")),
+    currencyRate: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}")),
+    currency_code: '{{currencyRate.Value}}',
+    siteID: '{{siteID}}',
+    lang: '{{lang}}',
+    fullDomain: '{{fullDomain}}',
+    seoInfo: JSON.parse(decodeURIComponent("{{@ $seoInfo | to_json | url_encode }}")),
+    ifCanbuy: '{{$if_can_buy}}'.toLowerCase() === 'true',
+    isIE: '{{isIE}}'.toLowerCase() === 'true',
+  }
+
+  window.CART_DRAWER_MACRO_VALUE = {
+    your_bag: decodeURIComponent('{{@ "your_bag" | get_macro_value | url_encode }}'),
+    cart_empty: decodeURIComponent('{{@ "cart_empty" | get_macro_value | url_encode }}'),
+    cart_shop_now: decodeURIComponent('{{@ "cart_shop_now" | get_macro_value | url_encode }}'),
+    region_no_stock: decodeURIComponent('{{@ "region_no_ stock" | get_macro_value | url_encode }}'),
+    checkout_discount_on: decodeURIComponent('{{@ "checkout_discount_on" | get_macro_value | url_encode }}'),
+    your_bag: decodeURIComponent('{{@ "your_bag" | get_macro_value | url_encode }}'),
+    all_awayfromshippingfee2_1: decodeURIComponent('{{@ "all_awayfromshippingfee2_1" | get_macro_value | url_encode }}'),
+    all_awayfromshippingfee2_2: decodeURIComponent('{{@ "all_awayfromshippingfee2_2" | get_macro_value | url_encode }}'),
+    all_awayfromshippingfee3: decodeURIComponent('{{@ "all_awayfromshippingfee3" | get_macro_value | url_encode }}'),
+    cart_promoCode: decodeURIComponent('{{@ "cart_promoCode" | get_macro_value | url_encode }}'),
+    all_apply: decodeURIComponent('{{@ "all_apply" | get_macro_value | url_encode }}'),
+    cart_moneyOff: decodeURIComponent('{{@ "cart_moneyOff" | get_macro_value | url_encode }}'),
+    cart_furtherDiscount: decodeURIComponent('{{@ "cart_furtherDiscount" | get_macro_value | url_encode }}'),
+    cart_couponSavings: decodeURIComponent('{{@ "cart_couponSavings" | get_macro_value | url_encode }}'),
+    checkout_total: decodeURIComponent('{{@ "checkout_total" | get_macro_value | url_encode }}'),
+    all_checkout: decodeURIComponent('{{@ "all_checkout" | get_macro_value | url_encode }}'),
+    checkout_discount_try_again: decodeURIComponent('{{@ "checkout_discount_try_again" | get_macro_value | url_encode }}'),
+    checkout_discount_sorry: decodeURIComponent('{{@ "checkout_discount_sorry" | get_macro_value | url_encode }}'),
+    toast_giftSoldout: decodeURIComponent('{{@ "toast_giftSoldout" | get_macro_value | url_encode }}'),
+    toast_giftOutofstock2: decodeURIComponent('{{@ "toast_giftOutofstock2" | get_macro_value | url_encode }}'),
+  }
+</script>

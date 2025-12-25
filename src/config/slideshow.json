@@ -1,0 +1,338 @@
+{
+    "type": "object",
+    "properties": {
+        "setting": {
+            "type": "object",
+            "properties": {
+                "is_auto_play": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "自动播放",
+                        "widget": "switch"
+                    }
+                },
+                "interval": {
+                    "type": "number",
+                    "default": 3,
+                    "ui": {
+                        "label": "播放间隔",
+                        "widget": "widget-slider",
+                        "hidden": "dx: !{{$root.setting.is_auto_play}}",
+                        "widgetConfig": {
+                            "max": 5,
+                            "min": 2,
+                            "step": 1,
+                            "unit": "s"
+                        }
+                    }
+                },
+                "hover_transform": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启隐藏切换按钮",
+                        "widget": "widget-switch",
+                        "widgetConfig": {
+                            "info": "开启此功能后，鼠标滑入轮播图时显示切换按钮"
+                        }
+                    }
+                },
+                "max_width": {
+                    "type": "number",
+                    "default": 480,
+                    "ui": {
+                        "label": "最大宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "type": "number",
+                            "info": "最大内容宽度单位为px"
+                        }
+                    }
+                },
+                "enable_snowflake_effect": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启雪花效果",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "设置",
+                "showLegend": false
+            }
+        },
+        "slide_content": {
+            "type": "object",
+            "default": [],
+            "ui": {
+                "label": "幻灯内容",
+                "widget": "widget-drag-array",
+                "widgetConfig": {
+                    "limit": 1,
+                    "maxLimit": 6,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "src": {
+                                "type": "object",
+                                "default": {
+                                    "image": "",
+                                    "alt": ""
+                                },
+                                "ui": {
+                                    "label": "PC端图片",
+                                    "widget": "widget-image-picker",
+                                    "widgetConfig": {
+                                        "label": "PC端图片"
+                                    }
+                                }
+                            },
+                            "mobile_src": {
+                                "type": "object",
+                                "default": {
+                                    "image": "",
+                                    "alt": ""
+                                },
+                                "ui": {
+                                    "label": "移动端图片",
+                                    "widget": "widget-image-picker",
+                                    "widgetConfig": {
+                                        "label": "移动端图片"
+                                    }
+                                }
+                            },
+                            "text_and_button_on": {
+                                "type": "boolean",
+                                "default": true,
+                                "ui": {
+                                    "label": "开启文字和按钮",
+                                    "widget": "switch"
+                                }
+                            },
+                            "title": {
+                                "type": "string",
+                                "default": "Holiday Sales",
+                                "ui": {
+                                    "label": "标题",
+                                    "widget": "input",
+                                    "widgetConfig": {
+                                        "placeholder": "请输入标题",
+                                        "updateOn": "blur"
+                                    },
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "sub_title": {
+                                "type": "string",
+                                "default": "New fashion",
+                                "ui": {
+                                    "label": "副标题",
+                                    "widget": "input",
+                                    "widgetConfig": {
+                                        "placeholder": "请输入副标题"
+                                    },
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "desc": {
+                                "type": "string",
+                                "default": "Save up to 50% off of the selected products. Our rock-bottom price for this season.",
+                                "ui": {
+                                    "label": "描述",
+                                    "widget": "textarea",
+                                    "widgetConfig": {
+                                        "placeholder": "请输入描述",
+                                        "rows": 4
+                                    },
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "btn_text": {
+                                "type": "string",
+                                "default": "Shop Now",
+                                "ui": {
+                                    "label": "按钮文案",
+                                    "widget": "input",
+                                    "widgetConfig": {
+                                        "placeholder": "请输入按钮文案"
+                                    },
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "btn_href": {
+                                "type": "object",
+                                "default": {
+                                    "link": "",
+                                    "param": ""
+                                },
+                                "ui": {
+                                    "label": "链接",
+                                    "widget": "widget-link"
+                                }
+                            },
+                            "layout": {
+                                "type": "string",
+                                "default": "center",
+                                "ui": {
+                                    "label": "布局",
+                                    "widget": "select",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})",
+                                    "widgetConfig": {
+                                        "placeholder": "请选择",
+                                        "enumSource": [
+                                            {
+                                                "label": "居左",
+                                                "value": "left"
+                                            },
+                                            {
+                                                "label": "居中",
+                                                "value": "center"
+                                            },
+                                            {
+                                                "label": "居右",
+                                                "value": "right"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "title_uppercase": {
+                                "type": "boolean",
+                                "default": true,
+                                "ui": {
+                                    "label": "开启标题全大写",
+                                    "widget": "switch",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "sub_title_uppercase": {
+                                "type": "boolean",
+                                "default": true,
+                                "ui": {
+                                    "label": "开启副标题全大写",
+                                    "widget": "switch",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "overlay_opacity": {
+                                "type": "number",
+                                "default": 0,
+                                "ui": {
+                                    "widget": "widget-slider",
+                                    "widgetConfig": {
+                                        "max": 100,
+                                        "min": 0,
+                                        "step": 1,
+                                        "unit": "%"
+                                    },
+                                    "label": "图片蒙层透明度",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "title_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "标题颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "sub_title_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "副标题颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "text_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "描述颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "btn_bg_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "按钮背景色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "btn_text_color": {
+                                "type": "string",
+                                "default": "#ffffff",
+                                "ui": {
+                                    "label": "按钮文字色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "md_title_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "移动端标题颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "md_sub_title_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "移动端副标题颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "md_text_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "移动端描述颜色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "md_btn_bg_color": {
+                                "type": "string",
+                                "default": "#000000",
+                                "ui": {
+                                    "label": "移动端按钮背景色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            },
+                            "md_btn_text_color": {
+                                "type": "string",
+                                "default": "#ffffff",
+                                "ui": {
+                                    "label": "移动端按钮文字色",
+                                    "widget": "color-picker",
+                                    "hidden": "dx: (function(item) { return !item.text_and_button_on})"
+                                }
+                            }
+                        },
+                        "ui": {
+                            "label": "幻灯图",
+                            "showLegend": false,
+                            "disableCollapse": true,
+                            "collapsed": true
+                        }
+                    },
+                    "buttonText": "添加 幻灯图"
+                }
+            }
+        }
+    }
+}

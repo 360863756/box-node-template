@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en-US" class="">
+
+<head>
+    {{set $seoInfo = seoInfo }}
+    {{set $order = order }}
+    {{set $itemAddress = $order.ShippingAddress}}
+    {{set $checkoutConfig = pageConfig.datas[0].data}}
+    {{set $checkoutFooterConfig = pageConfig.datas[1].data}}
+    {{set $globalConfig = globalConfig.settings}}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta http-equiv="x-dns-prefetch-control" content="on">
+    <link rel="dns-prefetch" href="//{{full_domain}}/">
+    <link rel="canonical" href="https://{{full_domain}}/{{siteID}}/checkouts/{{$order.OrderToken}}">
+    <meta name="theme-color" content="">
+    <meta name="format-detection" content="telephone=no, email=no">
+    <title>{{ $seoInfo.Title }}</title>
+</head>
+
+<body id="eagle">
+    <div class="loading-mask" id="loading-mask"></div>
+    <div class="checkout" data-model="order"
+        data-custom="attr:{'data-cur-channel':payment_line && payment_line.payment_channel}" data-cur-channel="">
+        <div class="container">
+            <div id="page-section" class="shoplaza-section" data-section-type="checkout" data-section-style="1">
+                <div id="checkout-form" novalidate="novalidate" data-model="state"
+                    data-custom="css:{'show-valid':showValidationMsg}"
+                    class="d-flex show-valid step_contact_information checkout_page_type_three_step step_value_1"
+                    data-step-interval="1">
+                    <div class="checkout-left-wrapper checkout_order" id="section-{{pageConfig.datas[0].id}}">
+                        <div class="checkout-left checkout-left-top">
+                            <div alt="{{$checkoutConfig.logo.checkout_logo_position}}"
+                                class="checkout__logo hide_on_pc {{if $checkoutConfig.logo.checkout_logo_position === 'left' }}text-left{{else}}text-center{{/if}}">
+                                <a class="checkout__logo_link" data-type="name" href="/">
+                                    <img src="{{$checkoutConfig.logo.checkout_logo_image.image}}"
+                                        class="{{$checkoutConfig.logo.checkout_logo_size}} lazyloaded"
+                                        alt="{{$checkoutConfig.logo.checkout_logo_image.alt}}">
+                                </a>
+                            </div>
+                            <input type="checkbox" id="checkout-switch__order" class="d-none" />
+                            <label for="checkout-switch__order"
+                                class="checkout__title order-summary__title checkout-switch__title order-summary__container checkout__mobile"
+                                id="checkout-switch__title">
+                                <div>
+                                    <h4 class="checkout__title-text">
+                                        <span class="iconfont icon-cart" style="margin-right: 4px;"></span>
+                                        <span class="checkout-switch__title-show">{{
+                                            get_macro_value('checkout_show_summary') }}</span>
+                                        <span class="checkout-switch__title-hide">{{
+                                            get_macro_value('checkout_hide_summary') }}</span>
+                                    </h4>
+                                    <i class="iconfont icon-caret-up checkout__mobile"></i>
+                                </div>
+                                <div class="checkout__order-price">
+                                    <span
+                                        class="checkout-order__subprice d-none"><span>{{format_price($order.PaymentAmount,currencyRate)}}</span></span>
+                                    <span class="checkout-order__price"><span>{{format_price($order.PaymentAmount,
+                                            currencyRate) }}</span></span>
+                                </div>
+                            </label>
+                            <div class="checkout-switch__content">
+                                <div class="checkout-shop-box">
+                                    <div class="checkout-scroll">
+                                        <table class="checkout-item__table closed">
+                                            {{each $order.OrderItems}}
+                                            <tr class="shipping-product-item" data-track="item"
+                                                data-track-price="{{$value.Price}}"
+                                                data-track-name="{{$value.PName}}"
+                                                data-track-number="{{$value.ID}}">
+                                                <td class="checkout-item__image">
+                                                    <div class="checkout-item__image-wrapper">
+                                                        <span>{{$value.Quantity}}</span>
+                                                        <div class="checkout-item__image-inner">
+                                                            <img class="lazyload" alt=""
+                                                                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+                                                                data-src='{{$value.Image}}' />
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="checkout-item__sku">
+                                                    <div class="checkout-item__sku-title two_line_text_truncate">{{$value.PName}}</div>
+                                                    {{ if $value.Product }}
+                                                    {{set $variationAttr = $value.Product.VariationAttributeValues }}
+                                                    {{each $variationAttr}}
+                                                    <div
+                                                        class="checkout-item__sku-type two_line_text_truncate checkout__pc">
+                                                        {{$value.VariationAttribute.Name}}: {{$value.Value}}</div>
+                                                    <div
+                                                        class="checkout-item__sku-type two_line_text_truncate checkout__mobile">
+                                                        {{$value.Value}}</div>
+                                                    {{/each}}
+                                                    {{else}}
+                                                    <div class="checkout-item__sku-type two_line_text_truncate checkout__pc">
+                                                        {{$value.Variations}}</div>
+                                                    <div class="checkout-item__sku-type two_line_text_truncate checkout__mobile">
+                                                        {{$value.Variations}}
+                                                    </div>
+                                                    
+                                                    {{/if}}
+                                                </td>
+                                                <td class="checkout-item__price">{{format_price($value.SellingPrice,
+                                                    currencyRate)}}</td>
+                                            </tr>
+                                            {{/each}}
+                                        </table>
+                                    </div>
+                                    <div class="coupon inside-coupon">
+                                        <div class="coupon-grid">
+                                            <div class="coupon-grid__input form-group">
+                                                <input name="coupon_code"
+                                                    class="coupon__input form-control  inside-coupon-input" value=""
+                                                    data-model
+                                                    data-custom="attr:{value:state.discount_code_temp,disabled:!!(state.discount_code_plus == false && order.discount_code) },css:{'has-content':state.discount_code_temp.length>0, 'valueMissing':!state.discount_code_status, 'valid-coupon': !!(state.discount_code_plus == false && order.discount_code)}" />
+                                                <div class="coupon-code-tip"></div>
+                                                <label for="coupon_code" class="placeholder"><span>{{
+                                                        get_macro_value('cart_promoCode') }}</span></label>
+                                                <i class="iconfont icon-close coupon__close d-none" data-model
+                                                    data-custom="css:{'d-none':state.discount_code_plus || order.discount_code=='' }"></i>
+                                            </div>
+                                            <button class="btn coupon__apply-btn btn-checkout-primary coupon_apply"
+                                                disabled data-model
+                                                data-custom="attr:{disabled: (state.discount_code_temp == '' ) || (state.discount_code_plus == false && order.discount_code != '' ) }">{{
+                                                get_macro_value('all_apply') }}</button>
+                                        </div>
+                                        <div class="coupon__message d-none " data-model="state"
+                                            data-custom="html:discount_code_message,css:{'d-none':!discount_code_message,'coupon__message_error':!discount_code_status}">
+                                        </div>
+                                    </div>
+                                    <div class="checkout-prices__form">
+                                        <table class="checkout__prices-table">
+                                            <tbody>
+                                                <tr class="checkout__prices-table-tr">
+                                                    <td class="checkout__prices-table-name">{{ get_macro_value('checkout_subtotal') }}:</td>
+                                                    <td class="checkout__prices-table-value">{{ format_price($order.OriginalAmount, currencyRate) }}</td>
+                                                </tr>
+                                                <tr class="checkout__prices-table-tr global-row {{if !$order.GlobalDiscountValue}} checkout-row-hidden {{/if}}">
+                                                    <td class="checkout__prices-table-name">{{
+                                                        get_macro_value('cart_moneyOff') }}: </td>
+                                                    <td class="checkout__prices-table-value">- {{
+                                                        format_price($order.GlobalDiscountValue, currencyRate) }}</td>
+                                                </tr>
+                                                <tr class="checkout__prices-table-tr further-row {{if !$order.BundleDiscountValue}} checkout-row-hidden {{/if}}"  
+                                                    >
+                                                    <td class="checkout__prices-table-name">{{
+                                                        get_macro_value('cart_furtherDiscount') }}: </td>
+                                                    <td class="checkout__prices-table-value">- {{
+                                                        format_price($order.BundleDiscountValue, currencyRate)}}</td>
+                                                </tr>
+
+                                                <tr class="checkout__prices-table-tr coupon-row {{if !$order.CouponDiscountValue}} checkout-row-hidden {{/if}}" >
+                                                    <td class="checkout__prices-table-name">{{
+                                                        get_macro_value('cart_couponSavings') }}: </td>
+                                                    <td class="checkout__prices-table-value">- {{
+                                                        format_price($order.CouponDiscountValue, currencyRate) }}</td>
+                                                </tr>
+                                                <tr class="checkout__prices-table-tr tax-row">
+                                                    <td class="checkout__prices-table-name">{{ get_macro_value('tax')
+                                                        }}: </td>
+                                                    <td class="checkout__prices-table-value">{{
+                                                        get_macro_value('calculate_later') }}</td>
+                                                </tr>
+                                                <tr class="checkout__prices-table-tr">
+                                                    <td class="checkout__prices-table-name">{{
+                                                        get_macro_value('cart_shipping') }}: </td>
+                                                    <td class="checkout__prices-table-value">{{
+                                                        get_macro_value('calculate_later') }}</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td class="checkout__prices-table-name">{{
+                                                        get_macro_value('checkout_total') }}:</td>
+                                                    <td
+                                                        class="checkout__prices-table-value checkout__prices-table-currency">
+                                                        <span class="checkout__prices-table-total">{{ format_price($order.PaymentAmount, currencyRate) }}</span>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checkout-body-custom">
+                                {{if $checkoutConfig.checkout_recommend_image}}
+                                <a style="display: block;width: 100%;text-align:center;" href="/" target="_blank">
+                                    <img style="max-width: 100%;" class=" ls-is-cached lazyloaded"
+                                        src="{{$checkoutConfig.checkout_recommend_image.image}}"
+                                        data-src="{{$checkoutConfig.checkout_recommend_image.alt}}">
+                                </a>
+                                {{/if}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-right-wrapper checkout_payment">
+                        <div class="checkout-right d-flex">
+                            <div alt="left"
+                                class="checkout__logo hide_on_mobile {{if $checkoutConfig.logo.checkout_logo_position === 'left' }}text-left{{else}}text-center{{/if}}">
+                                <a class="checkout__logo_link" data-type="name" href="/">
+                                    {{ if $checkoutConfig.logo.checkout_logo_image }}
+                                    <img src="{{$checkoutConfig.logo.checkout_logo_image.image}}" alt="{{$checkoutConfig.logo.checkout_logo_image.alt}}"
+                                        class="{{$checkoutConfig.logo.checkout_logo_size}} lazyloaded">
+                                    {{ else }}
+                                    <span class="checkout__logo_name">{{ $seoInfo.Title }}</span>
+                                    {{ /if }}
+                                </a>
+                            </div>
+                            <div
+                                class="checkout__breadcrumb {{if $checkoutConfig.logo.checkout_logo_position === 'center' }}checkout__breadcrumb-center{{/if}}">
+                                <a data-title="information" class="text-truncate ">{{ get_macro_value('information')
+                                    }}</a>
+                                <i class="iconfont icon-angle-right"></i>
+                                <a data-title="shipping" class="text-truncate color-secondary">{{
+                                    get_macro_value('all_shipping') }} </a>
+                                <i class="iconfont icon-angle-right"></i>
+                                <a data-title="payment" class="text-truncate color-secondary">{{
+                                    get_macro_value('all_payment') }}</a>
+                            </div>
+                            {{if $globalConfig.quickPay_enable}}
+                            <div class="quickpay-wrapper">
+                                <div class="quickpay-box  tw-mt-4">
+                                    <span class="quickpay-title">{{ get_macro_value('checkout_apple_express_1')
+                                        }}</span>
+                                    <button type="button" id="quickpay-btn" class="tw-w-full tw-rounded iframe-box">
+                                        <img style="margin: 0;height: 22px;"
+                                            src="{{ get_macro_value('paypal_img_btn') }}" alt="PayPal">
+                                    </button>
+                                    <iframe style="height:50px;display:none;" id="payFrame" class="tw-w-full"
+                                        frameborder="0" scrolling="no"
+                                        sandbox="allow-popups allow-top-navigation allow-scripts" src=""></iframe>
+                                </div>
+                                <div class="quickpay-divider"><span class="divider-text">{{ get_macro_value('all_or_1')
+                                        }}</span></div>
+                            </div>
+                            {{/if}}
+                            <div class="checkout-address-form">
+                                <form id="address-form">
+                                    <div class="checkout-contact section">
+                                        <div class="checkout__title">
+                                            <h4 class="checkout__title-text">{{ get_macro_value('contact_information')
+                                                }}</h4>
+                                        </div>
+                                        <div class="checkout-contact__grid">
+                                            <div class="checkout-contact__radio">
+                                                <div class="form-group checkout__form-group">
+                                                    <input required type="email"
+                                                        class="contact-info form-control checkout__form-control checkout__form-special valid-content  valid-max255 form-control-blur"
+                                                        pattern="^[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$"
+                                                        value="" name="contact_email"
+                                                        data-model="order.shipping_address.email" autofocus>
+                                                    <label for="contact_email" class="placeholder"><span>{{
+                                                            get_macro_value('checkout_confirm_email') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="contact_email" class="invalid-label valueMissing">{{
+                                                        get_macro_value('enter_your_email') }}</label>
+                                                    <label for="contact_email" class="invalid-label patternMismatch">{{
+                                                        get_macro_value('layer_email_incorrect') }}</label>
+                                                    <label for="contact_email" class="invalid-label tooLong">{{
+                                                        get_macro_value('layer_email_incorrect') }}</label>
+                                                    <label for="contact_email" class="contact-info-tip">{{
+                                                        get_macro_value('checkout_confirm_email_information') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group">
+                                                    <input type="checkbox" name="newsletter" style="display:none"
+                                                        id="newsletter" data-model="state.newsletter" />
+                                                    <label class="checkbox fl color-tertiary text-14"
+                                                        data-track-type="input" data-track-name=""
+                                                        data-track-product_id="" for="newsletter">{{
+                                                        get_macro_value('keep_news') }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="checkout-address section">
+                                        <div class="checkout__title">
+                                            <h4 class="checkout__title-text"> {{
+                                                get_macro_value('checkout_shipping_address') }}</h4>
+                                        </div>
+                                        <div class="checkout-address__form">
+                                            <div class="form-container">
+                                                <div id="ac_fields"></div>
+                                                <div class="form-group checkout__form-group name-separate"
+                                                    data-field="firstName" post-field="FirstName"
+                                                    data-name="first_name">
+                                                    <input required pattern=^.{0,50}$ type="text" name="first_name"
+                                                        autocomplete="shipping given-name" autocorrect="off" value=""
+                                                        data-model="order.shipping_address.first_name"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}"
+                                                        class="form-control checkout__form-control valid-content valid-characters " />
+                                                    <label for="first_name" class="placeholder"><span>{{
+                                                            get_macro_value('checkout_first_name') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="first_name" class="invalid-label valueMissing">{{
+                                                        get_macro_value('invalid_label_first_name') }}</label>
+                                                    <label for="first_name" class="invalid-label patternMismatch">{{
+                                                        get_macro_value('first_name_length') }}</label>
+                                                    <label for="first_name" class="invalid-label invalidCharacters">{{
+                                                        get_macro_value('invalid_characters') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group name-separate"
+                                                    data-field="lastName" post-field="LastName" data-name="last_name">
+                                                    <input required pattern=^.{0,50}$ type="text" name="last_name"
+                                                        autocomplete="shipping family-name" autocorrect="off" value=""
+                                                        data-model="order.shipping_address.last_name"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}"
+                                                        class="form-control checkout__form-control valid-content valid-characters " />
+                                                    <label for="last_name" class="placeholder"><span
+                                                            data-last_name-msg="{{ get_macro_value('checkout_last_name') }}">{{
+                                                            get_macro_value('checkout_last_name') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="last_name" class="invalid-label valueMissing">{{
+                                                        get_macro_value('invalid_label_last_name') }}</label>
+                                                    <label for="last_name" class="invalid-label patternMismatch">{{
+                                                        get_macro_value('last_name_length') }}</label>
+                                                    <label for="last_name" class="invalid-label invalidCharacters">{{
+                                                        get_macro_value('invalid_characters') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group" data-field="address1"
+                                                    post-field="Address1" data-name="address">
+                                                    <input required type="text" name="address"
+                                                        autocomplete="shipping address-line1" autocorrect="off"
+                                                        role="combobox" aria-autocomplete="list" aria-expanded="false"
+                                                        aria-required="true" aria-haspopup="false"
+                                                        class="form-control checkout__form-control valid-content  valid-max255 valid-housenumber"
+                                                        value="" data-model="order.shipping_address.address"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}" />
+                                                    <label for="address" class="placeholder"><span
+                                                            data-address1-msg="{{ get_macro_value('checkout_address') }}">{{
+                                                            get_macro_value('checkout_address') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="address" class="invalid-label valueMissing"
+                                                        data-address1-msg="{{ get_macro_value('invalid_label_address') }}">{{
+                                                        get_macro_value('invalid_label_address') }}</label>
+                                                    <label for="address" class="housenumber-tip"
+                                                        data-model="order.shipping_address.country_code"
+                                                        data-custom="css:{'d-none':['AT', 'BR', 'DE', 'IT', 'MX', 'NL', 'ES', 'CH'].indexOf(toString())==-1}">{{
+                                                        get_macro_value('house_number') }}</label>
+                                                    <label for="address" class="invalid-label tooLong">{{
+                                                        get_macro_value('too_long') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group" data-field="address2"
+                                                    post-field="Address2" data-name="address1">
+                                                    <input required type="text" name="address1"
+                                                        autocomplete="shipping address-line2" autocorrect="off" value=""
+                                                        data-model="order.shipping_address.address1"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}"
+                                                        class="form-control checkout__form-control valid-content  valid-max255" />
+                                                    <label for="address1" class="placeholder"><span
+                                                            data-address2-msg="{{ get_macro_value('checkout_diff_apartment') }}">{{
+                                                            get_macro_value('checkout_diff_apartment') }}</span></label>
+                                                    <label for="address1" class="invalid-label valueMissing"
+                                                        data-address2-msg="{{ get_macro_value('invalid_label_address2') }}">{{
+                                                        get_macro_value('invalid_label_address2') }}</label>
+                                                    <label for="address1" class="invalid-label tooLong">{{
+                                                        get_macro_value('too_long') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group city_input"
+                                                    data-field="city" post-field="City" data-name="city">
+                                                    <input required type="text" name="city"
+                                                        autocomplete="shipping address-level2" autocorrect="off"
+                                                        aria-required="true"
+                                                        class="form-control checkout__form-control valid-content  valid-max255"
+                                                        value="" data-model="order.shipping_address.city"
+                                                        data-custom="css:{'has-content':length > 0},attr:{value:toString()}" />
+                                                    <label for="city" class="placeholder"><span
+                                                            data-city-msg="{{ get_macro_value('checkout_diff_city') }}">{{
+                                                            get_macro_value('checkout_diff_city') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="city" class="invalid-label valueMissing"
+                                                        data-city-msg="{{ get_macro_value('invalid_label_city') }}">{{
+                                                        get_macro_value('invalid_label_city') }}</label>
+                                                    <label for="city" class="invalid-label tooLong">{{
+                                                        get_macro_value('too_long') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group shipping-select"
+                                                    data-field="country" post-field="Country" data-name="country_code">
+                                                    <select required type="text" name="country_code"
+                                                        autocomplete="shipping country" tabindex="-1" aria-hidden="true"
+                                                        aria-label="no-label" data-autocomplete-field="country"
+                                                        data-honeypot="true" aria-required="true"
+                                                        id="shipping_country_select"
+                                                        data-model="order.shipping_address.country_code"
+                                                        class="form-control checkout__form-control checkout-select has-content">
+                                                        <option disabled value="" selected>{{
+                                                            get_macro_value('checkout_diff_country') }}<span
+                                                                class="color-warning"> *</span></option>
+                                                    </select>
+                                                    <label for="country_code" class="placeholder"><span
+                                                            data-country-msg="{{ get_macro_value('checkout_diff_country') }}">{{
+                                                            get_macro_value('checkout_diff_country') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="country_code" class="invalid-label valueMissing">{{
+                                                        get_macro_value('checkout_diff_country') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group shipping-select province_code"
+                                                    data-field="province" post-field="State" data-name="province_code">
+                                                    <select required type="text" placeholder="Province"
+                                                        name="province_code" autocomplete="shipping address-level1"
+                                                        tabindex="-1" aria-hidden="true" aria-label="no-label"
+                                                        data-autocomplete-field="province" data-honeypot="true"
+                                                        aria-required="true" id="shipping_province_select" value=""
+                                                        data-model="order.shipping_address.province_code"
+                                                        class="form-control checkout__form-control checkout-select shipping_province_select has-content">
+                                                        <option value='' disabled selected>{{
+                                                            get_macro_value('checkout_state') }}<span
+                                                                class="color-warning"> *</span></option>
+                                                    </select>
+                                                    <label for="province_code" class="placeholder"><span
+                                                            data-province-msg="{{ get_macro_value('checkout_state') }}">{{
+                                                            get_macro_value('checkout_state') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="province_code" class="invalid-label valueMissing"
+                                                        data-province-msg="{{ get_macro_value('invalid_label_state') }}">{{
+                                                        get_macro_value('invalid_label_state') }}</label>
+                                                </div>
+                                                <div class="form-group checkout__form-group" data-field="zip"
+                                                    post-field="PostCode" data-name="zip">
+                                                    <input required
+                                                        pattern="^\s*[1-9a-zA-Z][0-9a-zA-Z]*([-\s]+[0-9a-zA-Z]+)*\s*$|^\s*0[0-9a-zA-Z]+([-\s]+[0-9a-zA-Z]+)*\s*$|^\s*0[0-9a-zA-Z]*([-\s]+[0-9a-zA-Z]+)+\s*$"
+                                                        type="text" name="zip" autocomplete="shipping postal-code"
+                                                        autocorrect="off" value=""
+                                                        data-model="order.shipping_address.zip"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}"
+                                                        class="form-control form-control-uppercase checkout__form-control zip-code valid-content  valid-max255" />
+                                                    <label for="zip" class="placeholder"><span
+                                                            data-zip-msg="{{ get_macro_value('checkout_diff_zip') }}">{{
+                                                            get_macro_value('checkout_diff_zip') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="zip" class="invalid-label valueMissing"
+                                                        data-zip-msg="{{ get_macro_value('invalid_label_zip') }}">{{
+                                                        get_macro_value('invalid_label_zip') }}</label>
+                                                    <label for="zip" class="invalid-label patternMismatch"
+                                                        data-zip-msg="{{ get_macro_value('invalid_characters') }}">{{
+                                                        get_macro_value('invalid_characters') }}</label>
+                                                    <label for="zip" class="postal_code_tip"
+                                                        data-zip-msg="{{ get_macro_value('valid_postal_code') }}">{{
+                                                        get_macro_value('valid_postal_code') }}</label>
+                                                    <label for="zip" class="invalid-label tooLong"
+                                                        data-zip-msg="{{ get_macro_value('too_long') }}">{{
+                                                        get_macro_value('too_long') }}</label>
+                                                    <label for="zip" class="invalid-label invalidZip"
+                                                        id="invalidZip"></label>
+                                                </div>
+                                                <div class="form-group checkout__form-group" post-field="Phone"
+                                                    data-form-field="phone" data-field="phone" data-name="phone">
+                                                    <input required name="phone" data-max-length="30"
+                                                        autocomplete="shipping tel" autocorrect="off"
+                                                        aria-describedby="tooltip-for-phone" aria-required="true"
+                                                        value="" data-model="order.shipping_address.phone"
+                                                        data-custom="attr:{value:toString()},css:{'has-content':!!toString()}"
+                                                        class="form-control form-control-blur checkout__form-control checkout__form-special checkout__form-flag valid-content valid-max255 valid-phone"
+                                                        autofocus />
+                                                    <label for="phone" class="placeholder"><span
+                                                            data-phone-msg="{{ get_macro_value('checkout_phone') }}">{{
+                                                            get_macro_value('checkout_phone') }}</span><span
+                                                            class="color-warning"> *</span></label>
+                                                    <label for="phone" class="invalid-label valueMissing">{{
+                                                        get_macro_value('invalid_label_phone') }}</label>
+                                                    <label for="phone" class="invalid-label tooLong">{{
+                                                        get_macro_value('too_long') }}</label>
+                                                    <label for="phone" class="invalid-label invalidPhone">{{
+                                                        get_macro_value('valid_value') }}</label>
+                                                    <label for="phone" class="contact-info-tip">{{
+                                                        get_macro_value('phone_tip') }}</label>
+                                                    <div class="checkout__flag d-none" data-model="state"
+                                                        data-custom="css:{'d-none':!isFlagShow}">
+                                                        <div class="checkout__flag_icon"></div>
+                                                        <i class="iconfont icon-angle-down-fill"
+                                                            style="position: relative; top: auto; right: auto; height: auto; font-size: 9px;"></i>
+                                                        <select id="phone_flag_select" name="flag_phone_area_code"
+                                                            placeholder="{{ get_macro_value('checkout_phone') }}"
+                                                            data-model="order.shipping_address.flag_phone_area_code"
+                                                            class="checkout-select checkout__flag_select">
+                                                            <option value disabled><span class="color-warning"> *</span>
+                                                            </option>
+                                                            <option value="AF_93" data-key="AF">(+93) Afghanistan
+                                                            </option>
+                                                            <option value="AX_358" data-key="AX">(+358) Aland lslands
+                                                            </option>
+                                                            <option value="AL_355" data-key="AL">(+355) Albania</option>
+                                                            <option value="DZ_213" data-key="DZ">(+213) Algeria</option>
+                                                            <option value="AS_684" data-key="AS">(+684) American Samoa
+                                                            </option>
+                                                            <option value="AD_376" data-key="AD">(+376) Andorra</option>
+                                                            <option value="AO_244" data-key="AO">(+244) Angola</option>
+                                                            <option value="AI_1264" data-key="AI">(+1264) Anguilla
+                                                            </option>
+                                                            <option value="AQ_672" data-key="AQ">(+672) Antarctica
+                                                            </option>
+                                                            <option value="AG_1268" data-key="AG">(+1268) Antigua and
+                                                                Barbuda</option>
+                                                            <option value="AR_54" data-key="AR">(+54) Argentina</option>
+                                                            <option value="AM_374" data-key="AM">(+374) Armenia</option>
+                                                            <option value="AW_297" data-key="AW">(+297) Aruba</option>
+                                                            <option value="AC_247" data-key="AC">(+247) Ascension Island
+                                                            </option>
+                                                            <option value="AU_61" data-key="AU">(+61) Australia</option>
+                                                            <option value="AT_43" data-key="AT">(+43) Austria</option>
+                                                            <option value="AZ_994" data-key="AZ">(+994) Azerbaijan
+                                                            </option>
+                                                            <option value="BS_1242" data-key="BS">(+1242) Bahamas
+                                                            </option>
+                                                            <option value="BH_973" data-key="BH">(+973) Bahrain</option>
+                                                            <option value="BD_880" data-key="BD">(+880) Bangladesh
+                                                            </option>
+                                                            <option value="BB_1246" data-key="BB">(+1246) Barbados
+                                                            </option>
+                                                            <option value="BY_375" data-key="BY">(+375) Belarus</option>
+                                                            <option value="BE_32" data-key="BE">(+32) Belgium</option>
+                                                            <option value="BZ_501" data-key="BZ">(+501) Belize</option>
+                                                            <option value="BJ_229" data-key="BJ">(+229) Benin</option>
+                                                            <option value="BM_1441" data-key="BM">(+1441) Bermuda
+                                                            </option>
+                                                            <option value="BT_975" data-key="BT">(+975) Bhutan</option>
+                                                            <option value="BO_591" data-key="BO">(+591) Bolivia</option>
+                                                            <option value="BA_387" data-key="BA">(+387) Bosnia and
+                                                                Herzegovina</option>
+                                                            <option value="BW_267" data-key="BW">(+267) Botswana
+                                                            </option>
+                                                            <option value="BV_47" data-key="BV">(+47) Bouvet Island
+                                                            </option>
+                                                            <option value="BR_55" data-key="BR">(+55) Brazil</option>
+                                                            <option value="IO_246" data-key="IO">(+246) British Indian
+                                                                Ocean Territory</option>
+                                                            <option value="BN_673" data-key="BN">(+673) Brunei</option>
+                                                            <option value="BG_359" data-key="BG">(+359) Bulgaria
+                                                            </option>
+                                                            <option value="BF_226" data-key="BF">(+226) Burkina Faso
+                                                            </option>
+                                                            <option value="BI_257" data-key="BI">(+257) Burundi</option>
+                                                            <option value="KH_855" data-key="KH">(+855) Cambodia
+                                                            </option>
+                                                            <option value="CM_237" data-key="CM">(+237) Cameroon
+                                                            </option>
+                                                            <option value="CA_1" data-key="CA">(+1) Canada</option>
+                                                            <option value="CV_238" data-key="CV">(+238) Cape Verde
+                                                            </option>
+                                                            <option value="KY_1345" data-key="KY">(+1345) Cayman Islands
+                                                            </option>
+                                                            <option value="CF_236" data-key="CF">(+236) Central African
+                                                                Republic</option>
+                                                            <option value="TD_235" data-key="TD">(+235) Chad</option>
+                                                            <option value="CL_56" data-key="CL">(+56) Chile</option>
+                                                            <option value="CN_86" data-key="CN">(+86) China</option>
+                                                            <option value="CX_61" data-key="CX">(+61) Christmas Island
+                                                            </option>
+                                                            <option value="CC_891" data-key="CC">(+891)
+                                                                Cocos(Keeling)Islands</option>
+                                                            <option value="CO_57" data-key="CO">(+57) Colombia</option>
+                                                            <option value="KM_269" data-key="KM">(+269) Comoros</option>
+                                                            <option value="CG_242" data-key="CG">(+242) Congo</option>
+                                                            <option value="CD_243" data-key="CD">(+243) Congo(DRC)
+                                                            </option>
+                                                            <option value="CK_682" data-key="CK">(+682) Cook Islands
+                                                            </option>
+                                                            <option value="CR_506" data-key="CR">(+506) Costa Rica
+                                                            </option>
+                                                            <option value="CI_225" data-key="CI">(+225) Cote d'Ivoire
+                                                            </option>
+                                                            <option value="HR_385" data-key="HR">(+385) Croatia</option>
+                                                            <option value="CU_53" data-key="CU">(+53) Cuba</option>
+                                                            <option value="CY_357" data-key="CY">(+357) Cyprus</option>
+                                                            <option value="CZ_420" data-key="CZ">(+420) Czech Republic
+                                                            </option>
+                                                            <option value="DK_45" data-key="DK">(+45) Denmark</option>
+                                                            <option value="DJ_253" data-key="DJ">(+253) Djibouti
+                                                            </option>
+                                                            <option value="DM_1767" data-key="DM">(+1767) Dominica
+                                                            </option>
+                                                            <option value="DO_1809" data-key="DO">(+1809) Dominican
+                                                                Republic</option>
+                                                            <option value="EC_593" data-key="EC">(+593) Ecuador</option>
+                                                            <option value="EG_20" data-key="EG">(+20) Egypt</option>
+                                                            <option value="SV_503" data-key="SV">(+503) El Salvador
+                                                            </option>
+                                                            <option value="GQ_240" data-key="GQ">(+240) Equatorial
+                                                                Guinea</option>
+                                                            <option value="ER_291" data-key="ER">(+291) Eritrea</option>
+                                                            <option value="EE_372" data-key="EE">(+372) Estonia</option>
+                                                            <option value="ET_251" data-key="ET">(+251) Ethiopia
+                                                            </option>
+                                                            <option value="FK_500" data-key="FK">(+500) Falkland Islands
+                                                            </option>
+                                                            <option value="FO_298" data-key="FO">(+298) Faroe Islands
+                                                            </option>
+                                                            <option value="FJ_679" data-key="FJ">(+679) Fiji Islands
+                                                            </option>
+                                                            <option value="FI_358" data-key="FI">(+358) Finland</option>
+                                                            <option value="FR_33" data-key="FR">(+33) France</option>
+                                                            <option value="PF_689" data-key="PF">(+689) Frech Polynesia
+                                                            </option>
+                                                            <option value="GF_594" data-key="GF">(+594) French Guiana
+                                                            </option>
+                                                            <option value="TF_33" data-key="TF">(+33) French Southern
+                                                                and Antarctic Lands</option>
+                                                            <option value="GA_241" data-key="GA">(+241) Gabon</option>
+                                                            <option value="GM_220" data-key="GM">(+220) Gambia</option>
+                                                            <option value="GE_995" data-key="GE">(+995) Georgia</option>
+                                                            <option value="DE_49" data-key="DE">(+49) Germany</option>
+                                                            <option value="GH_233" data-key="GH">(+233) Ghana</option>
+                                                            <option value="GI_350" data-key="GI">(+350) Gibraltar
+                                                            </option>
+                                                            <option value="GR_30" data-key="GR">(+30) Greece</option>
+                                                            <option value="GL_299" data-key="GL">(+299) Greenland
+                                                            </option>
+                                                            <option value="GD_1473" data-key="GD">(+1473) Grenada
+                                                            </option>
+                                                            <option value="GP_590" data-key="GP">(+590) Guadeloupe
+                                                            </option>
+                                                            <option value="GU_1671" data-key="GU">(+1671) Guam</option>
+                                                            <option value="GT_502" data-key="GT">(+502) Guatemala
+                                                            </option>
+                                                            <option value="GG_1481" data-key="GG">(+1481) Guernsey
+                                                            </option>
+                                                            <option value="GN_224" data-key="GN">(+224) Guinea</option>
+                                                            <option value="GW_245" data-key="GW">(+245) Guinea-Bissau
+                                                            </option>
+                                                            <option value="GY_592" data-key="GY">(+592) Guyana</option>
+                                                            <option value="HT_509" data-key="HT">(+509) Haiti</option>
+                                                            <option value="HM_672" data-key="HM">(+672) Heard Island and
+                                                                McDonald Islands</option>
+                                                            <option value="HN_504" data-key="HN">(+504) Honduras
+                                                            </option>
+                                                            <option value="HK_852" data-key="HK">(+852) Hong Kong
+                                                            </option>
+                                                            <option value="HU_36" data-key="HU">(+36) Hungary</option>
+                                                            <option value="IS_354" data-key="IS">(+354) Iceland</option>
+                                                            <option value="IN_91" data-key="IN">(+91) India</option>
+                                                            <option value="ID_62" data-key="ID">(+62) Indonesia</option>
+                                                            <option value="IR_98" data-key="IR">(+98) Iran</option>
+                                                            <option value="IQ_964" data-key="IQ">(+964) Iraq</option>
+                                                            <option value="IE_353" data-key="IE">(+353) Ireland</option>
+                                                            <option value="IM_1624" data-key="IM">(+1624) Isle of Man
+                                                            </option>
+                                                            <option value="IL_972" data-key="IL">(+972) Israel</option>
+                                                            <option value="IT_39" data-key="IT">(+39) Italy</option>
+                                                            <option value="JM_1876" data-key="JM">(+1876) Jamaica
+                                                            </option>
+                                                            <option value="JP_81" data-key="JP">(+81) Japan</option>
+                                                            <option value="JE_44" data-key="JE">(+44) Jersey</option>
+                                                            <option value="JO_962" data-key="JO">(+962) Jordan</option>
+                                                            <option value="KZ_327" data-key="KZ">(+327) Kazakhstan
+                                                            </option>
+                                                            <option value="KE_254" data-key="KE">(+254) Kenya</option>
+                                                            <option value="KI_686" data-key="KI">(+686) Kiribati
+                                                            </option>
+                                                            <option value="KR_82" data-key="KR">(+82) Korea</option>
+                                                            <option value="KW_965" data-key="KW">(+965) Kuwait</option>
+                                                            <option value="KG_331" data-key="KG">(+331) Kyrgyzstan
+                                                            </option>
+                                                            <option value="LA_856" data-key="LA">(+856) Laos</option>
+                                                            <option value="LV_371" data-key="LV">(+371) Latvia</option>
+                                                            <option value="LB_961" data-key="LB">(+961) Lebanon</option>
+                                                            <option value="LS_266" data-key="LS">(+266) Lesotho</option>
+                                                            <option value="LR_231" data-key="LR">(+231) Liberia</option>
+                                                            <option value="LY_218" data-key="LY">(+218) Libya</option>
+                                                            <option value="LI_423" data-key="LI">(+423) Liechtenstein
+                                                            </option>
+                                                            <option value="LT_370" data-key="LT">(+370) Lithuania
+                                                            </option>
+                                                            <option value="LU_352" data-key="LU">(+352) Luxembourg
+                                                            </option>
+                                                            <option value="MO_853" data-key="MO">(+853) Macao</option>
+                                                            <option value="MK_389" data-key="MK">(+389) Macedonia,Former
+                                                                Yugoslav Republic of</option>
+                                                            <option value="MG_261" data-key="MG">(+261) Madagascar
+                                                            </option>
+                                                            <option value="MW_265" data-key="MW">(+265) Malawi</option>
+                                                            <option value="MY_60" data-key="MY">(+60) Malaysia</option>
+                                                            <option value="MV_960" data-key="MV">(+960) Maldives
+                                                            </option>
+                                                            <option value="ML_223" data-key="ML">(+223) Mali</option>
+                                                            <option value="MT_356" data-key="MT">(+356) Malta</option>
+                                                            <option value="MH_692" data-key="MH">(+692) Marshall Islands
+                                                            </option>
+                                                            <option value="MQ_596" data-key="MQ">(+596) Martinique
+                                                            </option>
+                                                            <option value="MR_222" data-key="MR">(+222) Mauritania
+                                                            </option>
+                                                            <option value="MU_230" data-key="MU">(+230) Mauritius
+                                                            </option>
+                                                            <option value="YT_262" data-key="YT">(+262) Mayotte</option>
+                                                            <option value="MX_52" data-key="MX">(+52) Mexico</option>
+                                                            <option value="FM_691" data-key="FM">(+691) Micronesia
+                                                            <option value="MD_373" data-key="MD">(+373) Moldova</option>
+                                                            <option value="MC_377" data-key="MC">(+377) Monaco</option>
+                                                            <option value="MN_976" data-key="MN">(+976) Mongolia
+                                                            </option>
+                                                            <option value="ME_382" data-key="ME">(+382) Montenegro
+                                                            </option>
+                                                            <option value="MS_1664" data-key="MS">(+1664) Montserrat
+                                                            </option>
+                                                            <option value="MA_212" data-key="MA">(+212) Morocco</option>
+                                                            <option value="MZ_258" data-key="MZ">(+258) Mozambique
+                                                            </option>
+                                                            <option value="MM_95" data-key="MM">(+95) Myanmar</option>
+                                                            <option value="NA_264" data-key="NA">(+264) Namibia</option>
+                                                            <option value="NR_674" data-key="NR">(+674) Nauru</option>
+                                                            <option value="NP_977" data-key="NP">(+977) Nepal</option>
+                                                            <option value="NL_31" data-key="NL">(+31) Netherlands
+                                                            </option>
+                                                            <option value="AN_599" data-key="AN">(+599) Netherlands
+                                                                Antilles</option>
+                                                            <option value="NC_687" data-key="NC">(+687) New Caledonia
+                                                            </option>
+                                                            <option value="NZ_64" data-key="NZ">(+64) New Zealand
+                                                            </option>
+                                                            <option value="NI_505" data-key="NI">(+505) Nicaragua
+                                                            </option>
+                                                            <option value="NE_227" data-key="NE">(+227) Niger</option>
+                                                            <option value="NG_234" data-key="NG">(+234) Nigeria</option>
+                                                            <option value="NU_683" data-key="NU">(+683) Niue</option>
+                                                            <option value="NF_6723" data-key="NF">(+6723) Norfolk Island
+                                                            </option>
+                                                            <option value="KP_850" data-key="KP">(+850) North Korea
+                                                            </option>
+                                                            <option value="MP_1670" data-key="MP">(+1670) Northern
+                                                                Mariana Islands</option>
+                                                            <option value="NO_47" data-key="NO">(+47) Norway</option>
+                                                            <option value="OM_968" data-key="OM">(+968) Oman</option>
+                                                            <option value="PK_92" data-key="PK">(+92) Pakistan</option>
+                                                            <option value="PW_680" data-key="PW">(+680) Palau</option>
+                                                            <option value="PS_970" data-key="PS">(+970) Palestinian
+                                                                Authority</option>
+                                                            <option value="PA_507" data-key="PA">(+507) Panama</option>
+                                                            <option value="PG_675" data-key="PG">(+675) Papua New Guinea
+                                                            </option>
+                                                            <option value="PY_595" data-key="PY">(+595) Paraguay
+                                                            </option>
+                                                            <option value="PE_51" data-key="PE">(+51) Peru</option>
+                                                            <option value="PH_63" data-key="PH">(+63) Philippines
+                                                            </option>
+                                                            <option value="PN_64" data-key="PN">(+64) Pitcairn Islands
+                                                            </option>
+                                                            <option value="PL_48" data-key="PL">(+48) Poland</option>
+                                                            <option value="PT_351" data-key="PT">(+351) Portugal
+                                                            </option>
+                                                            <option value="PR_1787" data-key="PR">(+1787) Puerto Rico
+                                                            </option>
+                                                            <option value="QA_974" data-key="QA">(+974) Qatar</option>
+                                                            <option value="RE_262" data-key="RE">(+262) Reunion</option>
+                                                            <option value="RO_40" data-key="RO">(+40) Romania</option>
+                                                            <option value="RU_7" data-key="RU">(+7) Russia</option>
+                                                            <option value="RW_250" data-key="RW">(+250) Rwanda</option>
+                                                            <option value="WS_685" data-key="WS">(+685) Samoa</option>
+                                                            <option value="SM_378" data-key="SM">(+378) San Marino
+                                                            </option>
+                                                            <option value="ST_239" data-key="ST">(+239) Sao Tome and
+                                                                Principe</option>
+                                                            <option value="SA_966" data-key="SA">(+966) Saudi Arabia
+                                                            </option>
+                                                            <option value="SN_221" data-key="SN">(+221) Senegal</option>
+                                                            <option value="RS_381" data-key="RS">(+381) Serbia</option>
+                                                            <option value="SC_248" data-key="SC">(+248) Seychelles
+                                                            </option>
+                                                            <option value="SL_232" data-key="SL">(+232) Sierra Leone
+                                                            </option>
+                                                            <option value="SG_65" data-key="SG">(+65) Singapore</option>
+                                                            <option value="SK_421" data-key="SK">(+421) Slovakia
+                                                            </option>
+                                                            <option value="SI_386" data-key="SI">(+386) Slovenia
+                                                            </option>
+                                                            <option value="SB_677" data-key="SB">(+677) Solomon Islands
+                                                            </option>
+                                                            <option value="SO_252" data-key="SO">(+252) Somalia</option>
+                                                            <option value="ZA_27" data-key="ZA">(+27) South Africa
+                                                            </option>
+                                                            <option value="GS_500" data-key="GS">(+500) South Georgia
+                                                                and South Sandwich Islands</option>
+                                                            <option value="ES_34" data-key="ES">(+34) Spain</option>
+                                                            <option value="LK_94" data-key="LK">(+94) Sri Lanka</option>
+                                                            <option value="MF_691" data-key="MF">(+691) St. Martin
+                                                                (French part)</option>
+                                                            <option value="SH_290" data-key="SH">(+290) St.Helena
+                                                            </option>
+                                                            <option value="KN_1869" data-key="KN">(+1869) St.Kitts and
+                                                                Nevis</option>
+                                                            <option value="LC_1758" data-key="LC">(+1758) St.Lucia
+                                                            </option>
+                                                            <option value="PM_508" data-key="PM">(+508) St.Pierre and
+                                                                Miquelon</option>
+                                                            <option value="VC_1784" data-key="VC">(+1784) St.Vincent and
+                                                                the Grenadines</option>
+                                                            <option value="SD_249" data-key="SD">(+249) Sudan</option>
+                                                            <option value="SR_597" data-key="SR">(+597) Suriname
+                                                            </option>
+                                                            <option value="SJ_4779" data-key="SJ">(+4779) Svalbard and
+                                                                Jan Mayen</option>
+                                                            <option value="SZ_268" data-key="SZ">(+268) Swaziland
+                                                            </option>
+                                                            <option value="SE_46" data-key="SE">(+46) Sweden</option>
+                                                            <option value="CH_41" data-key="CH">(+41) Switzerland
+                                                            </option>
+                                                            <option value="SY_963" data-key="SY">(+963) Syria</option>
+                                                            <option value="TW_886" data-key="TW">(+886) Taiwan</option>
+                                                            <option value="TJ_992" data-key="TJ">(+992) Tajikistan
+                                                            </option>
+                                                            <option value="TZ_255" data-key="TZ">(+255) Tanzania
+                                                            </option>
+                                                            <option value="TH_66" data-key="TH">(+66) Thailand</option>
+                                                            <option value="TL_670" data-key="TL">(+670) Timor-Leste
+                                                            </option>
+                                                            <option value="TG_228" data-key="TG">(+228) Togo</option>
+                                                            <option value="TK_690" data-key="TK">(+690) Tokelau</option>
+                                                            <option value="TO_676" data-key="TO">(+676) Tonga</option>
+                                                            <option value="TT_1868" data-key="TT">(+1868) Trinidad and
+                                                                Tobago</option>
+                                                            <option value="TA_290" data-key="TA">(+290) Tristan da Cunha
+                                                            </option>
+                                                            <option value="TN_216" data-key="TN">(+216) Tunisia</option>
+                                                            <option value="TR_90" data-key="TR">(+90) Turkey</option>
+                                                            <option value="TM_993" data-key="TM">(+993) Turkmenistan
+                                                            </option>
+                                                            <option value="TC_1649" data-key="TC">(+1649) Turks and
+                                                                Caicos Islands</option>
+                                                            <option value="TV_688" data-key="TV">(+688) Tuvalu</option>
+                                                            <option value="UG_256" data-key="UG">(+256) Uganda</option>
+                                                            <option value="UA_380" data-key="UA">(+380) Ukraine</option>
+                                                            <option value="AE_971" data-key="AE">(+971) United Arab
+                                                                Emirates</option>
+                                                            <option value="GB_44" data-key="GB">(+44) United Kingdom
+                                                            </option>
+                                                            <option value="US_1" data-key="US">(+1) United States
+                                                            </option>
+                                                            <option value="UM_1" data-key="UM">(+1) United States Minor
+                                                                Outlying Islands</option>
+                                                            <option value="UY_598" data-key="UY">(+598) Uruguay</option>
+                                                            <option value="UZ_233" data-key="UZ">(+233) Uzbekistan
+                                                            </option>
+                                                            <option value="VU_678" data-key="VU">(+678) Vanuatu</option>
+                                                            <option value="VA_379" data-key="VA">(+379) Vatican City
+                                                            </option>
+                                                            <option value="VE_58" data-key="VE">(+58) Venezuela</option>
+                                                            <option value="VN_84" data-key="VN">(+84) Vietnam</option>
+                                                            <option value="VI_1340" data-key="VI">(+1340) Virgin Islands
+                                                            </option>
+                                                            <option value="VG_1284" data-key="VG">(+1284) Virgin
+                                                                Islands,British</option>
+                                                            <option value="WF_681" data-key="WF">(+681) Wallis and
+                                                                Futuna</option>
+                                                            <option value="EH_210" data-key="EH">(+210) Western Sahara
+                                                            </option>
+                                                            <option value="YE_967" data-key="YE">(+967) Yemen</option>
+                                                            <option value="ZM_260" data-key="ZM">(+260) Zambia</option>
+                                                            <option value="ZW_263" data-key="ZW">(+263) Zimbabwe
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="checkout__title mobile-coupon" style="margin-bottom: 0;">
+                                <h4 class="checkout__title-text">{{ get_macro_value('coupon_label') }}</h4>
+                            </div>
+                            <div class="coupon mobile-coupon" style="padding: 0 15px;">
+                                <div class="coupon-grid">
+                                    <div class="coupon-grid__input form-group">
+                                        <input name="coupon_code" class="coupon__input form-control" value="" data-model
+                                            data-custom="attr:{value:state.discount_code_temp,disabled:!!(state.discount_code_plus == false && order.discount_code) },css:{'has-content':state.discount_code_temp.length>0, 'valueMissing':!state.discount_code_status, 'valid-coupon': !!(state.discount_code_plus == false && order.discount_code)}" />
+                                        <div class="coupon-code-tip"></div>
+                                        <label for="coupon_code" class="placeholder"><span>{{
+                                                get_macro_value('cart_promoCode') }}</span></label>
+                                        <i class="iconfont icon-close coupon__close d-none" data-model
+                                            data-custom="css:{'d-none':state.discount_code_plus || order.discount_code=='' }"></i>
+                                    </div>
+                                    <button class="btn coupon__apply-btn btn-checkout-primary coupon_apply" disabled
+                                        data-model
+                                        data-custom="attr:{disabled: (state.discount_code_temp == '' ) || (state.discount_code_plus == false && order.discount_code != '' ) }">{{
+                                        get_macro_value('all_apply') }}</button>
+                                </div>
+                                <div class="coupon__message d-none " data-model="state"
+                                    data-custom="html:discount_code_message,css:{'d-none':!discount_code_message,'coupon__message_error':!discount_code_status}">
+                                </div>
+                            </div>
+                            <div class="checkout-footer" id="section-{{pageConfig.datas[1].id}}">
+                                <div class="checkout-footer__btn-wrapper">
+                                    <a class="checkout-footer__back checkout__focus_text checkout-footer__back-show">
+                                        <div class="Return-pointer"
+                                            style="display: inline-flex; align-items: center; cursor: pointer; line-height: 1;">
+                                            <i class="iconfont icon-angle-left"></i>
+                                            <span style="margin-left: 6px; line-height: 1;">{{
+                                                get_macro_value('return_label') }}</span>
+                                        </div>
+                                    </a>
+                                    <div class="checkout-footer__wrapper">
+                                        <button class="btn btn-checkout-primary checkout-footer__btn" disabled
+                                            type="submit" form="address-form" data-model
+                                            data-custom="attr:{disabled:state.pendings>0 || state.submitBtnDisabledByAdyen }">
+                                            {{ get_macro_value('checkout_continue_shipping') }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checkout-policy">
+                            </div>
+                            <div class="pingpong_merchant_location checkout__title-tip text-center" data-model="order"
+                                data-custom="css:{'d-none':payment_line && payment_line.payment_channel != 'pingpong'}">
+                            </div>
+                            {{if $checkoutFooterConfig.checkout_payment_icon_show}}
+                            <div class="payment_icons">
+                                <img alt="paypal" class="lazyload"
+                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+                                    data-src="https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-100px.png" />
+                            </div>
+                            {{/if}}
+                        </div>
+                    </div>
+                    <div class="modal fade" id="addressBookModal" tabindex="-1" role="dialog"
+                        aria-labelledby="addressBookModal" aria-hidden="true">
+                    </div>
+                    <div class="modal fade checkout-exception" id="exceptionModal" tabindex="-1" role="dialog"
+                        aria-labelledby="exceptionModal" data-backdrop="static" aria-hidden="true"
+                        data-keyboard="false">
+                    </div>
+                    <div class="modal fade" id="attachment-modal" tabindex="-1" role="dialog"
+                        aria-labelledby="order-label" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-body" data-toggle="modal" data-target="#attachment-modal">
+                                    <img />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal fade checkout-exception" id="paymentFailureModal" tabindex="-1" role="dialog"
+                        aria-labelledby="paymentFailureModal" data-backdrop="static" aria-hidden="true"
+                        data-keyboard="false">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content" style="border-radius: 4px;">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                                        <span aria-hidden="true" class="iconfont icon-close"></span>
+                                    </button>
+                                </div>
+                                <div class="modal-body text-center" style="padding: 0 30px 30px; color: #606266;"
+                                    data-toggle="modal">
+                                    Your order has not been paid,please try to pay again or contact us
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="modal-iframe-dlg" tabindex="-1" role="dialog" aria-labelledby="modal-iframe-dlg"
+        aria-hidden="true"
+        style="display:none;z-index:2000;backgrond-color:#fff;-webkit-overflow-scrolling:touch;overflow-y:scroll;">
+        <iframe src="javascript:;" name="modal-iframe" id="modal-iframe"
+            style="height: 100%;width: 100%;border-width: 0; background-color: #fff"></iframe>
+    </div>
+    <div class="banner" data-header style="display:none;">
+        <div class="wrap">
+        </div>
+    </div>
+    <div class="content" data-content style="display:none;">
+        <div class="wrap">
+            <div class="main" role="main">
+                <div class="main__header">
+                </div>
+                <div class="main__content">
+                </div>
+                <div class="main__footer">
+                </div>
+            </div>
+            <div class="sidebar" role="complementary">
+                <div class="sidebar__header">
+                </div>
+                <div class="sidebar__content">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<style>
+    :root {
+        --checkout_button_background_color: {{$checkoutConfig.checkout_button_background_color}};
+        --checkout_menu_alignment: {{$checkoutFooterConfig.checkout_menu_alignment}};
+        --checkout_button_text: {{$checkoutConfig.checkout_button_text}};
+    }
+</style>
+
+<script>
+    window.currency = JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}"))
+    window.order = JSON.parse(decodeURIComponent("{{@ order | to_json | url_encode }}"))
+    window.globalConfig = JSON.parse(decodeURIComponent("{{@ globalConfig.settings | to_json | url_encode }}"))
+    window.siteSettings = {
+        lang: '{{language}}',
+        country: '{{countryName}}',
+        countryCode: '{{countryCode}}',
+        siteID: '{{siteID}}',
+        undeliverableZones: JSON.parse(decodeURIComponent("{{@ undeliverableZones | to_json | url_encode }}"))
+    }
+    window.macroValue = {
+        checkout_discount_on: "{{@ get_macro_value('checkout_discount_on')}}",
+        checkout_state: "{{@ get_macro_value('checkout_state')}}",
+        checkout_discount_try_again: "{{@ get_macro_value('checkout_discount_try_again')}}",
+        checkout_discount_sorry: "{{@ get_macro_value('checkout_discount_sorry')}}",
+        layer_zipcode_invalid: "{{@ get_macro_value('layer_zipcode_invalid')}}",
+        layer_error_city: "{{@ get_macro_value('layer_error_city')}}",
+        layer_error_state: "{{@ get_macro_value('layer_error_state')}}",
+        layer_error_address1: "{{@ get_macro_value('layer_error_address1')}}",
+        layer_error_postcode: "{{@ get_macro_value('layer_error_postcode')}}",
+        layer_delivery_unavailable: "{{@ get_macro_value('layer_delivery_unavailable')}}",
+        layer_email_incorrect: "{{@ get_macro_value('layer_email_incorrect')}}",
+        invalid_label_state: "{{@ get_macro_value('invalid_label_state')}}"
+    }
+    window.ORDER = {
+        "id": order.ID,
+        "order_no": order.OrderID,
+        "create_time": order.CreatedAt,
+        "placed_at": null,
+        "status": "opened",
+        "financial_status": "waiting",
+        "fulfillment_status": "initialled",
+        "post_sale_status": null,
+        "email_status": "waiting",
+        "note": null,
+        "cancel_reason": null,
+        "discount_code": order.CouponDiscountValue ? order.Coupon.Code : "",
+        "customer_note": null,
+        "currency_code": currency.Symbol,
+        "shipping_address_editable": true,
+        "config": {
+            "page_type": "three_step"
+        },
+        "discount_applications": [],
+        "canceled_at": null,
+        "fail_code": null,
+        "shipping_line": [],
+        "customer": {
+            "id": ""
+        },
+        "shipping_address": {
+            "first_name": order.ShippingAddress.FirstName,
+            "last_name": order.ShippingAddress.LastName,
+            "email": order.Email,
+            "phone": order.ShippingAddress.Phone,
+            "country_code": order.ShippingAddress.Country,
+            "country": order.ShippingAddress.FullCountry,
+            "province_code": `${order.ShippingAddress.Country}-${order.ShippingAddress.State}`,
+            "province": order.ShippingAddress.FullState,
+            "area": "",
+            "city": order.ShippingAddress.City,
+            "address": order.ShippingAddress.Address1,
+            "address1": order.ShippingAddress.Address2,
+            "zip": order.ShippingAddress.PostCode,
+            "extra_info": null,
+            "company": "",
+            "phone_area_code": order.ShippingAddress.PhoneAreaCode
+        },
+        "billing_address": null,
+        "payment_line": null,
+        "customer_info": [],
+        "order_token": order.OrderToken,
+        "order_treck": window.siteSettings.siteID,
+        "currency_symbol": "$",
+        line_items: order.OrderItems?.map((i) => ({
+            "id": i.ID,
+            "product_title": i.PName,
+            "product_id": i.Product?.UniqueID,
+            "product_handle": i.Product?.NameWithSlug,
+            "variant_id": i.Product?.VaritionID,
+            "quantity": i.Quantity,
+            "fulfillment_status": "waiting",
+            "category": i.Product?.Category.Name,
+            "note": "",
+            "image": {
+                "height": 1024,
+                "src": i.Product?.Images[0].Url,
+                "width": 1024
+            },
+            "price": i.Price,
+            "sku": i.ProductSKU,
+            "weight": "0.00",
+            "weight_unit": "kg",
+            "taxable": false,
+            "requires_shipping": true,
+            "options": i.Product?.VariationAttributeValues.map((item) => ({
+                "name": item.VariationAttribute.Name,
+                "value": item.Value
+            })),
+            "vendor": "",
+            "properties": ""
+        })),
+        "prices": {
+            "subtotal_price": order.Amount,
+            "shipping_price": order.RealDeliveryFee,
+            "tax_price": order.Tax,
+            "discount_code_price": order.CouponDiscountValue,
+            "discount_price": order.BundleDiscountValue,
+            "total_price": order.PaymentTotal,
+            "discount_line_item_price": "0.00"
+        },
+        "address_settings": {
+            "email": "required",
+            "name": "separate",
+            "phone": "required",
+            "company": "hidden",
+            "address1": "required",
+            "name_requirement": "last_name",
+            "contact_details": "multiple"
+        },
+        "policy_titles": [],
+        "except_notification": {
+            "code": ""
+        },
+        "checkout_settings": {
+            "customer_authority": "all",
+            "checkout_page_type": "three_step",
+            "discount_show": "normal",
+            "zip_check": "enabled",
+            "order_timeout": 0,
+            "shipping_cpf": {
+                "config_info": {
+                    "config_default": {
+                        "length": "30",
+                        "type": "string"
+                    },
+                    "config_br": {
+                        "length": "11",
+                        "type": "number"
+                    }
+                },
+                "is_show_countries": {
+                    "cpf_cnpj": {
+                        "title": "CPF\/CNPJ",
+                        "country_codes": "BR",
+                        "is_filled": false
+                    },
+                    "rut": {
+                        "title": "RUT",
+                        "country_codes": "CL",
+                        "is_filled": false
+                    },
+                    "other": {
+                        "title": "Tax ID",
+                        "is_filled": false,
+                        "countries": []
+                    }
+                },
+                "countries": [],
+                "is_show": false
+            }
+        },
+        "ip_address": {
+            city: "{{cityName}}",
+            country_code: "{{countryCode}}",
+            country_name: "{{countryName}}",
+            province_name: "{{stateName}}"
+        },
+        "checkout_page_type": "three_step",
+        "step": "contact_information"
+    };
+    window.MODEL = {
+        order: window.ORDER,
+        state: {
+            paypal_creditcard_enabled: true,
+            stepValue: "1",
+            stepInterval: ["1"],
+            can_change_shipping: true,
+            province_list: null || [],
+            phone_area: [{ "iso_code_2": "AF", "iso_code_3": "AFG", "name": "Afghanistan", "cn_name": "\u963f\u5bcc\u6c57", "phone_code": "93", "flag": "https:\/\/imglib.shoplazza.com\/42757bc371af7061a1775697529b55c6.png", "phone_key": "AF_93" }, { "iso_code_2": "AX", "iso_code_3": "ALA", "name": "Aland lslands", "cn_name": "\u5965\u5170\u7fa4\u5c9b", "phone_code": "358", "flag": "https:\/\/imglib.shoplazza.com\/Aland.png", "phone_key": "AX_358" }, { "iso_code_2": "AL", "iso_code_3": "ALB", "name": "Albania", "cn_name": "\u963f\u5c14\u5df4\u5c3c\u4e9a", "phone_code": "355", "flag": "https:\/\/imglib.shoplazza.com\/a97d548f149b6b9279d20e7e76b92923.png", "phone_key": "AL_355" }, { "iso_code_2": "DZ", "iso_code_3": "DZA", "name": "Algeria", "cn_name": "\u963f\u5c14\u53ca\u5229\u4e9a", "phone_code": "213", "flag": "https:\/\/imglib.shoplazza.com\/5c0a08aa89b776457f402d453590e3ac.png", "phone_key": "DZ_213" }, { "iso_code_2": "AS", "iso_code_3": "ASM", "name": "American Samoa", "cn_name": "\u7f8e\u5c5e\u8428\u6469\u4e9a", "phone_code": "684", "flag": "https:\/\/imglib.shoplazza.com\/6fc527458d8167b0c663a5da6415f339.png", "phone_key": "AS_684" }, { "iso_code_2": "AD", "iso_code_3": "AND", "name": "Andorra", "cn_name": "\u5b89\u9053\u5c14", "phone_code": "376", "flag": "https:\/\/imglib.shoplazza.com\/50b629c60c4679ad714f4df095ffc7a8.png", "phone_key": "AD_376" }, { "iso_code_2": "AO", "iso_code_3": "AGO", "name": "Angola", "cn_name": "\u5b89\u54e5\u62c9", "phone_code": "244", "flag": "https:\/\/imglib.shoplazza.com\/1a9b933690696ae72f4a8e7ce47fb3c7.png", "phone_key": "AO_244" }, { "iso_code_2": "AI", "iso_code_3": "AIA", "name": "Anguilla", "cn_name": "\u5b89\u572d\u62c9", "phone_code": "1264", "flag": "https:\/\/imglib.shoplazza.com\/8b0aa974b220bd9dc62869f8f7e1eeaf.png", "phone_key": "AI_1264" }, { "iso_code_2": "AQ", "iso_code_3": "ATA", "name": "Antarctica", "cn_name": "\u5357\u6781\u6d32", "phone_code": "672", "flag": "https:\/\/imglib.shoplazza.com\/Antarctica.jpg", "phone_key": "AQ_672" }, { "iso_code_2": "AG", "iso_code_3": "ATG", "name": "Antigua and Barbuda", "cn_name": "\u5b89\u63d0\u74dc\u5c9b\u548c\u5df4\u5e03\u8fbe", "phone_code": "1268", "flag": "https:\/\/imglib.shoplazza.com\/7eb85242eadccf745c08ebd380c38679.png", "phone_key": "AG_1268" }, { "iso_code_2": "AR", "iso_code_3": "ARG", "name": "Argentina", "cn_name": "\u963f\u6839\u5ef7", "phone_code": "54", "flag": "https:\/\/imglib.shoplazza.com\/dc544bf118e9edc6b95e011e5719c1fe.png", "phone_key": "AR_54" }, { "iso_code_2": "AM", "iso_code_3": "ARM", "name": "Armenia", "cn_name": "\u4e9a\u7f8e\u5c3c\u4e9a", "phone_code": "374", "flag": "https:\/\/imglib.shoplazza.com\/b1baa5266bfcc1c4b681a46c5bedf13a.png", "phone_key": "AM_374" }, { "iso_code_2": "AW", "iso_code_3": "ABW", "name": "Aruba", "cn_name": "\u963f\u9c81\u5df4", "phone_code": "297", "flag": "https:\/\/imglib.shoplazza.com\/420a59fd04b5802182f3f1a95c8730da.png", "phone_key": "AW_297" }, { "iso_code_2": "AC", "iso_code_3": "ASC", "name": "Ascension Island", "cn_name": "\u963f\u68ee\u677e\u5c9b", "phone_code": "247", "flag": "https:\/\/imglib.shoplazza.com\/Ascension.png", "phone_key": "AC_247" }, { "iso_code_2": "AU", "iso_code_3": "AUS", "name": "Australia", "cn_name": "\u6fb3\u5927\u5229\u4e9a", "phone_code": "61", "flag": "https:\/\/imglib.shoplazza.com\/c988053f33718c31f2f81361f0f20e90.png", "phone_key": "AU_61" }, { "iso_code_2": "AT", "iso_code_3": "AUT", "name": "Austria", "cn_name": "\u5965\u5730\u5229", "phone_code": "43", "flag": "https:\/\/imglib.shoplazza.com\/088666dbb946b2f11d52319273a6b033.png", "phone_key": "AT_43" }, { "iso_code_2": "AZ", "iso_code_3": "AZE", "name": "Azerbaijan", "cn_name": "\u963f\u585e\u62dc\u7586", "phone_code": "994", "flag": "https:\/\/imglib.shoplazza.com\/2cc83b2cfea9055f92fb0d64b2dadee8.png", "phone_key": "AZ_994" }, { "iso_code_2": "BS", "iso_code_3": "BHS", "name": "Bahamas", "cn_name": "\u5df4\u54c8\u9a6c", "phone_code": "1242", "flag": "https:\/\/imglib.shoplazza.com\/9215559a8a5509cdc603a84cd5559027.png", "phone_key": "BS_1242" }, { "iso_code_2": "BH", "iso_code_3": "BHR", "name": "Bahrain", "cn_name": "\u5df4\u6797", "phone_code": "973", "flag": "https:\/\/imglib.shoplazza.com\/29d477d2f545effe8347ae136aa186e6.png", "phone_key": "BH_973" }, { "iso_code_2": "BD", "iso_code_3": "BGD", "name": "Bangladesh", "cn_name": "\u5b5f\u52a0\u62c9", "phone_code": "880", "flag": "https:\/\/imglib.shoplazza.com\/03eeb6862a5ed25c1700a412feec7e54.png", "phone_key": "BD_880" }, { "iso_code_2": "BB", "iso_code_3": "BRB", "name": "Barbados", "cn_name": "\u5df4\u5df4\u591a\u65af\u5c9b", "phone_code": "1246", "flag": "https:\/\/imglib.shoplazza.com\/ce580e4a451a00745f6b65ba46a16d9a.png", "phone_key": "BB_1246" }, { "iso_code_2": "BY", "iso_code_3": "BLR", "name": "Belarus", "cn_name": "\u767d\u4fc4\u7f57\u65af", "phone_code": "375", "flag": "https:\/\/imglib.shoplazza.com\/3d64b16190719863f67cfc1d55bf73c6.png", "phone_key": "BY_375" }, { "iso_code_2": "BE", "iso_code_3": "BEL", "name": "Belgium", "cn_name": "\u6bd4\u5229\u65f6", "phone_code": "32", "flag": "https:\/\/imglib.shoplazza.com\/9b5211882789f4277da94c5de7c0f6a2.png", "phone_key": "BE_32" }, { "iso_code_2": "BZ", "iso_code_3": "BLZ", "name": "Belize", "cn_name": "\u4f2f\u5229\u5179", "phone_code": "501", "flag": "https:\/\/imglib.shoplazza.com\/1d31cb70d2bfceb137827e444b6add02.png", "phone_key": "BZ_501" }, { "iso_code_2": "BJ", "iso_code_3": "BEN", "name": "Benin", "cn_name": "\u8d1d\u5b81", "phone_code": "229", "flag": "https:\/\/imglib.shoplazza.com\/d951390815f450fdad611c40a3f3923d.png", "phone_key": "BJ_229" }, { "iso_code_2": "BM", "iso_code_3": "BMU", "name": "Bermuda", "cn_name": "\u767e\u6155\u5927", "phone_code": "1441", "flag": "https:\/\/imglib.shoplazza.com\/04d76fbcc90fa9c76107dea97a096f06.png", "phone_key": "BM_1441" }, { "iso_code_2": "BT", "iso_code_3": "BTN", "name": "Bhutan", "cn_name": "\u4e0d\u4e39", "phone_code": "975", "flag": "https:\/\/imglib.shoplazza.com\/2c5ca9f5bb1bed3680b0ab41b177726b.png", "phone_key": "BT_975" }, { "iso_code_2": "BO", "iso_code_3": "BOL", "name": "Bolivia", "cn_name": "\u73bb\u5229\u7ef4\u4e9a", "phone_code": "591", "flag": "https:\/\/imglib.shoplazza.com\/0bad2679b827abdae08df958e1055e83.png", "phone_key": "BO_591" }, { "iso_code_2": "BA", "iso_code_3": "BIH", "name": "Bosnia and Herzegovina", "cn_name": "\u6ce2\u65af\u5c3c\u4e9a\u548c\u9ed1\u585e\u54e5\u7ef4\u90a3", "phone_code": "387", "flag": "https:\/\/imglib.shoplazza.com\/add99a9f21a6d339217172fa43e398dc.png", "phone_key": "BA_387" }, { "iso_code_2": "BW", "iso_code_3": "BWA", "name": "Botswana", "cn_name": "\u535a\u8328\u74e6\u7eb3", "phone_code": "267", "flag": "https:\/\/imglib.shoplazza.com\/8a3ad69f13f385ed57d8cf9ee736991c.png", "phone_key": "BW_267" }, { "iso_code_2": "BV", "iso_code_3": "BVT", "name": "Bouvet Island", "cn_name": "\u5e03\u97e6\u5c9b", "phone_code": "47", "flag": "https:\/\/imglib.shoplazza.com\/Bouvet.png", "phone_key": "BV_47" }, { "iso_code_2": "BR", "iso_code_3": "BRA", "name": "Brazil", "cn_name": "\u5df4\u897f", "phone_code": "55", "flag": "https:\/\/imglib.shoplazza.com\/d38fe71c84675a4d53205e9310c9cca6.png", "phone_key": "BR_55" }, { "iso_code_2": "IO", "iso_code_3": "IOT", "name": "British Indian Ocean Territory", "cn_name": "\u82f1\u5c5e\u5370\u5ea6\u6d0b\u9886\u5730", "phone_code": "246", "flag": "https:\/\/imglib.shoplazza.com\/British_Indian_Ocean_Territory.jpg", "phone_key": "IO_246" }, { "iso_code_2": "BN", "iso_code_3": "BRN", "name": "Brunei", "cn_name": "\u6587\u83b1", "phone_code": "673", "flag": "https:\/\/imglib.shoplazza.com\/151f5982ae3a4826b5acf732e10175be.png", "phone_key": "BN_673" }, { "iso_code_2": "BG", "iso_code_3": "BGR", "name": "Bulgaria", "cn_name": "\u4fdd\u52a0\u5229\u4e9a", "phone_code": "359", "flag": "https:\/\/imglib.shoplazza.com\/772435fc3c5982dd5e54b8b4c79da5da.png", "phone_key": "BG_359" }, { "iso_code_2": "BF", "iso_code_3": "BFA", "name": "Burkina Faso", "cn_name": "\u5e03\u57fa\u7eb3\u6cd5\u7d22", "phone_code": "226", "flag": "https:\/\/imglib.shoplazza.com\/2992b361101d9a3461475c6791274e44.png", "phone_key": "BF_226" }, { "iso_code_2": "BI", "iso_code_3": "BDI", "name": "Burundi", "cn_name": "\u5e03\u9686\u8fea", "phone_code": "257", "flag": "https:\/\/imglib.shoplazza.com\/875c2f09d735b285f502e09fc225c72b.png", "phone_key": "BI_257" }, { "iso_code_2": "KH", "iso_code_3": "KHM", "name": "Cambodia", "cn_name": "\u67ec\u57d4\u5be8", "phone_code": "855", "flag": "https:\/\/imglib.shoplazza.com\/069d5e414ac10b24ee71574c12b3f56c.png", "phone_key": "KH_855" }, { "iso_code_2": "CM", "iso_code_3": "CMR", "name": "Cameroon", "cn_name": "\u5580\u9ea6\u9686", "phone_code": "237", "flag": "https:\/\/imglib.shoplazza.com\/25b7188098e3cbb1d2a7b0310d8bf142.png", "phone_key": "CM_237" }, { "iso_code_2": "CA", "iso_code_3": "CAN", "name": "Canada", "cn_name": "\u52a0\u62ff\u5927", "phone_code": "1", "flag": "https:\/\/imglib.shoplazza.com\/6e6b3fd79c78769ad3a39c5c3c39c9da.png", "phone_key": "CA_1" }, { "iso_code_2": "CV", "iso_code_3": "CPV", "name": "Cape Verde", "cn_name": "\u4f5b\u5f97\u89d2", "phone_code": "238", "flag": "https:\/\/imglib.shoplazza.com\/73d63674cd319bdc07bafa21d2a949f7.png", "phone_key": "CV_238" }, { "iso_code_2": "KY", "iso_code_3": "CYM", "name": "Cayman Islands", "cn_name": "\u5f00\u66fc\u7fa4\u5c9b", "phone_code": "1345", "flag": "https:\/\/imglib.shoplazza.com\/28e82913ccb78d348504f28fc3208caf.png", "phone_key": "KY_1345" }, { "iso_code_2": "CF", "iso_code_3": "CAF", "name": "Central African Republic", "cn_name": "\u4e2d\u975e\u5171\u548c\u56fd", "phone_code": "236", "flag": "https:\/\/imglib.shoplazza.com\/296ef5fc28e5775745eb1826c0be2cb6.png", "phone_key": "CF_236" }, { "iso_code_2": "TD", "iso_code_3": "TCD", "name": "Chad", "cn_name": "\u4e4d\u5f97", "phone_code": "235", "flag": "https:\/\/imglib.shoplazza.com\/e7da241049d252ead9c70f0fb2ace6c8.png", "phone_key": "TD_235" }, { "iso_code_2": "CL", "iso_code_3": "CHL", "name": "Chile", "cn_name": "\u667a\u5229", "phone_code": "56", "flag": "https:\/\/imglib.shoplazza.com\/7a4cec30b3c134eed3ecae59dddd7618.png", "phone_key": "CL_56" }, { "iso_code_2": "CN", "iso_code_3": "CHN", "name": "China", "cn_name": "\u4e2d\u56fd\u5927\u9646", "phone_code": "86", "flag": "https:\/\/imglib.shoplazza.com\/09ed8ddeca748d1e30d0780ec2bb6e4f.png", "phone_key": "CN_86" }, { "iso_code_2": "CX", "iso_code_3": "CXR", "name": "Christmas Island", "cn_name": "\u5723\u8bde\u5c9b", "phone_code": "61", "flag": "https:\/\/imglib.shoplazza.com\/dc899dacf23a6fe22aa43db2918afb14.png", "phone_key": "CX_61" }, { "iso_code_2": "CC", "iso_code_3": "CCK", "name": "Cocos(Keeling)Islands", "cn_name": "\u79d1\u79d1\u65af\u7fa4\u5c9b", "phone_code": "891", "flag": "https:\/\/imglib.shoplazza.com\/447120beb835994eff2c99317e77ff8d.png", "phone_key": "CC_891" }, { "iso_code_2": "CO", "iso_code_3": "COL", "name": "Colombia", "cn_name": "\u54e5\u4f26\u6bd4\u4e9a", "phone_code": "57", "flag": "https:\/\/imglib.shoplazza.com\/7ec0841fd4c1dc91bff8bdc555fe0164.png", "phone_key": "CO_57" }, { "iso_code_2": "KM", "iso_code_3": "COM", "name": "Comoros", "cn_name": "\u79d1\u6469\u7f57", "phone_code": "269", "flag": "https:\/\/imglib.shoplazza.com\/6c69cb5f40c5954c76784fb5171a14ed.png", "phone_key": "KM_269" }, { "iso_code_2": "CG", "iso_code_3": "COG", "name": "Congo", "cn_name": "\u521a\u679c", "phone_code": "242", "flag": "https:\/\/imglib.shoplazza.com\/92e2cc6c2bc955ce9fc1703bb13afa0d.png", "phone_key": "CG_242" }, { "iso_code_2": "CD", "iso_code_3": "COD", "name": "Congo(DRC)", "cn_name": "\u521a\u679c\u6c11\u4e3b\u5171\u548c\u56fd", "phone_code": "243", "flag": "https:\/\/imglib.shoplazza.com\/32e4ad05f95e43936543215ec0b06c7f.png", "phone_key": "CD_243" }, { "iso_code_2": "CK", "iso_code_3": "COK", "name": "Cook Islands", "cn_name": "\u5e93\u514b\u7fa4\u5c9b", "phone_code": "682", "flag": "https:\/\/imglib.shoplazza.com\/1fbc6a1808f2f79f47a8394c732fc414.png", "phone_key": "CK_682" }, { "iso_code_2": "CR", "iso_code_3": "CRI", "name": "Costa Rica", "cn_name": "\u54e5\u65af\u8fbe\u9ece\u52a0", "phone_code": "506", "flag": "https:\/\/imglib.shoplazza.com\/187842691301a59dd39ca018f468bdb5.png", "phone_key": "CR_506" }, { "iso_code_2": "CI", "iso_code_3": "CIV", "name": "Cote d'Ivoire", "cn_name": "\u79d1\u7279\u8fea\u74e6", "phone_code": "225", "flag": "https:\/\/imglib.shoplazza.com\/31f29c70c0a1e51c4d956b8860797adc.png", "phone_key": "CI_225" }, { "iso_code_2": "HR", "iso_code_3": "HRV", "name": "Croatia", "cn_name": "\u514b\u7f57\u5730\u4e9a", "phone_code": "385", "flag": "https:\/\/imglib.shoplazza.com\/d65753f088d74c4fe1e8fee44285525f.png", "phone_key": "HR_385" }, { "iso_code_2": "CU", "iso_code_3": "CUB", "name": "Cuba", "cn_name": "\u53e4\u5df4", "phone_code": "53", "flag": "https:\/\/imglib.shoplazza.com\/9b55c253f5f062380dc8bf2f7a08fda3.png", "phone_key": "CU_53" }, { "iso_code_2": "CY", "iso_code_3": "CYP", "name": "Cyprus", "cn_name": "\u585e\u6d66\u8def\u65af", "phone_code": "357", "flag": "https:\/\/imglib.shoplazza.com\/5463009bc6d1a853871e8a792bd404eb.png", "phone_key": "CY_357" }, { "iso_code_2": "CZ", "iso_code_3": "CZE", "name": "Czech Republic", "cn_name": "\u6377\u514b\u5171\u548c\u56fd", "phone_code": "420", "flag": "https:\/\/imglib.shoplazza.com\/cab809781c446e815435b3a22a9ae191.png", "phone_key": "CZ_420" }, { "iso_code_2": "DK", "iso_code_3": "DNK", "name": "Denmark", "cn_name": "\u4e39\u9ea6", "phone_code": "45", "flag": "https:\/\/imglib.shoplazza.com\/9cf8bf04e349aadf562cfb4fcf490e2a.png", "phone_key": "DK_45" }, { "iso_code_2": "DJ", "iso_code_3": "DJI", "name": "Djibouti", "cn_name": "\u5409\u5e03\u63d0", "phone_code": "253", "flag": "https:\/\/imglib.shoplazza.com\/abdde505b71c60b395636b9d38002443.png", "phone_key": "DJ_253" }, { "iso_code_2": "DM", "iso_code_3": "DMA", "name": "Dominica", "cn_name": "\u591a\u7c73\u5c3c\u52a0", "phone_code": "1767", "flag": "https:\/\/imglib.shoplazza.com\/574a29c01c5eb78c9d56fd194496bf14.png", "phone_key": "DM_1767" }, { "iso_code_2": "DO", "iso_code_3": "DOM", "name": "Dominican Republic", "cn_name": "\u591a\u7c73\u5c3c\u52a0\u5171\u548c\u56fd", "phone_code": "1809", "flag": "https:\/\/imglib.shoplazza.com\/fed5b2ab5e416690564cc2d683ac5fb8.png", "phone_key": "DO_1809" }, { "iso_code_2": "EC", "iso_code_3": "ECU", "name": "Ecuador", "cn_name": "\u5384\u74dc\u591a\u5c14", "phone_code": "593", "flag": "https:\/\/imglib.shoplazza.com\/4efccc62978008315e2efdc6faf63ef4.png", "phone_key": "EC_593" }, { "iso_code_2": "EG", "iso_code_3": "EGY", "name": "Egypt", "cn_name": "\u57c3\u53ca", "phone_code": "20", "flag": "https:\/\/imglib.shoplazza.com\/90de4d677b6717d4cda9243d266d2090.png", "phone_key": "EG_20" }, { "iso_code_2": "SV", "iso_code_3": "SLV", "name": "El Salvador", "cn_name": "\u8428\u5c14\u74e6\u591a", "phone_code": "503", "flag": "https:\/\/imglib.shoplazza.com\/d8e8990d07e8f45e0036e8fb39f68a8c.png", "phone_key": "SV_503" }, { "iso_code_2": "GQ", "iso_code_3": "GNQ", "name": "Equatorial Guinea", "cn_name": "\u8d64\u9053\u51e0\u5185\u4e9a", "phone_code": "240", "flag": "https:\/\/imglib.shoplazza.com\/892f7c57edbcf23dfd9f02088867bc31.png", "phone_key": "GQ_240" }, { "iso_code_2": "ER", "iso_code_3": "ERI", "name": "Eritrea", "cn_name": "\u5384\u7acb\u7279\u91cc\u4e9a", "phone_code": "291", "flag": "https:\/\/imglib.shoplazza.com\/d76a3011c8ffd26b1394da78abeec844.png", "phone_key": "ER_291" }, { "iso_code_2": "EE", "iso_code_3": "EST", "name": "Estonia", "cn_name": "\u7231\u6c99\u5c3c\u4e9a", "phone_code": "372", "flag": "https:\/\/imglib.shoplazza.com\/2419d9e84886011f1fec69b258e90389.png", "phone_key": "EE_372" }, { "iso_code_2": "ET", "iso_code_3": "ETH", "name": "Ethiopia", "cn_name": "\u57c3\u585e\u4fc4\u6bd4\u4e9a", "phone_code": "251", "flag": "https:\/\/imglib.shoplazza.com\/1f2661e4c38630869f218a7f5e55c351.png", "phone_key": "ET_251" }, { "iso_code_2": "FK", "iso_code_3": "FLK", "name": "Falkland Islands", "cn_name": "\u798f\u514b\u5170\u7fa4\u5c9b", "phone_code": "500", "flag": "https:\/\/imglib.shoplazza.com\/Falkland.png", "phone_key": "FK_500" }, { "iso_code_2": "FO", "iso_code_3": "FRO", "name": "Faroe Islands", "cn_name": "\u6cd5\u7f57\u7fa4\u5c9b", "phone_code": "298", "flag": "https:\/\/imglib.shoplazza.com\/3d026890c0e8548138c5db71e721bf90.png", "phone_key": "FO_298" }, { "iso_code_2": "FJ", "iso_code_3": "FJI", "name": "Fiji Islands", "cn_name": "\u6590\u6d4e", "phone_code": "679", "flag": "https:\/\/imglib.shoplazza.com\/43fb6abbf0712c9c1f3ce9535c77889d.png", "phone_key": "FJ_679" }, { "iso_code_2": "FI", "iso_code_3": "FIN", "name": "Finland", "cn_name": "\u82ac\u5170", "phone_code": "358", "flag": "https:\/\/imglib.shoplazza.com\/8fc66d0770542b58492fb406fd7a8ad7.png", "phone_key": "FI_358" }, { "iso_code_2": "FR", "iso_code_3": "FRA", "name": "France", "cn_name": "\u6cd5\u56fd", "phone_code": "33", "flag": "https:\/\/imglib.shoplazza.com\/25e68b0688ef274bf01e8f4b805f2839.png", "phone_key": "FR_33" }, { "iso_code_2": "GF", "iso_code_3": "GUF", "name": "French Guiana", "cn_name": "\u6cd5\u5c5e\u572d\u4e9a\u90a3", "phone_code": "594", "flag": "https:\/\/imglib.shoplazza.com\/122054483a54416c2ef8abaf3d20dadf.png", "phone_key": "GF_594" }, { "iso_code_2": "PF", "iso_code_3": "PYF", "name": "French Polynesia", "cn_name": "\u6cd5\u5c5e\u6ce2\u5229\u5c3c\u897f\u4e9a", "phone_code": "689", "flag": "https:\/\/imglib.shoplazza.com\/a1ad77888cfec2573edde1e66321a9b2.png", "phone_key": "PF_689" }, { "iso_code_2": "TF", "iso_code_3": "ATF", "name": "French Southern and Antarctic Lands", "cn_name": "\u6cd5\u5c5e\u5357\u90e8\u9886\u5730", "phone_code": "33", "flag": "https:\/\/imglib.shoplazza.com\/French_Southern_and_Antarctic_Lands.png", "phone_key": "TF_33" }, { "iso_code_2": "GA", "iso_code_3": "GAB", "name": "Gabon", "cn_name": "\u52a0\u84ec", "phone_code": "241", "flag": "https:\/\/imglib.shoplazza.com\/b8cf230c4da5155f431241694dc9c395.png", "phone_key": "GA_241" }, { "iso_code_2": "GM", "iso_code_3": "GMB", "name": "Gambia", "cn_name": "\u5188\u6bd4\u4e9a", "phone_code": "220", "flag": "https:\/\/imglib.shoplazza.com\/b8f96f2f0d33b3b5760868a33fea65f4.png", "phone_key": "GM_220" }, { "iso_code_2": "GE", "iso_code_3": "GEO", "name": "Georgia", "cn_name": "\u4e54\u6cbb\u4e9a", "phone_code": "995", "flag": "https:\/\/imglib.shoplazza.com\/ce347d4df0717aaee8088e5da4727445.png", "phone_key": "GE_995" }, { "iso_code_2": "DE", "iso_code_3": "DEU", "name": "Germany", "cn_name": "\u5fb7\u56fd", "phone_code": "49", "flag": "https:\/\/imglib.shoplazza.com\/99ed90575f828442b965851c15b83f17.png", "phone_key": "DE_49" }, { "iso_code_2": "GH", "iso_code_3": "GHA", "name": "Ghana", "cn_name": "\u52a0\u7eb3", "phone_code": "233", "flag": "https:\/\/imglib.shoplazza.com\/c5928fc6810f115c1412e509b0b8a797.png", "phone_key": "GH_233" }, { "iso_code_2": "GI", "iso_code_3": "GIB", "name": "Gibraltar", "cn_name": "\u76f4\u5e03\u7f57\u9640", "phone_code": "350", "flag": "https:\/\/imglib.shoplazza.com\/22ba80879215bc76a93325d431075239.png", "phone_key": "GI_350" }, { "iso_code_2": "GR", "iso_code_3": "GRC", "name": "Greece", "cn_name": "\u5e0c\u814a", "phone_code": "30", "flag": "https:\/\/imglib.shoplazza.com\/0eed4e26d4b0639379c8e0e7a91ccb71.png", "phone_key": "GR_30" }, { "iso_code_2": "GL", "iso_code_3": "GRL", "name": "Greenland", "cn_name": "\u683c\u9675\u5170", "phone_code": "299", "flag": "https:\/\/imglib.shoplazza.com\/Greenland.png", "phone_key": "GL_299" }, { "iso_code_2": "GD", "iso_code_3": "GRD", "name": "Grenada", "cn_name": "\u683c\u6797\u7eb3\u8fbe", "phone_code": "1473", "flag": "https:\/\/imglib.shoplazza.com\/89c83a2d87f02503be48de69d0ffc026.png", "phone_key": "GD_1473" }, { "iso_code_2": "GP", "iso_code_3": "GLP", "name": "Guadeloupe", "cn_name": "\u74dc\u5fb7\u7f57\u666e", "phone_code": "590", "flag": "https:\/\/imglib.shoplazza.com\/Guadeloupe.png", "phone_key": "GP_590" }, { "iso_code_2": "GU", "iso_code_3": "GUM", "name": "Guam", "cn_name": "\u5173\u5c9b", "phone_code": "1671", "flag": "https:\/\/imglib.shoplazza.com\/ea9f3a6174ec3df00805fd3a8a85040a.png", "phone_key": "GU_1671" }, { "iso_code_2": "GT", "iso_code_3": "GTM", "name": "Guatemala", "cn_name": "\u5371\u5730\u9a6c\u62c9", "phone_code": "502", "flag": "https:\/\/imglib.shoplazza.com\/19c1d7c50598235cfcabbf7546e91496.png", "phone_key": "GT_502" }, { "iso_code_2": "GG", "iso_code_3": "GGY", "name": "Guernsey", "cn_name": "\u683c\u6069\u897f\u5c9b", "phone_code": "1481", "flag": "https:\/\/imglib.shoplazza.com\/85f9fdc62017b186cdc4039070a0d45b.png", "phone_key": "GG_1481" }, { "iso_code_2": "GN", "iso_code_3": "GIN", "name": "Guinea", "cn_name": "\u51e0\u5185\u4e9a", "phone_code": "224", "flag": "https:\/\/imglib.shoplazza.com\/c8c362ed4376ef00345b59f005645bc4.png", "phone_key": "GN_224" }, { "iso_code_2": "GW", "iso_code_3": "GNB", "name": "Guinea-Bissau", "cn_name": "\u51e0\u5185\u4e9a\u6bd4\u7ecd", "phone_code": "245", "flag": "https:\/\/imglib.shoplazza.com\/guineabissau.png", "phone_key": "GW_245" }, { "iso_code_2": "GY", "iso_code_3": "GUY", "name": "Guyana", "cn_name": "\u572d\u4e9a\u90a3", "phone_code": "592", "flag": "https:\/\/imglib.shoplazza.com\/guyana.png", "phone_key": "GY_592" }, { "iso_code_2": "HT", "iso_code_3": "HTI", "name": "Haiti", "cn_name": "\u6d77\u5730", "phone_code": "509", "flag": "https:\/\/imglib.shoplazza.com\/ccd86d6dd7849c50f7e17a10c5a956ab.png", "phone_key": "HT_509" }, { "iso_code_2": "HM", "iso_code_3": "HMD", "name": "Heard Island and McDonald Islands", "cn_name": "\u8d6b\u5fb7\u548c\u9ea6\u514b\u5510\u7eb3\u7fa4\u5c9b", "phone_code": "672", "flag": "https:\/\/imglib.shoplazza.com\/e438b716dc0ce84c743f4db963697b97.png", "phone_key": "HM_672" }, { "iso_code_2": "HN", "iso_code_3": "HND", "name": "Honduras", "cn_name": "\u6d2a\u90fd\u62c9\u65af", "phone_code": "504", "flag": "https:\/\/imglib.shoplazza.com\/266a398cc2ddd75ba9c85f55f4c94d81.png", "phone_key": "HN_504" }, { "iso_code_2": "HK", "iso_code_3": "HKG", "name": "Hong Kong", "cn_name": "\u4e2d\u56fd\u9999\u6e2f", "phone_code": "852", "flag": "https:\/\/imglib.shoplazza.com\/3c5ca90aa9edbd7d24a40d0ef19b4da4.png", "phone_key": "HK_852" }, { "iso_code_2": "HU", "iso_code_3": "HUN", "name": "Hungary", "cn_name": "\u5308\u7259\u5229", "phone_code": "36", "flag": "https:\/\/imglib.shoplazza.com\/56df00c929d9851847cd6c8bfcd4d9e5.png", "phone_key": "HU_36" }, { "iso_code_2": "IS", "iso_code_3": "ISL", "name": "Iceland", "cn_name": "\u51b0\u5c9b", "phone_code": "354", "flag": "https:\/\/imglib.shoplazza.com\/d4928cee684a92725042caf1b917357a.png", "phone_key": "IS_354" }, { "iso_code_2": "IN", "iso_code_3": "IND", "name": "India", "cn_name": "\u5370\u5ea6", "phone_code": "91", "flag": "https:\/\/imglib.shoplazza.com\/3f7990ed24f74dbfdbbbd3a86099db59.png", "phone_key": "IN_91" }, { "iso_code_2": "ID", "iso_code_3": "IDN", "name": "Indonesia", "cn_name": "\u5370\u5ea6\u5c3c\u897f\u4e9a", "phone_code": "62", "flag": "https:\/\/imglib.shoplazza.com\/1fcaef1f774770716e391d9b6f9fece0.png", "phone_key": "ID_62" }, { "iso_code_2": "IR", "iso_code_3": "IRN", "name": "Iran", "cn_name": "\u4f0a\u6717", "phone_code": "98", "flag": "https:\/\/imglib.shoplazza.com\/b76d81067ef00964e32adc581de96e44.png", "phone_key": "IR_98" }, { "iso_code_2": "IQ", "iso_code_3": "IRQ", "name": "Iraq", "cn_name": "\u4f0a\u62c9\u514b", "phone_code": "964", "flag": "https:\/\/imglib.shoplazza.com\/62c1a2743285e1a7dc7a052fa32a518a.png", "phone_key": "IQ_964" }, { "iso_code_2": "IE", "iso_code_3": "IRL", "name": "Ireland", "cn_name": "\u7231\u5c14\u5170", "phone_code": "353", "flag": "https:\/\/imglib.shoplazza.com\/82b6b5781f1d517e52a6aeccf8e1ef27.png", "phone_key": "IE_353" }, { "iso_code_2": "IM", "iso_code_3": "IMN", "name": "Isle of Man", "cn_name": "\u66fc\u5c9b", "phone_code": "1624", "flag": "https:\/\/imglib.shoplazza.com\/b98386372e2f66ea37b6a857acecc410.png", "phone_key": "IM_1624" }, { "iso_code_2": "IL", "iso_code_3": "ISR", "name": "Israel", "cn_name": "\u4ee5\u8272\u5217", "phone_code": "972", "flag": "https:\/\/imglib.shoplazza.com\/a42a668b761be847e28a5969c64437eb.png", "phone_key": "IL_972" }, { "iso_code_2": "IT", "iso_code_3": "ITA", "name": "Italy", "cn_name": "\u610f\u5927\u5229", "phone_code": "39", "flag": "https:\/\/imglib.shoplazza.com\/6beab648960f104bb4b9bc1ddf427cb3.png", "phone_key": "IT_39" }, { "iso_code_2": "JM", "iso_code_3": "JAM", "name": "Jamaica", "cn_name": "\u7259\u4e70\u52a0", "phone_code": "1876", "flag": "https:\/\/imglib.shoplazza.com\/7dc08c908f455b7a34bfa14a73069fd8.png", "phone_key": "JM_1876" }, { "iso_code_2": "JP", "iso_code_3": "JPN", "name": "Japan", "cn_name": "\u65e5\u672c", "phone_code": "81", "flag": "https:\/\/imglib.shoplazza.com\/9fdc03dd9ae917144e881a8784c6e1cf.png", "phone_key": "JP_81" }, { "iso_code_2": "JE", "iso_code_3": "JEY", "name": "Jersey", "cn_name": "\u6cfd\u897f\u5c9b", "phone_code": "44", "flag": "https:\/\/imglib.shoplazza.com\/0bdf95d3457e65dd81a2287b31c7e0a0.png", "phone_key": "JE_44" }, { "iso_code_2": "JO", "iso_code_3": "JOR", "name": "Jordan", "cn_name": "\u7ea6\u65e6", "phone_code": "962", "flag": "https:\/\/imglib.shoplazza.com\/914fa1928d5db623591b29c53ec4a4f4.png", "phone_key": "JO_962" }, { "iso_code_2": "KZ", "iso_code_3": "KAZ", "name": "Kazakhstan", "cn_name": "\u54c8\u8428\u514b\u65af\u5766", "phone_code": "327", "flag": "https:\/\/imglib.shoplazza.com\/7da51b0e60616c97be51f398de931af3.png", "phone_key": "KZ_327" }, { "iso_code_2": "KE", "iso_code_3": "KEN", "name": "Kenya", "cn_name": "\u80af\u5c3c\u4e9a", "phone_code": "254", "flag": "https:\/\/imglib.shoplazza.com\/aa7663e71f2aa6d4bb4938eb3a71bb3d.png", "phone_key": "KE_254" }, { "iso_code_2": "KI", "iso_code_3": "KIR", "name": "Kiribati", "cn_name": "\u57fa\u91cc\u5df4\u65af", "phone_code": "686", "flag": "https:\/\/imglib.shoplazza.com\/117fcc6e6404c30a0c259ca92be88fa2.png", "phone_key": "KI_686" }, { "iso_code_2": "KR", "iso_code_3": "KOR", "name": "Korea", "cn_name": "\u97e9\u56fd", "phone_code": "82", "flag": "https:\/\/imglib.shoplazza.com\/0599010111625943785466474ee3d0d0.png", "phone_key": "KR_82" }, { "iso_code_2": "KW", "iso_code_3": "KWT", "name": "Kuwait", "cn_name": "\u79d1\u5a01\u7279", "phone_code": "965", "flag": "https:\/\/imglib.shoplazza.com\/2a6725554ac8008b580c3931055cf6ce.png", "phone_key": "KW_965" }, { "iso_code_2": "KG", "iso_code_3": "KGZ", "name": "Kyrgyzstan", "cn_name": "\u5409\u5c14\u5409\u65af\u65af\u5766", "phone_code": "331", "flag": "https:\/\/imglib.shoplazza.com\/6ad618269cb54c8171153dde1b907af8.png", "phone_key": "KG_331" }, { "iso_code_2": "LA", "iso_code_3": "LAO", "name": "Laos", "cn_name": "\u8001\u631d", "phone_code": "856", "flag": "https:\/\/imglib.shoplazza.com\/5fc9b7cbd83f5a0df80309707c78123f.png", "phone_key": "LA_856" }, { "iso_code_2": "LV", "iso_code_3": "LVA", "name": "Latvia", "cn_name": "\u62c9\u8131\u7ef4\u4e9a", "phone_code": "371", "flag": "https:\/\/imglib.shoplazza.com\/a0878f01516047e4e7993e04e22acf4d.png", "phone_key": "LV_371" }, { "iso_code_2": "LB", "iso_code_3": "LBN", "name": "Lebanon", "cn_name": "\u9ece\u5df4\u5ae9", "phone_code": "961", "flag": "https:\/\/imglib.shoplazza.com\/6a91e8daa6ea35a78d295cfa8de416d7.png", "phone_key": "LB_961" }, { "iso_code_2": "LS", "iso_code_3": "LSO", "name": "Lesotho", "cn_name": "\u83b1\u7d22\u6258", "phone_code": "266", "flag": "https:\/\/imglib.shoplazza.com\/f782833111be4a1a37432fd00574f081.png", "phone_key": "LS_266" }, { "iso_code_2": "LR", "iso_code_3": "LBR", "name": "Liberia", "cn_name": "\u5229\u6bd4\u91cc\u4e9a", "phone_code": "231", "flag": "https:\/\/imglib.shoplazza.com\/0f65d64fa49ebba15d3a34971ae12112.png", "phone_key": "LR_231" }, { "iso_code_2": "LY", "iso_code_3": "LBY", "name": "Libya", "cn_name": "\u5229\u6bd4\u4e9a", "phone_code": "218", "flag": "https:\/\/imglib.shoplazza.com\/1ea98aca93f1108c0a32436126dfac39.png", "phone_key": "LY_218" }, { "iso_code_2": "LI", "iso_code_3": "LIE", "name": "Liechtenstein", "cn_name": "\u5217\u652f\u6566\u58eb\u767b", "phone_code": "423", "flag": "https:\/\/imglib.shoplazza.com\/6e1632b370a435882fae7c99864f7b65.png", "phone_key": "LI_423" }, { "iso_code_2": "LT", "iso_code_3": "LTU", "name": "Lithuania", "cn_name": "\u7acb\u9676\u5b9b", "phone_code": "370", "flag": "https:\/\/imglib.shoplazza.com\/fafec9803fa41feca4b8853780ad7483.png", "phone_key": "LT_370" }, { "iso_code_2": "LU", "iso_code_3": "LUX", "name": "Luxembourg", "cn_name": "\u5362\u68ee\u5821", "phone_code": "352", "flag": "https:\/\/imglib.shoplazza.com\/5054e8699a75a797f129a66e1e85f290.png", "phone_key": "LU_352" }, { "iso_code_2": "MO", "iso_code_3": "MAC", "name": "Macao", "cn_name": "\u4e2d\u56fd\u6fb3\u95e8", "phone_code": "853", "flag": "https:\/\/imglib.shoplazza.com\/608b67d49400d540deca286d77d1f973.png", "phone_key": "MO_853" }, { "iso_code_2": "MK", "iso_code_3": "MKD", "name": "Macedonia,Former Yugoslav Republic of", "cn_name": "\u9a6c\u5176\u987f", "phone_code": "389", "flag": "https:\/\/imglib.shoplazza.com\/78daa2a9a751e222293492dd1026ca48.png", "phone_key": "MK_389" }, { "iso_code_2": "MG", "iso_code_3": "MDG", "name": "Madagascar", "cn_name": "\u9a6c\u8fbe\u52a0\u65af\u52a0", "phone_code": "261", "flag": "https:\/\/imglib.shoplazza.com\/2c26a9e38df55296be7ceba6b25a03ba.png", "phone_key": "MG_261" }, { "iso_code_2": "MW", "iso_code_3": "MWI", "name": "Malawi", "cn_name": "\u9a6c\u62c9\u7ef4", "phone_code": "265", "flag": "https:\/\/imglib.shoplazza.com\/c22ac94b2208537473564f38a3f93f44.png", "phone_key": "MW_265" }, { "iso_code_2": "MY", "iso_code_3": "MYS", "name": "Malaysia", "cn_name": "\u9a6c\u6765\u897f\u4e9a", "phone_code": "60", "flag": "https:\/\/imglib.shoplazza.com\/9c72a023b97267d06a581bb7fbc5840a.png", "phone_key": "MY_60" }, { "iso_code_2": "MV", "iso_code_3": "MDV", "name": "Maldives", "cn_name": "\u9a6c\u5c14\u4ee3\u592b", "phone_code": "960", "flag": "https:\/\/imglib.shoplazza.com\/e575331217f0e8f851cfc7e15e937c76.png", "phone_key": "MV_960" }, { "iso_code_2": "ML", "iso_code_3": "MLI", "name": "Mali", "cn_name": "\u9a6c\u91cc", "phone_code": "223", "flag": "https:\/\/imglib.shoplazza.com\/ce1a6b715febdf3314ddb30843d9b55b.png", "phone_key": "ML_223" }, { "iso_code_2": "MT", "iso_code_3": "MLT", "name": "Malta", "cn_name": "\u9a6c\u8033\u4ed6", "phone_code": "356", "flag": "https:\/\/imglib.shoplazza.com\/56703b53075f527fefd54902240df456.png", "phone_key": "MT_356" }, { "iso_code_2": "MH", "iso_code_3": "MHL", "name": "Marshall Islands", "cn_name": "\u9a6c\u7ecd\u5c14\u7fa4\u5c9b", "phone_code": "692", "flag": "https:\/\/imglib.shoplazza.com\/marshall.png", "phone_key": "MH_692" }, { "iso_code_2": "MQ", "iso_code_3": "MTQ", "name": "Martinique", "cn_name": "\u9a6c\u63d0\u5c3c\u514b", "phone_code": "596", "flag": "https:\/\/imglib.shoplazza.com\/Martinique.png", "phone_key": "MQ_596" }, { "iso_code_2": "MR", "iso_code_3": "MRT", "name": "Mauritania", "cn_name": "\u6bdb\u91cc\u5854\u5c3c\u4e9a", "phone_code": "222", "flag": "https:\/\/imglib.shoplazza.com\/5251321f29fc941c80d1cb7cadcd0c60.png", "phone_key": "MR_222" }, { "iso_code_2": "MU", "iso_code_3": "MUS", "name": "Mauritius", "cn_name": "\u6bdb\u91cc\u6c42\u65af", "phone_code": "230", "flag": "https:\/\/imglib.shoplazza.com\/286f6235feec93339a8845369d37f595.png", "phone_key": "MU_230" }, { "iso_code_2": "YT", "iso_code_3": "MYT", "name": "Mayotte", "cn_name": "\u9a6c\u7ea6\u7279\u5c9b", "phone_code": "262", "flag": "https:\/\/imglib.shoplazza.com\/bbcc2ef6487c31cd1afc82c9619c1ffe.png", "phone_key": "YT_262" }, { "iso_code_2": "MX", "iso_code_3": "MEX", "name": "Mexico", "cn_name": "\u58a8\u897f\u54e5", "phone_code": "52", "flag": "https:\/\/imglib.shoplazza.com\/20cfb761088858550c5f4813cf431fff.png", "phone_key": "MX_52" }, { "iso_code_2": "FM", "iso_code_3": "FSM", "name": "Micronesia", "cn_name": "\u5bc6\u514b\u7f57\u5c3c\u897f\u4e9a", "phone_code": "691", "flag": "https:\/\/imglib.shoplazza.com\/Micronesia.png", "phone_key": "FM_691" }, { "iso_code_2": "MD", "iso_code_3": "MDA", "name": "Moldova", "cn_name": "\u6469\u5c14\u591a\u74e6", "phone_code": "373", "flag": "https:\/\/imglib.shoplazza.com\/moldova.png", "phone_key": "MD_373" }, { "iso_code_2": "MC", "iso_code_3": "MCO", "name": "Monaco", "cn_name": "\u6469\u7eb3\u54e5", "phone_code": "377", "flag": "https:\/\/imglib.shoplazza.com\/01cdf15acf9dc7f53c97add074ec52f8.png", "phone_key": "MC_377" }, { "iso_code_2": "MN", "iso_code_3": "MNG", "name": "Mongolia", "cn_name": "\u8499\u53e4", "phone_code": "976", "flag": "https:\/\/imglib.shoplazza.com\/b19461f2c4b7ac165ac2ce9a12b4b158.png", "phone_key": "MN_976" }, { "iso_code_2": "ME", "iso_code_3": "MNE", "name": "Montenegro", "cn_name": "\u9ed1\u5c71", "phone_code": "382", "flag": "https:\/\/imglib.shoplazza.com\/26809a6041e7a58a20ee0d1bbd17af6f.png", "phone_key": "ME_382" }, { "iso_code_2": "MS", "iso_code_3": "MSR", "name": "Montserrat", "cn_name": "\u8499\u7279\u585e\u62c9\u7279", "phone_code": "1664", "flag": "https:\/\/imglib.shoplazza.com\/dd842228aafbb9d429485b56b3aa319f.png", "phone_key": "MS_1664" }, { "iso_code_2": "MA", "iso_code_3": "MAR", "name": "Morocco", "cn_name": "\u6469\u6d1b\u54e5", "phone_code": "212", "flag": "https:\/\/imglib.shoplazza.com\/adbbacd6f5121b3014946723066e2d5b.png", "phone_key": "MA_212" }, { "iso_code_2": "MZ", "iso_code_3": "MOZ", "name": "Mozambique", "cn_name": "\u83ab\u6851\u6bd4\u514b", "phone_code": "258", "flag": "https:\/\/imglib.shoplazza.com\/4d837c49975bb75bca4b16dc2db8c416.png", "phone_key": "MZ_258" }, { "iso_code_2": "MM", "iso_code_3": "MMR", "name": "Myanmar", "cn_name": "\u7f05\u7538", "phone_code": "95", "flag": "https:\/\/imglib.shoplazza.com\/e7ab1eafe4de51f3fb64fd0296c311e1.png", "phone_key": "MM_95" }, { "iso_code_2": "NA", "iso_code_3": "NAM", "name": "Namibia", "cn_name": "\u7eb3\u7c73\u6bd4\u4e9a", "phone_code": "264", "flag": "https:\/\/imglib.shoplazza.com\/aa5730e9cab82479f33fa24f3c7eabc4.png", "phone_key": "NA_264" }, { "iso_code_2": "NR", "iso_code_3": "NRU", "name": "Nauru", "cn_name": "\u7459\u9c81", "phone_code": "674", "flag": "https:\/\/imglib.shoplazza.com\/5664ae562682030d8526965d1e546a93.png", "phone_key": "NR_674" }, { "iso_code_2": "NP", "iso_code_3": "NPL", "name": "Nepal", "cn_name": "\u5c3c\u6cca\u5c14", "phone_code": "977", "flag": "https:\/\/imglib.shoplazza.com\/c03ba1373cc4b1ac1505c14b4fabaa72.png", "phone_key": "NP_977" }, { "iso_code_2": "NL", "iso_code_3": "NLD", "name": "Netherlands", "cn_name": "\u8377\u5170", "phone_code": "31", "flag": "https:\/\/imglib.shoplazza.com\/26345c43ad618fa2dae511c8e02bb2f1.png", "phone_key": "NL_31" }, { "iso_code_2": "AN", "iso_code_3": "ANT", "name": "Netherlands Antilles", "cn_name": "\u8377\u5c5e\u5b89\u5730\u5217\u65af", "phone_code": "599", "flag": "https:\/\/imglib.shoplazza.com\/Netherlands_Antilles.png", "phone_key": "AN_599" }, { "iso_code_2": "NC", "iso_code_3": "NCL", "name": "New Caledonia", "cn_name": "\u65b0\u5580\u91cc\u591a\u5c3c\u4e9a", "phone_code": "687", "flag": "https:\/\/imglib.shoplazza.com\/newcaledonia.png", "phone_key": "NC_687" }, { "iso_code_2": "NZ", "iso_code_3": "NZL", "name": "New Zealand", "cn_name": "\u65b0\u897f\u5170", "phone_code": "64", "flag": "https:\/\/imglib.shoplazza.com\/ddb224ea9a3248e60011d08dd663ef33.png", "phone_key": "NZ_64" }, { "iso_code_2": "NI", "iso_code_3": "NIC", "name": "Nicaragua", "cn_name": "\u5c3c\u52a0\u62c9\u74dc", "phone_code": "505", "flag": "https:\/\/imglib.shoplazza.com\/445d88485af966311016cb0f74f0ee09.png", "phone_key": "NI_505" }, { "iso_code_2": "NE", "iso_code_3": "NER", "name": "Niger", "cn_name": "\u5c3c\u65e5\u5c14", "phone_code": "227", "flag": "https:\/\/imglib.shoplazza.com\/2445b471cc3eec12f30d9dc2ea49ae0f.png", "phone_key": "NE_227" }, { "iso_code_2": "NG", "iso_code_3": "NGA", "name": "Nigeria", "cn_name": "\u5c3c\u65e5\u5229\u4e9a", "phone_code": "234", "flag": "https:\/\/imglib.shoplazza.com\/b8d27409a2c5c8f81924ca6f125f5b2c.png", "phone_key": "NG_234" }, { "iso_code_2": "NU", "iso_code_3": "NIU", "name": "Niue", "cn_name": "\u7ebd\u57c3", "phone_code": "683", "flag": "https:\/\/imglib.shoplazza.com\/9333bd7add776846e364646e72003cc1.png", "phone_key": "NU_683" }, { "iso_code_2": "NF", "iso_code_3": "NFK", "name": "Norfolk Island", "cn_name": "\u8bfa\u798f\u514b", "phone_code": "6723", "flag": "https:\/\/imglib.shoplazza.com\/Norfolk.png", "phone_key": "NF_6723" }, { "iso_code_2": "KP", "iso_code_3": "PRK", "name": "North Korea", "cn_name": "\u671d\u9c9c", "phone_code": "850", "flag": "https:\/\/imglib.shoplazza.com\/0e4e596ca6663d2e1822f285b35fc2d7.png", "phone_key": "KP_850" }, { "iso_code_2": "MP", "iso_code_3": "MNP", "name": "Northern Mariana Islands", "cn_name": "\u5317\u9a6c\u91cc\u4e9a\u7eb3\u7fa4\u5c9b", "phone_code": "1670", "flag": "https:\/\/imglib.shoplazza.com\/Northern_Mariana.png", "phone_key": "MP_1670" }, { "iso_code_2": "NO", "iso_code_3": "NOR", "name": "Norway", "cn_name": "\u632a\u5a01", "phone_code": "47", "flag": "https:\/\/imglib.shoplazza.com\/d710c0af15fce45ff5e82c53cabf0515.png", "phone_key": "NO_47" }, { "iso_code_2": "OM", "iso_code_3": "OMN", "name": "Oman", "cn_name": "\u963f\u66fc", "phone_code": "968", "flag": "https:\/\/imglib.shoplazza.com\/6104d104d23963b0a59895cbc97a1d8d.png", "phone_key": "OM_968" }, { "iso_code_2": "PK", "iso_code_3": "PAK", "name": "Pakistan", "cn_name": "\u5df4\u57fa\u65af\u5766", "phone_code": "92", "flag": "https:\/\/imglib.shoplazza.com\/7a37c2b2d3ced1c736d1e399c5162594.png", "phone_key": "PK_92" }, { "iso_code_2": "PW", "iso_code_3": "PLW", "name": "Palau", "cn_name": "\u5e15\u52b3\u7fa4\u5c9b", "phone_code": "680", "flag": "https:\/\/imglib.shoplazza.com\/751a751987976476dee73e97cf3a15e6.png", "phone_key": "PW_680" }, { "iso_code_2": "PS", "iso_code_3": "PSE", "name": "Palestinian Authority", "cn_name": "\u5df4\u52d2\u65af\u5766", "phone_code": "970", "flag": "https:\/\/imglib.shoplazza.com\/da4fd5f41335c781813e2a65b91d684a.png", "phone_key": "PS_970" }, { "iso_code_2": "PA", "iso_code_3": "PAN", "name": "Panama", "cn_name": "\u5df4\u62ff\u9a6c", "phone_code": "507", "flag": "https:\/\/imglib.shoplazza.com\/3609e906aefe3bb0909555aa235a5081.png", "phone_key": "PA_507" }, { "iso_code_2": "PG", "iso_code_3": "PNG", "name": "Papua New Guinea", "cn_name": "\u5df4\u5e03\u4e9a\u65b0\u51e0\u5185\u4e9a", "phone_code": "675", "flag": "https:\/\/imglib.shoplazza.com\/46043e38aa7c812c7a92ea1a42317d66.png", "phone_key": "PG_675" }, { "iso_code_2": "PY", "iso_code_3": "PRY", "name": "Paraguay", "cn_name": "\u5df4\u62c9\u572d", "phone_code": "595", "flag": "https:\/\/imglib.shoplazza.com\/c53f1b508369a1b1cec048e03b157415.png", "phone_key": "PY_595" }, { "iso_code_2": "PE", "iso_code_3": "PER", "name": "Peru", "cn_name": "\u79d8\u9c81", "phone_code": "51", "flag": "https:\/\/imglib.shoplazza.com\/96cf69113fcf0f67a103a2747110f8b3.png", "phone_key": "PE_51" }, { "iso_code_2": "PH", "iso_code_3": "PHL", "name": "Philippines", "cn_name": "\u83f2\u5f8b\u5bbe", "phone_code": "63", "flag": "https:\/\/imglib.shoplazza.com\/56ac9be6a7e0eaa7169f887df5fac073.png", "phone_key": "PH_63" }, { "iso_code_2": "PN", "iso_code_3": "PCN", "name": "Pitcairn Islands", "cn_name": "\u76ae\u7279\u51ef\u6069", "phone_code": "64", "flag": "https:\/\/imglib.shoplazza.com\/f04fe316656a5022f03d5b3c594e9975.png", "phone_key": "PN_64" }, { "iso_code_2": "PL", "iso_code_3": "POL", "name": "Poland", "cn_name": "\u6ce2\u5170", "phone_code": "48", "flag": "https:\/\/imglib.shoplazza.com\/cfd9291e629876037557722530ae6148.png", "phone_key": "PL_48" }, { "iso_code_2": "PT", "iso_code_3": "PRT", "name": "Portugal", "cn_name": "\u8461\u8404\u7259", "phone_code": "351", "flag": "https:\/\/imglib.shoplazza.com\/fdb0bae30278a2ffa0b05314c4350ab8.png", "phone_key": "PT_351" }, { "iso_code_2": "PR", "iso_code_3": "PRI", "name": "Puerto Rico", "cn_name": "\u6ce2\u591a\u9ece\u5404", "phone_code": "1787", "flag": "https:\/\/imglib.shoplazza.com\/e9cbfbba9c6201cb9e2e5f9a058b734c.png", "phone_key": "PR_1787" }, { "iso_code_2": "QA", "iso_code_3": "QAT", "name": "Qatar", "cn_name": "\u5361\u5854\u5c14", "phone_code": "974", "flag": "https:\/\/imglib.shoplazza.com\/59c9392c04fe3d9ac05dafaa2dfbcf59.png", "phone_key": "QA_974" }, { "iso_code_2": "RE", "iso_code_3": "REU", "name": "Reunion", "cn_name": "\u7559\u5c3c\u65fa\u5c9b", "phone_code": "262", "flag": "https:\/\/imglib.shoplazza.com\/bbcc2ef6487c31cd1afc82c9619c1ffe.png", "phone_key": "RE_262" }, { "iso_code_2": "RO", "iso_code_3": "ROU", "name": "Romania", "cn_name": "\u7f57\u9a6c\u5c3c\u4e9a", "phone_code": "40", "flag": "https:\/\/imglib.shoplazza.com\/e7da241049d252ead9c70f0fb2ace6c8.png", "phone_key": "RO_40" }, { "iso_code_2": "RU", "iso_code_3": "RUS", "name": "Russia", "cn_name": "\u4fc4\u7f57\u65af", "phone_code": "7", "flag": "https:\/\/imglib.shoplazza.com\/5946e49cee3fb7a5e027114520f27aa3.png", "phone_key": "RU_7" }, { "iso_code_2": "RW", "iso_code_3": "RWA", "name": "Rwanda", "cn_name": "\u5362\u65fa\u8fbe", "phone_code": "250", "flag": "https:\/\/imglib.shoplazza.com\/019626455fc55971d9b75853099acc8d.png", "phone_key": "RW_250" }, { "iso_code_2": "WS", "iso_code_3": "WSM", "name": "Samoa", "cn_name": "\u8428\u6469\u4e9a", "phone_code": "685", "flag": "https:\/\/imglib.shoplazza.com\/892e665fc7b26f5847ea6ab1d02d2d9c.png", "phone_key": "WS_685" }, { "iso_code_2": "SM", "iso_code_3": "SMR", "name": "San Marino", "cn_name": "\u5723\u9a6c\u529b\u8bfa", "phone_code": "378", "flag": "https:\/\/imglib.shoplazza.com\/98285500bd0ee45ed546bca695b42d83.png", "phone_key": "SM_378" }, { "iso_code_2": "ST", "iso_code_3": "STP", "name": "Sao Tome and Principe", "cn_name": "\u5723\u591a\u7f8e\u548c\u666e\u6797\u897f\u6bd4", "phone_code": "239", "flag": "https:\/\/imglib.shoplazza.com\/saotome.png", "phone_key": "ST_239" }, { "iso_code_2": "SA", "iso_code_3": "SAU", "name": "Saudi Arabia", "cn_name": "\u6c99\u7279\u963f\u62c9\u4f2f", "phone_code": "966", "flag": "https:\/\/imglib.shoplazza.com\/a0ad3de7b6b690277dbfd7144c85c611.png", "phone_key": "SA_966" }, { "iso_code_2": "SN", "iso_code_3": "SEN", "name": "Senegal", "cn_name": "\u585e\u5185\u52a0\u5c14", "phone_code": "221", "flag": "https:\/\/imglib.shoplazza.com\/666ef13f6b78fd49ce3ff3eed015d269.png", "phone_key": "SN_221" }, { "iso_code_2": "RS", "iso_code_3": "SRB", "name": "Serbia", "cn_name": "\u585e\u5c14\u7ef4\u4e9a", "phone_code": "381", "flag": "https:\/\/imglib.shoplazza.com\/54acd706912cf0a7256607f865cc5086.png", "phone_key": "RS_381" }, { "iso_code_2": "SC", "iso_code_3": "SYC", "name": "Seychelles", "cn_name": "\u585e\u820c\u5c14", "phone_code": "248", "flag": "https:\/\/imglib.shoplazza.com\/73843c116a59c0e50a00f5366b5854e2.png", "phone_key": "SC_248" }, { "iso_code_2": "SL", "iso_code_3": "SLE", "name": "Sierra Leone", "cn_name": "\u585e\u62c9\u5229\u6602", "phone_code": "232", "flag": "https:\/\/imglib.shoplazza.com\/774a96230e0ff567aa234b1dad62a4d3.png", "phone_key": "SL_232" }, { "iso_code_2": "SG", "iso_code_3": "SGP", "name": "Singapore", "cn_name": "\u65b0\u52a0\u5761", "phone_code": "65", "flag": "https:\/\/imglib.shoplazza.com\/5f121d907c1b086f090465bee517ee0d.png", "phone_key": "SG_65" }, { "iso_code_2": "SK", "iso_code_3": "SVK", "name": "Slovakia", "cn_name": "\u65af\u6d1b\u4f10\u514b", "phone_code": "421", "flag": "https:\/\/imglib.shoplazza.com\/64dd533d5ef56d6a6a7a1d540b6b96f5.png", "phone_key": "SK_421" }, { "iso_code_2": "SI", "iso_code_3": "SVN", "name": "Slovenia", "cn_name": "\u65af\u6d1b\u6587\u5c3c\u4e9a", "phone_code": "386", "flag": "https:\/\/imglib.shoplazza.com\/7a810adc7086243a1d3b189306091edb.png", "phone_key": "SI_386" }, { "iso_code_2": "SB", "iso_code_3": "SLB", "name": "Solomon Islands", "cn_name": "\u6240\u7f57\u95e8\u7fa4\u5c9b", "phone_code": "677", "flag": "https:\/\/imglib.shoplazza.com\/fe75eb23ad8ba5dc30d7a68bc982f5da.png", "phone_key": "SB_677" }, { "iso_code_2": "SO", "iso_code_3": "SOM", "name": "Somalia", "cn_name": "\u7d22\u9a6c\u91cc", "phone_code": "252", "flag": "https:\/\/imglib.shoplazza.com\/5db01d7aa6a88f626ef35c15a9fc82b5.png", "phone_key": "SO_252" }, { "iso_code_2": "ZA", "iso_code_3": "ZAF", "name": "South Africa", "cn_name": "\u5357\u975e", "phone_code": "27", "flag": "https:\/\/imglib.shoplazza.com\/7e7c2ff8470b9f72778984fe1725353a.png", "phone_key": "ZA_27" }, { "iso_code_2": "GS", "iso_code_3": "SGS", "name": "South Georgia and South Sandwich Islands", "cn_name": "\u5357\u4e54\u6cbb\u4e9a\u548c\u5357\u6851\u5a01\u5947\u7fa4\u5c9b", "phone_code": "500", "flag": "https:\/\/imglib.shoplazza.com\/South_Georgia_Sandwich_Islands.png", "phone_key": "GS_500" }, { "iso_code_2": "ES", "iso_code_3": "ESP", "name": "Spain", "cn_name": "\u897f\u73ed\u7259", "phone_code": "34", "flag": "https:\/\/imglib.shoplazza.com\/8befebf99991a578f40f7a80c19e13bc.png", "phone_key": "ES_34" }, { "iso_code_2": "LK", "iso_code_3": "LKA", "name": "Sri Lanka", "cn_name": "\u65af\u91cc\u5170\u5361", "phone_code": "94", "flag": "https:\/\/imglib.shoplazza.com\/600f699460cdc31e9e4f3bc2fd456a30.png", "phone_key": "LK_94" }, { "iso_code_2": "MF", "iso_code_3": "MAF", "name": "St. Martin (French part)", "cn_name": "\u5bc6\u514b\u7f57\u5c3c\u897f\u4e9a", "phone_code": "691", "flag": "https:\/\/imglib.shoplazza.com\/stmartin.png", "phone_key": "MF_691" }, { "iso_code_2": "SH", "iso_code_3": "SHN", "name": "St.Helena", "cn_name": "\u5723\u8d6b\u52d2\u62ff", "phone_code": "290", "flag": "https:\/\/imglib.shoplazza.com\/cfdb4344b23560a8b2337c63d98f9e60.png", "phone_key": "SH_290" }, { "iso_code_2": "KN", "iso_code_3": "KNA", "name": "St.Kitts and Nevis", "cn_name": "\u5723\u57fa\u8328\u548c\u5c3c\u7ef4\u65af", "phone_code": "1869", "flag": "https:\/\/imglib.shoplazza.com\/8d3255297722e4e2ecfb9ca5ffef8675.png", "phone_key": "KN_1869" }, { "iso_code_2": "LC", "iso_code_3": "LCA", "name": "St.Lucia", "cn_name": "\u5723\u5362\u897f\u4e9a", "phone_code": "1758", "flag": "https:\/\/imglib.shoplazza.com\/saintlucia.png", "phone_key": "LC_1758" }, { "iso_code_2": "PM", "iso_code_3": "SPM", "name": "St.Pierre and Miquelon", "cn_name": "\u5723\u76ae\u57c3\u5c14\u548c\u7c73\u514b\u9686\u7fa4\u5c9b", "phone_code": "508", "flag": "https:\/\/imglib.shoplazza.com\/StPierre_and_Miquelon.png", "phone_key": "PM_508" }, { "iso_code_2": "VC", "iso_code_3": "VCT", "name": "St.Vincent and the Grenadines", "cn_name": "\u5723\u6587\u68ee\u7279\u548c\u683c\u6797\u7eb3\u4e01\u65af", "phone_code": "1784", "flag": "https:\/\/imglib.shoplazza.com\/StVincent_and_the_Grenadines.png", "phone_key": "VC_1784" }, { "iso_code_2": "SD", "iso_code_3": "SDN", "name": "Sudan", "cn_name": "\u82cf\u4e39", "phone_code": "249", "flag": "https:\/\/imglib.shoplazza.com\/33b3ee66b452405e256cac5c28e57c8b.png", "phone_key": "SD_249" }, { "iso_code_2": "SR", "iso_code_3": "SUR", "name": "Suriname", "cn_name": "\u82cf\u91cc\u5357", "phone_code": "597", "flag": "https:\/\/imglib.shoplazza.com\/78382f0dfd6ee5d7705c65c07edaa570.png", "phone_key": "SR_597" }, { "iso_code_2": "SJ", "iso_code_3": "SJM", "name": "Svalbard and Jan Mayen", "cn_name": "\u65af\u74e6\u5c14\u5df4\u548c\u626c\u9a6c\u5ef7", "phone_code": "4779", "flag": "https:\/\/imglib.shoplazza.com\/8218fe2c0b58e20265f6658015b9c333.png", "phone_key": "SJ_4779" }, { "iso_code_2": "SZ", "iso_code_3": "SWZ", "name": "Swaziland", "cn_name": "\u65af\u5a01\u58eb\u5170", "phone_code": "268", "flag": "https:\/\/imglib.shoplazza.com\/2b6a58f6c02c9a2d5f3d3eaa3e6f0dab.png", "phone_key": "SZ_268" }, { "iso_code_2": "SE", "iso_code_3": "SWE", "name": "Sweden", "cn_name": "\u745e\u5178", "phone_code": "46", "flag": "https:\/\/imglib.shoplazza.com\/6b1a651572e602e444a3b84bc28fdef7.png", "phone_key": "SE_46" }, { "iso_code_2": "CH", "iso_code_3": "CHE", "name": "Switzerland", "cn_name": "\u745e\u58eb", "phone_code": "41", "flag": "https:\/\/imglib.shoplazza.com\/6cda0b43ad919096e2e28cb0f1cb69e9.png", "phone_key": "CH_41" }, { "iso_code_2": "SY", "iso_code_3": "SYR", "name": "Syria", "cn_name": "\u53d9\u5229\u4e9a", "phone_code": "963", "flag": "https:\/\/imglib.shoplazza.com\/4d2b3df882af4dffc92243e83e21e919.png", "phone_key": "SY_963" }, { "iso_code_2": "TW", "iso_code_3": "TWN", "name": "Taiwan", "cn_name": "\u4e2d\u56fd\u53f0\u6e7e", "phone_code": "886", "flag": "https:\/\/imglib.shoplazza.com\/6df6539978ba8933d4015553ac82f1d4.png", "phone_key": "TW_886" }, { "iso_code_2": "TJ", "iso_code_3": "TJK", "name": "Tajikistan", "cn_name": "\u5854\u5409\u514b\u65af\u5766", "phone_code": "992", "flag": "https:\/\/imglib.shoplazza.com\/51b7561ee1e09c38d0c88c42b445a33e.png", "phone_key": "TJ_992" }, { "iso_code_2": "TZ", "iso_code_3": "TZA", "name": "Tanzania", "cn_name": "\u5766\u6851\u5c3c\u4e9a", "phone_code": "255", "flag": "https:\/\/imglib.shoplazza.com\/Tanzania.png", "phone_key": "TZ_255" }, { "iso_code_2": "TH", "iso_code_3": "THA", "name": "Thailand", "cn_name": "\u6cf0\u56fd", "phone_code": "66", "flag": "https:\/\/imglib.shoplazza.com\/a5ef7f1f56457d635e468929655cb880.png", "phone_key": "TH_66" }, { "iso_code_2": "TL", "iso_code_3": "TLS", "name": "Timor-Leste", "cn_name": "\u4e1c\u5e1d\u6c76", "phone_code": "670", "flag": "https:\/\/imglib.shoplazza.com\/64c1033c00121d663461e5dac3172bb9.png", "phone_key": "TL_670" }, { "iso_code_2": "TG", "iso_code_3": "TGO", "name": "Togo", "cn_name": "\u591a\u54e5", "phone_code": "228", "flag": "https:\/\/imglib.shoplazza.com\/e37f05c88c87cd6fd5c9c29041c33833.png", "phone_key": "TG_228" }, { "iso_code_2": "TK", "iso_code_3": "TKL", "name": "Tokelau", "cn_name": "\u6258\u514b\u52b3", "phone_code": "690", "flag": "https:\/\/imglib.shoplazza.com\/ec4407a3156e8e283d3700384c1786c4.png", "phone_key": "TK_690" }, { "iso_code_2": "TO", "iso_code_3": "TON", "name": "Tonga", "cn_name": "\u6c64\u52a0", "phone_code": "676", "flag": "https:\/\/imglib.shoplazza.com\/f3df3d1c96e3e4894bfcdf56c706d612.png", "phone_key": "TO_676" }, { "iso_code_2": "TT", "iso_code_3": "TTO", "name": "Trinidad and Tobago", "cn_name": "\u7279\u7acb\u5c3c\u8fbe\u548c\u591a\u5df4\u54e5", "phone_code": "1868", "flag": "https:\/\/imglib.shoplazza.com\/98c02f3bdbcdff16810f0e92852fd8b7.png", "phone_key": "TT_1868" }, { "iso_code_2": "TA", "iso_code_3": "TAA", "name": "Tristan da Cunha", "cn_name": "\u7279\u91cc\u65af\u5766-\u8fbe\u5e93\u5c3c\u4e9a", "phone_code": "290", "flag": "https:\/\/imglib.shoplazza.com\/Tristan_da_Cunha.png", "phone_key": "TA_290" }, { "iso_code_2": "TN", "iso_code_3": "TUN", "name": "Tunisia", "cn_name": "\u7a81\u5c3c\u65af", "phone_code": "216", "flag": "https:\/\/imglib.shoplazza.com\/6c4c85b7ad20dcf9a258c63f492600f4.png", "phone_key": "TN_216" }, { "iso_code_2": "TR", "iso_code_3": "TUR", "name": "Turkey", "cn_name": "\u571f\u8033\u5176", "phone_code": "90", "flag": "https:\/\/imglib.shoplazza.com\/f7b9ede6a635374e913832ef22c30734.png", "phone_key": "TR_90" }, { "iso_code_2": "TM", "iso_code_3": "TKM", "name": "Turkmenistan", "cn_name": "\u571f\u5e93\u66fc\u65af\u5766", "phone_code": "993", "flag": "https:\/\/imglib.shoplazza.com\/c4b3e1bdcc4371e06427d80c9905ef04.png", "phone_key": "TM_993" }, { "iso_code_2": "TC", "iso_code_3": "TCA", "name": "Turks and Caicos Islands", "cn_name": "\u7279\u514b\u65af\u548c\u51ef\u79d1\u65af\u7fa4\u5c9b", "phone_code": "1649", "flag": "https:\/\/imglib.shoplazza.com\/Turks_and_Caicos_Islands.png", "phone_key": "TC_1649" }, { "iso_code_2": "TV", "iso_code_3": "TUV", "name": "Tuvalu", "cn_name": "\u56fe\u74e6\u5362", "phone_code": "688", "flag": "https:\/\/imglib.shoplazza.com\/1a3cf12aa9d95aa94903665ff0b706ea.png", "phone_key": "TV_688" }, { "iso_code_2": "UG", "iso_code_3": "UGA", "name": "Uganda", "cn_name": "\u4e4c\u5e72\u8fbe", "phone_code": "256", "flag": "https:\/\/imglib.shoplazza.com\/afd3927f49b1664a4c491a98c8cb98ff.png", "phone_key": "UG_256" }, { "iso_code_2": "UA", "iso_code_3": "UKR", "name": "Ukraine", "cn_name": "\u4e4c\u514b\u5170", "phone_code": "380", "flag": "https:\/\/imglib.shoplazza.com\/e119451fc55f7e8e7aca7dfe2292ba9f.png", "phone_key": "UA_380" }, { "iso_code_2": "AE", "iso_code_3": "ARE", "name": "United Arab Emirates", "cn_name": "\u963f\u62c9\u4f2f\u8054\u5408\u914b\u957f\u56fd", "phone_code": "971", "flag": "https:\/\/imglib.shoplazza.com\/ead63c82d77a99b1c50230f75153b47f.png", "phone_key": "AE_971" }, { "iso_code_2": "GB", "iso_code_3": "GBR", "name": "United Kingdom", "cn_name": "\u82f1\u56fd", "phone_code": "44", "flag": "https:\/\/imglib.shoplazza.com\/2fef6bc0481349002e2df817556d9b29.png", "phone_key": "GB_44" }, { "iso_code_2": "US", "iso_code_3": "USA", "name": "United States", "cn_name": "\u7f8e\u56fd", "phone_code": "1", "flag": "https:\/\/imglib.shoplazza.com\/87153aee50ecd79b333d968b6a2f7a32.png", "phone_key": "US_1" }, { "iso_code_2": "UM", "iso_code_3": "UMI", "name": "United States Minor Outlying Islands", "cn_name": "\u7f8e\u5c5e\u5916\u5c9b", "phone_code": "1", "flag": "https:\/\/imglib.shoplazza.com\/5cf2eef8e7aa269c4f79a2bb47c7e39a.png", "phone_key": "UM_1" }, { "iso_code_2": "UY", "iso_code_3": "URY", "name": "Uruguay", "cn_name": "\u4e4c\u62c9\u572d", "phone_code": "598", "flag": "https:\/\/imglib.shoplazza.com\/d93011acce4be54500c76936bcc791f4.png", "phone_key": "UY_598" }, { "iso_code_2": "UZ", "iso_code_3": "UZB", "name": "Uzbekistan", "cn_name": "\u4e4c\u5179\u522b\u514b\u65af\u5766", "phone_code": "233", "flag": "https:\/\/imglib.shoplazza.com\/49745256d57778bb08707e2cd0f360c3.png", "phone_key": "UZ_233" }, { "iso_code_2": "VU", "iso_code_3": "VUT", "name": "Vanuatu", "cn_name": "\u74e6\u52aa\u963f\u56fe", "phone_code": "678", "flag": "https:\/\/imglib.shoplazza.com\/8951c0654816939387072d7ae4d81cb1.png", "phone_key": "VU_678" }, { "iso_code_2": "VA", "iso_code_3": "VAT", "name": "Vatican City", "cn_name": "\u68b5\u8482\u5188", "phone_code": "379", "flag": "https:\/\/imglib.shoplazza.com\/Vatican.jpg", "phone_key": "VA_379" }, { "iso_code_2": "VE", "iso_code_3": "VEN", "name": "Venezuela", "cn_name": "\u59d4\u5185\u745e\u62c9", "phone_code": "58", "flag": "https:\/\/imglib.shoplazza.com\/c6b2795d2f8baf4440c7e7f50f2c4314.png", "phone_key": "VE_58" }, { "iso_code_2": "VN", "iso_code_3": "VNM", "name": "Vietnam", "cn_name": "\u8d8a\u5357", "phone_code": "84", "flag": "https:\/\/imglib.shoplazza.com\/b578f1f146c9aa18cbfbeb7f48e5e8c5.png", "phone_key": "VN_84" }, { "iso_code_2": "VI", "iso_code_3": "VIR", "name": "Virgin Islands", "cn_name": "\u7ef4\u5c14\u4eac\u7fa4\u5c9b\uff0c\u7f8e\u5c5e", "phone_code": "1340", "flag": "https:\/\/imglib.shoplazza.com\/Virgin_Islands.png", "phone_key": "VI_1340" }, { "iso_code_2": "VG", "iso_code_3": "VGB", "name": "Virgin Islands,British", "cn_name": "\u7ef4\u5c14\u4eac\u7fa4\u5c9b\uff0c\u82f1\u5c5e", "phone_code": "1284", "flag": "https:\/\/imglib.shoplazza.com\/Virgin_Islands_British.png", "phone_key": "VG_1284" }, { "iso_code_2": "WF", "iso_code_3": "WLF", "name": "Wallis and Futuna", "cn_name": "\u74e6\u5229\u65af\u548c\u798f\u56fe\u7eb3", "phone_code": "681", "flag": "https:\/\/imglib.shoplazza.com\/bbcc2ef6487c31cd1afc82c9619c1ffe.png", "phone_key": "WF_681" }, { "iso_code_2": "EH", "iso_code_3": "ESH", "name": "Western Sahara", "cn_name": "\u897f\u6492\u54c8\u62c9", "phone_code": "210", "flag": "https:\/\/imglib.shoplazza.com\/westernsahara.png", "phone_key": "EH_210" }, { "iso_code_2": "YE", "iso_code_3": "YEM", "name": "Yemen", "cn_name": "\u4e5f\u95e8", "phone_code": "967", "flag": "https:\/\/imglib.shoplazza.com\/e36ee2a8c0354fb3484636ffe8c813ba.png", "phone_key": "YE_967" }, { "iso_code_2": "ZM", "iso_code_3": "ZMB", "name": "Zambia", "cn_name": "\u8d5e\u6bd4\u4e9a", "phone_code": "260", "flag": "https:\/\/imglib.shoplazza.com\/504995fc3ee2ee9d4ac61e780bed1c67.png", "phone_key": "ZM_260" }, { "iso_code_2": "ZW", "iso_code_3": "ZWE", "name": "Zimbabwe", "cn_name": "\u6d25\u5df4\u5e03\u97e6", "phone_code": "263", "flag": "https:\/\/imglib.shoplazza.com\/eb2d7eafed41ce90f19b6b94055291a7.png", "phone_key": "ZW_263" }] || [],
+            area_list: [],
+            city_list: [],
+            address_book: [],
+            selected_id: "",
+            shipping_lines: [],
+            discount_code_temp: "",
+            discount_code_status: true,
+            discount_code_message: "",
+            discount_code_plus: false,
+            save_address: true,
+            newsletter: false,
+            billing_province_list: [],
+            showValidationMsg: true, 
+            policies: {},
+            pendings: 0, 
+            submitBtnDisabledByAdyen: false,
+            shippingLoading: false,
+            shippingLoaded: false,
+            isCPFShow: false,
+            isFlagShow: false,
+            contactType: "only_email",
+            previousSelectedArea: {},
+            card_info: {
+                card_first_name: '',
+                card_last_name: '',
+                card_number: '',
+                card_date: '',
+                card_code: '',
+                instalments_plans: ''
+            }
+        }, config: {
+            rePhone: /^\+?[0-9().\s-]+$/,
+            reZipGb: "^[a-zA-Z]{1,2}[0-9][a-zA-Z0-9]? {0,2}[0-9][a-zA-Z]{2} {0,}$",
+            reZip: "^\\s*[1-9a-zA-Z][0-9a-zA-Z]*([-\\s]+[0-9a-zA-Z]+)*\\s*$|^\\s*0[0-9a-zA-Z]+([-\\s]+[0-9a-zA-Z]+)*\\s*$|^\\s*0[0-9a-zA-Z]*([-\\s]+[0-9a-zA-Z]+)+\\s*$"
+        }
+    };
+    window.SHOP_PARAMS = {
+        customer_id: '',
+        finance: '1',
+        finance_symbol: '$',
+        cdn_domain: '//{{full_domain}}/',
+        shop_name: '{{ $seoInfo.Title }}',
+        theme_id: '464e79bf-7f38-439f-af3f-aeac00ae0829',
+        shop_id: '256886',
+        shop_env: '0',
+        default_img: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg==',
+        template_name: 'checkout',
+        template_type: '14',
+        form_lang: {
+            invalid_characters: "{{ get_macro_value('invalid_characters') }}"
+        },
+        lang: {
+            form: {
+                "enter_name": "Please enter your name", 
+                "enter_first_name": "Please enter your first name", 
+                "enter_last_name": "Please enter your last name", 
+                "max_name": "name too long", 
+                "enter_address": "{{ get_macro_value('invalid_label_address') }}", 
+                "enter_address1": "{{ get_macro_value('invalid_label_address2') }}", 
+                "select_province": "{{ get_macro_value('invalid_label_state') }}", 
+                "enter_email": "{{ get_macro_value('enter_your_email') }}", 
+                "valid_email": "Please enter a valid email",
+                "enter_phone": "{{ get_macro_value('invalid_label_phone') }}",
+                "valid_phone": "{{ get_macro_value('valid_value') }}", 
+                "enter_company": "Please enter your company", 
+                "enter_zip": "{{ get_macro_value('invalid_label_zip') }}", 
+                "valid_note": "note too long", 
+                "enter_phone_code": "Please select your phone code", 
+                "enter_area": "Please enter your area", 
+                "enter_card_number": "Please enter a card number", 
+                "card_length": "Your card number length must between 6-20", 
+                "valid_card_number": "Please enter a valid card number", 
+                "enter_card_email": "Please enter a card email", 
+                "enter_card_code": "Please enter your card code", 
+                "card_code_length": "Please enter a valid card code", 
+                "valid_card_code": "Please enter a valid card code", 
+                "enter_card_date": "Please enter card date", 
+                "enter_card_phone": "{{ get_macro_value('invalid_label_phone') }}", 
+                "valid_card_phone": "Please enter a valid phone number", 
+                "invalid_characters": "{{ get_macro_value('invalid_characters') }}", 
+                "valid_date": "Please enter valid date", 
+                "enter_city": "{{ get_macro_value('invalid_label_city') }}", 
+                "enter_apartment": "Please enter your apartment", 
+                "enter_postal_code": "{{ get_macro_value('valid_postal_code') }}", 
+                "optional": "optional", 
+                "shipping_more": "More", 
+                "shipping_collapse": "Collapse", 
+                "is_too_long": "{{ get_macro_value('too_long') }}", 
+                "invalid_card_expiry": "Card Expiry is not valid", 
+                "invalid_cvc": "CVC is not valid", 
+                "email_tip": "For sending the order information", 
+                "phone_tip": "{{ get_macro_value('phone_tip') }}", 
+                "house_number_required": "Add a house number if you have one", 
+                "card_number_incomplete": "Your credit card number is incomplete", 
+                "cpf_tip": "CPF is the Brazilian tax number, used by Brazilian customs to check imported package information", 
+                "enter_cpf": "Please enter your CPF", 
+                "valid_string_cpf": "Please enter a valid string", 
+                "valid_number_cpf": "Please enter a valid number", 
+                "cpf_is_too_long": "CPF is too long (maximum is 255 characters)", 
+                "enter_email_or_phone": "Please enter your email or phone", 
+                "valid_email_or_phone": "Please enter a valid email or phone", 
+                "enter_correct_postal_code": "Enter a valid Postcode for [[area]]", 
+                "select_country": "Please select your Country Region"
+            },
+            payment_method: { 
+                "order_summary": "Order summary", 
+                "color": "Color", 
+                "subtotal": "Subtotal:", 
+                "discount": "Discount:", 
+                "discount_code": "Coupon code:", 
+                "shipping": "Shipping:", 
+                "free": "FREE", "calculate_later": 
+                "Calculate later", 
+                "tax": "Tax:", 
+                "total": "Total:", 
+                "payment": "Payment", 
+                "change": "Change", 
+                "ship_to": "Ship to", 
+                "delivery_virtual_product": 
+                "Delivery for virtual product", 
+                "payment_not_available": "Payment method is not available", 
+                "shipping_method": "Method", 
+                "payment_method": "Payment method", 
+                "paypal": "PayPal", 
+                "credit_card": "Credit Card", 
+                "submit_payment": "Submit Payment", 
+                "credit_or_debit": "Credit or debit card", 
+                "cash_on_delivery": "Cash on delivery", 
+                "billing_address": "Billing Address", 
+                "same_as_shipping_address": "Same as shipping address", 
+                "new_billing_address": "New billing address", 
+                "first_name": "First Name", 
+                "last_name": "Last Name", 
+                "address": "Address", 
+                "apartment": "Apartment,suite,etc.", 
+                "city": "City", 
+                "country": "CountryRegion", 
+                "confirm": "CONFIRM", 
+                "whether_pay_successfully": 
+                "Whether to pay successfully", 
+                "province": "Province", "yes": "yes", "no": "no", "postal_code": "Postal Code", 
+                "return": "{{ get_macro_value('return_label') }}", 
+                "pay_again": "PAY AGAIN", 
+                "complete_order": "Complete Order", 
+                "payment_method_tip": "All transactions are secure and encrypted.", 
+                "billing_address_tip": "Select the address that matches your card or payment method.", 
+                "sku": "SKU:", "style": "Style:", "paypal_tip": "Support payment by credit or debit card", 
+                "ebanx": { 
+                    "colombia_bank_tip": "You will be directed to the page of the online bank that you select.", 
+                    "colombia_bank": "Bank", "colombia_bank_holder": "Select your bank", 
+                    "colombia_bank_alarm": "Please select a bank as the payment method" 
+                }, 
+                "debit_card": "Debit card", 
+                "installment_plan": "Installment plan", 
+                "installment_total": "Total" 
+            },
+            credit_card: { 
+                "select_credit_and_debit_card": "Select Credit and Debit Card", 
+                "cardholder_name": "Cardholder Name", "cardholder_email": "Cardholder Email", 
+                "phone": "Phone", "credit_post": "Postal Code", "card_number": "Card Number", 
+                "enter_card_number": "Please enter card number", "expire_date": "Expiration Date", 
+                "security_code": "Security Code", "select_expiration_date": "Please select expiration date", 
+                "enter_security_code": "Please enter security code", 
+                "cardholder_first_name": "Cardholder First Name", "cardholder_last_name": "Cardholder Last Name" 
+            },
+            shipping: {
+                enter_address: "Please enter address first"
+            },
+            apartment: ""
+        }
+    };
+    SHOP_PARAMS.i18n = { checkout: { payment_method: SHOP_PARAMS.lang.payment_method } };
+
+    window.PARAMETER = {
+            payment_settings: {"paypal_express_enabled":true},
+            currency_code: window.currency.Value,
+            currency_symbol: "$",
+            currency_symbol_pos: "center",
+            money_format: "amount",
+            slug: "{{ $seoInfo.Title }}",
+            region: "en",
+            store_plan: "base",
+            store_trial: true,
+            password_enabled: false,
+            namespace: "production"
+        }
+</script>
+</html>

@@ -1,0 +1,46 @@
+<!-- START 文字 -->
+<div
+    id="section-{{datas.id}}"
+    class="page-section page—text"
+    data-section-id="{{datas.id}}"
+    data-section-type="text"
+    data-section-style=""
+>
+    <div class="text_section">
+        <div class="text_container tw-flex tw-flex-col tw-items-center tw-mx-auto tw-text-center">
+            {{ if data.content.sub_title != '' }}
+            <h4
+                class="text_sub_title tw-m-0 tw-leading-none type-heading-font-family {{if data.sub_title.sub_title_uppercase_on }} tw-uppercase{{/if}}">
+                {{ data.content.sub_title}}
+            </h4>
+            {{/if}}
+            {{ if data.content.title != '' }}
+            <h2 class="text_title tw-m-0 tw-mt-3 type-heading-font-family {{if data.title.title_uppercase_on }} tw-uppercase{{/if}}">
+                {{data.content.title}}
+            </h2>
+            {{/if}}
+            {{ if data.content.description != '' }}
+            <div class="text_description tw-m-0 tw-mt-3 lg:tw-mt-5 type-text-font-family">
+                {{@data.content.description}}
+            </div>
+            {{/if}}
+            {{ if data.content.sub_description != '' }}
+            <div class="text_sub_description tw-m-0 tw-mt-4 type-text-font-family">
+                {{@data.content.sub_description}}
+            </div>
+            {{/if}}
+        </div>
+    </div>
+    <script>
+        window.textSetting = {
+            id: '{{datas.id}}',
+            layout: JSON.parse(decodeURIComponent('{{@ data.layout | to_json | url_encode }}')),
+            color: JSON.parse(decodeURIComponent('{{@ data.color | to_json | url_encode }}')),
+            title: JSON.parse(decodeURIComponent('{{@ data.title | to_json | url_encode }}')),
+            sub_title: JSON.parse(decodeURIComponent('{{@ data.sub_title | to_json | url_encode }}')),
+            description: JSON.parse(decodeURIComponent('{{@ data.description | to_json | url_encode }}')),
+            sub_description: JSON.parse(decodeURIComponent('{{@ data.sub_description | to_json | url_encode }}')),
+        };
+    </script>
+</div>
+<!-- END 文字 -->

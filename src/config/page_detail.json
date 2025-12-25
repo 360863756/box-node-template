@@ -1,0 +1,33 @@
+{
+    "type": "object",
+    "properties": {
+        "content_settings": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "default": "Title",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "content": {
+                    "type": "string",
+                    "default": "<p>Welcome</p>",
+                    "ui": {
+                        "label": "编辑内容",
+                        "widget": "widget-textarea-btn"
+                    }
+                }
+            },
+            "ui": {
+                "label": "设置",
+                "showLegend": false
+            }
+        }
+    }
+}

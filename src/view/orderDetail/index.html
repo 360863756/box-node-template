@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {{set $order = order }}
+    {{set $seoInfo = seoInfo }}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+    <div id="shoplaza-section-header" class="shoplaza-section" data-section-id="header" data-section-type="header" data-section-style="">
+                    <div id="shoplaza-section-1539137345643" class="shoplaza-section" data-section-id="1539137345643" data-section-type="order_detail" data-section-style="">
+                        <div style="width: 100%; overflow:auto">
+                            <div id="order-detail-page">
+                                <div class="order-detail detail-div">
+                                    <div class="order-detail__breadcrumbs">
+                                        <a href="/" data-track="link-to-order-list">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                            <span class="order-detail__breadcrumbs_parent d-none d-md-inline">{{ get_macro_value("store_label") }}</span>
+                                        </a>
+                                        <span class="detail__breadcrumbs_current d-sm-inline-block d-md-none">{{ get_macro_value("order_details_label") }}</span>
+                                    </div>
+                                    <div class="order-detail__item main-info-container placed d-sm-blcok d-md-flex">
+                                        <div class="main-info-container__item col-sm-12 col-md-4 status-container">
+                                            <div class="main-info-container__item__title order-status placed d-flex align-items-center">
+                                                {{if $order.State ==="usercanceled" }}
+                                                    {{ get_macro_value("account_order_paid_cancelled") }}
+                                                {{else if $order.State==="paid_cancelled"}}
+                                                    {{ get_macro_value("account_order_paid_cancelled") }}
+                                                {{else if $order.State === "refundException"}}
+                                                    {{ get_macro_value("account_order_cancellingRefund") }}
+                                                {{else}}
+                                                    {{ get_macro_value("account_order_"+$order.State) }}
+                                                {{/if}}
+                                            </div>
+                                            <div class="order-info">
+                                                <div class="order-info__item d-flex align-items-center" style="margin-bottom: 5px;">
+                                                    <div class="order-info__item__title">{{ get_macro_value("OrderID") }}</div>
+                                                    <div class="order-info__item_value">{{$order.OrderID}}</div>
+                                                </div>
+                                                <div class="order-info__item d-flex align-items-center" style="margin-bottom: 5px;">
+                                                    <div class="order-info__item__title">{{ get_macro_value("OrderTime") }}</div>
+                                                    <div class="order-info__item_value order-info__item_value-time"></div>
+                                                </div>
+                                                <div class="order-info__item d-flex align-items-center" style="margin-bottom: 5px;">
+                                                    <div class="order-info__item__title">{{ get_macro_value("account_order_status") }}:</div>
+                                                    <div class="order-info__item_value ship-status waiting-tag">
+                                                        {{if $order.State === "usercanceled"}}
+                                                            {{ get_macro_value("account_order_paid_cancelled") }}
+                                                        {{else if $order.State === "paid_cancelled"}}
+                                                            {{ get_macro_value("account_order_paid_cancelled") }}
+                                                        {{else if $order.State === "refundException"}}
+                                                            {{ get_macro_value("account_order_cancellingRefund") }}
+                                                        {{else}}
+                                                            {{ get_macro_value ("account_order_"+$order.State) }}
+                                                        {{/if}}
+                                                    </div>
+                                                </div>
+                                                <div class="order-info__item d-flex align-items-center" style="margin-bottom: 5px;">
+                                                    <div class="order-info__item__title">{{ get_macro_value("payment_status") }}:</div>
+                                                    {{ if $order.Payed }}
+                                                    <div class="order-info__item_value pay-status paid-tag">{{ get_macro_value("paid_text") }}</div>
+                                                    {{else}}
+                                                    <div class="order-info__item_value pay-status waiting-tag">{{ get_macro_value("awaiting_payment") }}</div>
+                                                    {{/if}}
+                                                </div>
+                                                <div class="order-info__item d-flex align-items-center" style="margin-bottom: 5px;">
+                                                    <div class="order-info__item__title">{{ get_macro_value("account_tracking") }}:</div>
+                                                    {{if $order.State==="shipped"}}
+                                                        <div class="order-info__item_value pay-status paid-tag">
+                                                            <a href="{{$order.TrackingURL}}" style="color: #FFFFFF;">{{ get_macro_value("click_to_tracking") }}</a>
+                                                        </div>
+                                                    {{else}}
+                                                        {{if $order.State==="usercanceled"}}
+                                                            <div class="order-info__item_value pay-status waiting-tag">{{ get_macro_value("account_order_paid_cancelled") }}</div>
+                                                        {{else if $order.State === "paid_cancelled"}}
+                                                            <div class="order-info__item_value pay-status waiting-tag">{{ get_macro_value("account_order_paid_cancelled") }}</div>
+                                                        {{else if $order.State==="refundException"}}
+                                                            <div class="order-info__item_value pay-status waiting-tag">{{ get_macro_value("account_order_cancellingRefund") }}</div>
+                                                        {{else}}
+                                                            <div class="order-info__item_value pay-status waiting-tag">{{ get_macro_value("account_order_"+$order.State) }}</div>
+                                                        {{/if}}
+                                                    {{/if}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="main-info-container__item col-sm-12 col-md-4 tips-container">
+                                            {{ if $order.Payed }}
+                                                <div class="tips-container__title d-flex flex-column align-items-center">
+                                                    {{if $order.State==="usercanceled"}}
+                                                        {{ get_macro_value("account_order_paid_cancelled") }}
+                                                    {{else if $order.State==="paid_cancelled"}}
+                                                        {{ get_macro_value("account_order_paid_cancelled") }}
+                                                    {{else if $order.State==="refundException" }}
+                                                        <h3>{{ get_macro_value("account_order_cancellingRefund") }}<h3>
+                                                    {{else}}
+                                                        {{ if $order.WrapCanBeModifiedOrder }}
+                                                            {{if $order.State === "refundException"}}
+                                                                <h3>{{@ get_macro_value("account_order_cancellingRefund") }}<h3>
+                                                            {{else}}
+                                                                {{ get_macro_value("asap_label") }}
+                                                                <div class="action-btn btn btn-danger cancel_order" data-id="{{ $order.ID }}" data-type="cancel_order" style="margin-top: 0.8rem;">{{ get_macro_value("all_cancel") }}</div>
+                                                            {{/if}}
+                                                        {{ else }}
+                                                            <img src="/publicshare/resource/90/f20083c2-eb12-488f-8c5c-514fd814bf54.PNG" style="margin-bottom: 20px;">
+                                                            <p class="shipped_msg">{{ get_macro_value("been_shipped") }}</p>
+                                                            {{if $order.RefundRequest}}
+                                                                <div style="width: 100%;height: 1px;background: #CCCCCC;margin: 20px 0;"></div>
+                                                                <p class="ref-msg" style="font-size: 16px;color:#333333;"></p>
+                                                                <button class="view-refund">{{@ get_macro_value("refund_details") }}</button>
+                                                            {{else}}
+                                                                <button class="return_refund">{{@ get_macro_value("return_refund") }}</button>
+                                                            {{/if}}
+                                                        {{/if}}
+                                                    {{/if}}
+                                                </div>
+                                            {{else}}
+                                                <div class="tips-container__title d-flex flex-column align-items-center">
+                                                    {{ get_macro_value("awaiting_your_payment") }}
+                                                    <div class="action-btn btn btn-primary pay_now" data-type="pay_now">{{ get_macro_value("checkout_pay_now") }}</div>
+                                                </div>
+                                            {{/if}}
+                                            {{ if $order.WrapCanBeModifiedOrder }}
+                                            <div class="tips-container__message">{{ get_macro_value("no_message_text") }}</div>
+                                            {{/if}}
+                                        </div>
+                                        {{set $valueAddress = $order.ShippingAddress}}
+                                        <div class="main-info-container__item col-sm-12 col-md-4 contact-container container-fluid">
+                                            <div class="contact-container__item d-flex align-items-start">
+                                                <div class="contact-container__title">{{ get_macro_value("contact") }}:</div>
+                                                <div class="contact-container__info">{{ $valueAddress.FirstName }}&nbsp;&nbsp;{{ $valueAddress.LastName }}</div>
+                                            </div>
+                                            <div class="contact-container__item d-flex align-items-start">
+                                                <div class="contact-container__title">{{ get_macro_value("checkout_diff_address") }}:</div>
+                                                <div class="contact-container__info">
+                                                    <div class="two_line_text_truncate"></div>
+                                                    <div class="two_line_text_truncate">{{if $valueAddress.Address2}}{{ $valueAddress.Address2 }}, {{/if}}{{ $valueAddress.Address1 }}&nbsp;&nbsp;{{ $valueAddress.City }}</div>
+                                                    <div class="two_line_text_truncate">{{ $valueAddress.FullState }}&nbsp;&nbsp;{{ $valueAddress.FullCountry }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="contact-container__item d-flex align-items-start">
+                                                <div class="contact-container__title">{{ get_macro_value("order_zip_code") }}:</div>
+                                                <div class="contact-container__info">{{ $valueAddress.PostCode }}</div>
+                                            </div>
+                                            <div class="contact-container__item d-flex align-items-start">
+                                                <div class="contact-container__title">{{ get_macro_value("contact_info") }}:</div>
+                                                <div class="contact-container__info">
+                                                    <div>{{ $valueAddress.Phone }}</div>
+                                                    <div class="line_one_ellipsis">{{ $order.Email }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="order-detail__item  products-container">
+                                        <div class="order-detail__header">
+                                            <div class="order-detail__title">{{ get_macro_value("order_details_label") }}</div>
+                                            <div class="order-price-container d-flex">
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("total_amount") }}</div>
+                                                    <div class="order-price-container__value"><span></span><span class="money">{{ format_price($order.PaymentTotal, currencyRate) }}</span></div>
+                                                </div>
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("product_amount") }}</div>
+                                                    <div class="order-price-container__value"><span></span><span class="money">{{ format_price($order.PaymentAmount, currencyRate) }}</span></div>
+                                                </div>
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("account_dis") }}</div>
+                                                    <div class="order-price-container__value"><span>- </span><span class="money">{{ format_price($order.DiscountValue, currencyRate) }}</span></div>
+                                                </div>
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("cart_couponSavings") }}</div>
+                                                    <div class="order-price-container__value"><span>- </span><span class="money">{{ format_price($order.CouponDiscountValue, currencyRate) }}</span></div>
+                                                </div>
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("checkout_shipping") }}</div>
+                                                    <div class="order-price-container__value"><span></span><span class="money">{{ format_price($order.RealDeliveryFee, currencyRate) }}</span></div>
+                                                </div>
+                                                <div class="order-price-container__item d-flex d-md-block">
+                                                    <div class="order-price-container__title">{{ get_macro_value("tax") }}</div>
+                                                    <div class="order-price-container__value"><span></span><span class="money">{{ format_price($order.Tax, currencyRate) }}</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="order-detail__content">
+                                            <div class="products-row products-th align-items-center justify-content-between d-none d-md-flex">
+                                                <div class="products-col d-flex align-items-center product-detail">{{ get_macro_value("product_details") }}</div>
+                                                <div class="products-col d-flex align-items-center d-none d-md-block shipment-status-col">{{ get_macro_value("shipping_status") }}</div>
+                                                <div class="products-col d-flex align-items-center d-none d-md-block price">{{ get_macro_value("price") }}</div>
+                                                <div class="products-col d-flex align-items-center d-none d-md-block quantity">{{ get_macro_value("quantity") }}</div>
+                                                <div class="products-col d-flex align-items-center d-none d-md-block total">{{ get_macro_value("checkout_total") }}</div>
+                                            </div>
+                                            <div class="products-tbody">
+                                                {{each $order.OrderItems}}
+                                                <div class="products-row products-tr d-flex align-items-center justify-content-between">
+                                                    <div class="products-col d-flex align-items-center justify-content-between product-detail">
+                                                        <div class="product-detail-container d-flex">
+                                                            <a href="{{$value.Url}}" class="img-container p-id-url-{{$value.ID}}" data-track="link-to-product">
+                                                                <img src='{{$value.Image}}'>
+                                                            </a>
+                                                            <div class="product-info-container">
+                                                                <a href="{{$value.Url}}" class="product-name two_line_text_truncate" data-track="link-to-product">{{$value.PName}}</a>
+                                                                <div class="product-style">
+                                                                    <span style="color: #212121;">{{ get_macro_value("style_label") }}:</span>
+                                                                    <span>{{$value.Variations}}/</span>
+                                                                </div>
+                                                                <div class="product-sku">
+                                                                    <span style="color: #212121;">SKU:</span>
+                                                                    <div>{{$value.Sku}}</div>
+                                                                </div>
+                                                                {{if $order.TrackingURL}}
+                                                                    <div class="product-shipment d-block d-sm-block d-md-none ship-status waiting-tag text-truncate" style="max-width: 6rem;">
+                                                                        <a href="{{$order.TrackingURL}}" style="line-height: 0.9rem;color: #FFFFFF;">
+                                                                            {{if $order.State==="shipped"}}
+                                                                                {{$order.State}}
+                                                                            {{else}}
+                                                                                {{if $order.State==="usercanceled" }}
+                                                                                    {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                                {{else if $order.State==="paid_cancelled"}}
+                                                                                    {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                                {{else if $order.State==="refundException"}}
+                                                                                    {{ get_macro_value("account_order_cancellingRefund") }}
+                                                                                {{else}}
+                                                                                    const 
+                                                                                    {{ get_macro_value("account_order_"+$order.State) }}
+                                                                                {{/if}}
+                                                                            {{/if}}
+                                                                        </a>
+                                                                    </div>
+                                                                {{else}}
+                                                                    <div class="product-shipment d-block d-sm-block d-md-none ship-status waiting-tag text-truncate" style="max-width: 6rem;">{{ get_macro_value("account_tracking_empty") }}</div>
+                                                                {{/if}}
+                                                            </div>
+                                                        </div>
+                                                        <div class="brief-info-container d-sm-block d-md-none">
+                                                            <div class="price money">{{ format_price($value.Price, currencyRate) }}</div>
+                                                            <div class="quantity">x {{$value.Quantity}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="products-col align-items-center d-none d-md-flex shipment-status-col">
+                                                        {{if $order.TrackingURL}}
+                                                            <div class="product-shipment ship-status waiting-tag text-truncate test">
+                                                                <a href="{{$order.TrackingURL}}" style="color: #FFFFFF;">
+                                                                    {{if $order.State==="shipped"}}
+                                                                        {{$order.State}}
+                                                                    {{else}}
+                                                                        {{if $order.State==="usercanceled" }}
+                                                                            {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                        {{else if $order.State==="paid_cancelled"}}
+                                                                            {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                        {{else if $order.State==="refundException"}}
+                                                                            {{ get_macro_value("account_order_cancellingRefund") }}
+                                                                        {{else}}
+                                                                            {{ get_macro_value ("account_order_"+$order.State) }}
+                                                                        {{/if}}
+                                                                    {{/if}}
+                                                                </a>
+                                                            </div>
+                                                        {{else}}
+                                                            <div class='product-shipment ship-status {{if $order.State==="shipped"}}waiting-tag{{else}}initialled-tag{{/if}} text-truncate test'>
+                                                                {{if $order.State==="shipped"}}
+                                                                    {{$order.State}}
+                                                                {{else}}
+                                                                    {{if $order.State==="usercanceled" }}
+                                                                        {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                    {{else if $order.State==="paid_cancelled"}}
+                                                                        {{ get_macro_value("account_order_paid_cancelled") }}
+                                                                    {{else if $order.State==="refundException"}}
+                                                                        {{ get_macro_value("account_order_cancellingRefund") }}
+                                                                    {{else}}
+                                                                        {{ get_macro_value ("account_order_"+$order.State) }}
+                                                                    {{/if}}
+                                                                {{/if}}
+                                                            </div>
+                                                        {{/if}}
+                                                    </div>
+                                                    <div class="products-col align-items-center d-none d-md-flex price money">
+                                                        {{ format_price($value.Price, currencyRate) }}
+                                                    </div>
+                                                    <div class="products-col align-items-center d-none d-md-flex quantity">
+                                                        x {{$value.Quantity}}
+                                                    </div>
+                                                    <div class="products-col align-items-center d-none d-md-flex total money total-money-{{$value.ID}}">
+                                                    </div>
+                                                </div>
+                                                {{/each}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-detail type-div" style="display: none;">
+                                    <div class="order-detail__breadcrumbs return-orders">
+                                        <a href="javascript:;" class="link-to-order-list">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                            <span class="order-detail__breadcrumbs_parent d-none d-md-inline">{{ get_macro_value("back_to_order") }}</span>
+                                        </a>
+                                    </div>
+                                    <h3 class="type-title">
+                                        <span class="return-btn back-order">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                        </span>
+                                        {{ get_macro_value("return_refund") }}
+                                    </h3>
+                                    <p class="type-msg">{{@ get_macro_value("return_refund_msg") }} {{ get_macro_value("all_email_address") }}</p>
+                                    <div class="f-div">
+                                        <h5>{{ get_macro_value("return_refund_select") }}</h5>
+                                        <div class="type-item">
+                                            <div class="type-item-left">
+                                                <label for="no_return">{{ get_macro_value("no_return") }}</label>
+                                                <span style="color: #999999;cursor: pointer;">{{ get_macro_value("no_return_msg") }}</span>
+                                            </div>
+                                            <input type="radio" id="no_return" name="return_type" value="0">
+                                        </div>
+                                        <div class="type-item">
+                                            <div class="type-item-left">
+                                                <label for="return_refund">{{ get_macro_value("return_refund") }}</label>
+                                                <span style="color: #999999;cursor: pointer;">{{ get_macro_value("select_return_refund") }}</span>
+                                            </div>
+                                            <input type="radio" id="return_refund" name="return_type" value="1">
+                                        </div>
+                                    </div>
+                                    <div class="reason-div" style="display: none;">
+                                        <h5>{{ get_macro_value("reason_label") }}</h5>
+                                        <div class="select">
+                                            <select name="reason" id="type-select">
+                                                <option value="0">{{ get_macro_value("reason_item_1") }}</option>
+                                                <option value="1">{{ get_macro_value("reason_item_2") }}</option>
+                                                <option value="2">{{ get_macro_value("reason_item_3") }}</option>
+                                                <option value="3">{{ get_macro_value("reason_item_4") }}</option>
+                                                <option value="4">{{ get_macro_value("reason_item_5") }}</option>
+                                            </select>
+                                        </div>
+                                        <h5 class="optional-text">{{ get_macro_value("refund_describe") }}</h5>
+                                        <textarea id="reason-are" name="content" rows="7" maxlength="2000"></textarea>
+                                        <h5 class="optional-text">{{ get_macro_value("refund_images") }}</h5>
+                                        <form id="file-form" class="tw-reviews-flex tw-reviews-flex-wrap" action="/api/file/upload" method="post" enctype="multipart/form-data">
+                                            <div class="tw-reviews-relative tw-reviews-w-30 tw-reviews-h-30 tw-reviews-mr-2.5 tw-reviews-inline-flex tw-reviews-items-center tw-reviews-justify-center tw-reviews-cursor-pointer write_images image-select-div">
+                                                <label class="tw-reviews-w-full tw-reviews-h-full tw-reviews-inline-flex tw-reviews-items-center tw-reviews-justify-center tw-reviews-cursor-pointer write_upload">
+                                                    <svg t="1648447902385" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="728" width="48" height="48"><path d="M716.78 609.59L604.8 525.61c-16.97-12.72-40.62-12.72-57.59 0l-98.58 73.92L317.2 494.39c-16.48-13.19-39.28-14.19-56.81-2.39L128 581.02V224h704v352c0 17.67 14.33 32 32 32s32-14.33 32-32V221.31c0-33.81-27.5-61.31-61.31-61.31H125.31C91.5 160 64 187.5 64 221.31v581.38C64 836.5 91.5 864 125.31 864H608c17.67 0 32-14.33 32-32s-14.33-32-32-32H128V658.16l158.36-106.48 161.02 128.8L576 584l102.38 76.78c14.19 10.67 34.23 7.73 44.8-6.39 10.6-14.14 7.74-34.2-6.4-44.8z" p-id="729" fill="#999999"></path><path d="M576 384c0 52.94 43.06 96 96 96s96-43.06 96-96-43.06-96-96-96-96 43.06-96 96z m128 0c0 17.64-14.36 32-32 32s-32-14.36-32-32 14.36-32 32-32 32 14.36 32 32zM928 768h-64v-64c0-17.67-14.33-32-32-32s-32 14.33-32 32v64h-64c-17.67 0-32 14.33-32 32s14.33 32 32 32h64v64c0 17.67 14.33 32 32 32s32-14.33 32-32v-64h64c17.67 0 32-14.33 32-32s-14.33-32-32-32z" p-id="730" fill="#999999"></path></svg>
+                                                    <input name="photo[]" type="file" accept="image/*" class="tw-reviews-hidden image-file-input">
+                                                </label>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div style="width: 100%;text-align: center;">
+                                        <button class="refund-submit" style="display: none;">{{ get_macro_value("all_Submit") }}</button>
+                                    </div>
+                                </div>
+                                <div class="order-detail success-div" style="display: none;margin-top: 80px;">
+                                    <div class="order-detail__breadcrumbs return-orders">
+                                        <a href="javascript:;" class="link-to-order-list">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                            <span class="order-detail__breadcrumbs_parent d-none d-md-inline">{{ get_macro_value("back_to_order") }}</span>
+                                        </a>
+                                    </div>
+                                    <h3 class="type-title">
+                                        <span class="return-btn back-order">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                        </span>
+                                        {{ get_macro_value("return_refund") }}
+                                    </h3>
+                                    <div class="success-content">
+                                        <div class="success-border-div">
+                                            <img src="/publicshare/resource/69/7963a795-9f92-4960-96d5-51e63bbef97d.PNG" />
+                                            <h4>{{ get_macro_value("refund_generated") }}</h4>
+                                        </div>
+                                        <div class="success-border-div" style="text-align: left;">
+                                            <div class="success-info-item">{{ get_macro_value("OrderID") }} {{$order.OrderID}}</div>
+                                            <div class="success-info-item">{{ get_macro_value("contact_info") }}: {{ $order.Email }}</div>
+                                            <div class="success-info-item">{{ get_macro_value("refund_type_label") }} <span class="r-type"></span></div>
+                                            <div class="success-info-item">{{ get_macro_value("refund_reason_label") }} <span class="r-reason"></span></div>
+                                        </div>
+                                        <div class="bottom-btns">
+                                            <button class="back-order">{{ get_macro_value("back_to_order") }}</button>
+                                            <button class="blue-btn">{{ get_macro_value("refund_details") }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-detail status-div" style="display: none;margin-top: 0px;text-align: center;">
+                                    <div class="order-detail__breadcrumbs return-orders">
+                                        <a href="javascript:;" class="link-to-order-list">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                            <span class="order-detail__breadcrumbs_parent d-none d-md-inline">{{ get_macro_value("back_to_order") }}</span>
+                                        </a>
+                                    </div>
+                                    <h4 class="div-title">
+                                        <span class="return-btn back-order">
+                                            <i class="sep-font sep-font-angle-left"></i>
+                                        </span>
+                                        {{ get_macro_value("return_refund") }}
+                                    </h4>
+                                    <div class="steps step1">
+                                        <div class="steps-top"></div>
+                                        <div class="steps-bottom"></div>
+                                    </div>
+                                    <p class="step-msg"></p>
+                                    <div class="service-detail">
+                                        <p>{{ get_macro_value("refund_creation_time") }} <span class="c-time"></span></p>
+                                        <p>{{ get_macro_value("OrderID") }} {{$order.OrderID}}</p>
+                                        <p>{{ get_macro_value("contact_info") }}: {{ $order.Email }}</p>
+                                        <p>{{ get_macro_value("refund_type_label") }} <span class="r-type"></span></p>
+                                        <p>{{ get_macro_value("refund_reason_label") }} <span class="r-reason"></span></p>
+                                        <p>{{@ get_macro_value("shop_nav_description") }}: <span class="r-des"></span></p>
+                                        <div class="pic-div">
+                                            <div class="label-pic">{{ get_macro_value("refund_pictures") }}</div>
+                                            <div class="pics"></div>
+                                        </div>
+                                    </div>
+                                    <p class="bottom-msg">{{ get_macro_value("tips_service") }}</p>
+                                </div>
+                            </div>
+                            <div class="modal fade" id="attachment-modal" tabindex="-1" role="dialog" aria-labelledby="order-label" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <img />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+    <div class="modal fade" id="areYouSureModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="exampleModalLabel">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button style="top: 10px;color:#000;" type="button" class="close" aria-label="Close" data-dismiss="modal">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="title">{{ get_macro_value("account_any_problems") }}</div>
+                            <div class="center">{{ get_macro_value("account_any_problems_content") }}</div>
+                            <div class="modal-footer" style="padding: 10px 0;">
+                                <button type="button" class="btn btn-danger p-tb40" id="sendContactService">{{ get_macro_value("account_customer_service") }}</button>
+                                <button type="button" class="btn btn-secondary" id="showCancelErrorModal">{{ get_macro_value("account_cancel_anyway") }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="cancelErrorModal" tabindex="-1" role="dialog" data-backdrop='static' aria-labelledby="exampleModalLabel">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-body" style="padding: 20px 30px 30px 30px;">
+                            <div class="top" style="text-align: center;">
+                                <img src="/images/zhuyi.svg" alt="">
+                            </div>
+                            <div class="center" style="color: #000000;text-align: center;">
+                                {{ get_macro_value("account_order_close_msg") }}
+                            </div>
+                            <div class="modal-footer" style="justify-content: center;padding: 10px 0;">
+                                <button type="button" class="btn btn-danger p-tb40" data-dismiss="modal">{{ get_macro_value("account_later") }}</button>
+                                <button type="button" class="btn btn-secondary" id="sendCancelOrder">{{ get_macro_value("account_cancelNow") }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="formModal" tabindex="-1" role="dialog" data-backdrop='static' aria-labelledby="exampleModalLabel">
+                <div class="modal-dialog" role="document" style="margin-top: 100px;">
+                    <div class="modal-content">
+                        <div class="modal-header" style="padding: 0;">
+                            <button style="position: static;color: #000000;margin: 0;padding: 15px 20px;" type="button" class="close" aria-label="Close" data-dismiss="modal">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="title">{{ get_macro_value("account_form_problem_desc") }}</div>
+                            <div class="center">
+                                <form action="/addemailcontact" id="sendCancelForm" onsubmit="return false">
+                                    <input type="hidden" id="UserName" name="Name" value="{{ $order.ShippingAddress.FirstName }} {{ $order.ShippingAddress.LastName }}">
+                                    <input type="hidden" id="UserEmail" name="Email" value="{{ $order.Email }}">
+                                    <textarea class="form-control" rows="7" name="Content" required></textarea>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-danger" id="sendFormInfoBtn">{{ get_macro_value("account_submit") }}</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="refundCheckTip" tabindex="-1" role="dialog" data-backdrop='static' aria-labelledby="exampleModalLabel">
+              <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header" style="align-items: center; color:#000;">
+                      <h4 class="modal-title" id="defaultModalLabelId">{{ get_macro_value("cancel_failed") }}</h4>
+                      <button type="button" class="close" aria-label="Close" data-dismiss="modal">
+                          <span aria-hidden="true">&times;</span>
+                      </button>
+                  </div>
+                    <div class="modal-body" style="padding: 20px 30px 20px; color: #000;">
+                        <div >{{ get_macro_value("account_order_cancel_failed_msg") }}</div>
+                        <div class="modal-footer" style="margin-top: 30px;">
+                            <button type="button" class="btn p-tb40" style="border: 1px solid #000;" data-dismiss="modal">{{ get_macro_value("all_close") }}</button>
+                        </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+</div>
+<script>
+    window.order = JSON.parse(decodeURIComponent("{{@ order | to_json | url_encode }}"))
+    window.siteSettings = {
+        siteID: '{{siteID}}',
+        currency: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}"))
+    }
+    window.macroValue = {
+        account_cannotCancel: "{{get_macro_value('account_cannotCancel')}}",
+        refund_msg_1: decodeURIComponent("{{@ get_macro_value('refund_msg_1') | url_encode}}"),
+        refund_msg_2: "{{@ get_macro_value('refund_msg_2')}}",
+        refund_msg_3: "{{@ get_macro_value('refund_msg_3')}}",
+        refund_msg_4: "{{@ get_macro_value('refund_msg_4')}}",
+        all_email_address: "{{@ get_macro_value('all_email_address')}}",
+        reason_item_1: "{{@ get_macro_value('reason_item_1')}}",
+        reason_item_2: "{{@ get_macro_value('reason_item_2')}}",
+        reason_item_3: "{{@ get_macro_value('reason_item_3')}}",
+        reason_item_4: "{{@ get_macro_value('reason_item_4')}}",
+        reason_item_5: "{{@ get_macro_value('reason_item_5')}}",
+        reason_item_6: "{{@ get_macro_value('reason_item_6')}}",
+        reason_item_7: "{{@ get_macro_value('reason_item_7')}}",
+        reason_item_8: "{{@ get_macro_value('reason_item_8')}}",
+        all_failed: "{{@ get_macro_value('all_failed')}}",
+        submit_failed: "{{@ get_macro_value('submit_failed')}}",
+        no_return: "{{@ get_macro_value('no_return')}}",
+        return_refund: "{{@ get_macro_value('return_refund')}}",
+    }
+</script>
+
+<script>
+    function initFreshChat() {
+        window.fcWidget.init({
+        token: "cb578552-a282-4e12-8a49-67e889a81897",
+        host: "https://wchat.freshchat.com"
+        });
+    }
+    function initialize(i,t){var e;i.getElementById(t)?initFreshChat():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://wchat.freshchat.com/js/widget.js",e.onload=initFreshChat,i.head.appendChild(e))}function initiateCall(){initialize(document,"Freshdesk Messaging-js-sdk")}window.addEventListener?window.addEventListener("load",initiateCall,!1):window.attachEvent("load",initiateCall,!1);
+</script>
+</body>
+</html>
+

@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{{set $global = globalConfig.settings}}
+{{set $seoInfo = seoInfo }}
+{{ set $if_can_buy = isCanBuy }}
+{{ set currency_code = currencyRate.Value }}
+{{ set $currency_info = currencyRate }}
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,  maximum-scale=1, user-scalable=no">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+  <div class="page_container">
+
+      {{ set $header_params = {data: headerConfig.data, ...$data } }}
+      {{ set $header_tmpl = "/src/components/header/index.html" }}
+      {{include $header_tmpl $header_params}}
+
+    <main>
+      <div class="customer-body">
+        <div class="customer-title">
+          <p class="">{{ "contact_customer_text_7" | get_macro_value }}</p>
+        </div>
+        <div class="customer-wrapper">
+          <div class="customer-content form-filling">
+            <div class="mail-info">
+              <p class="mail-num">{{ "contact_customer_text_8" | get_macro_value }} <strong> </strong></p>
+              <p class="mail-ad">{{ "contact_customer_text_9" | get_macro_value }} <strong> </strong></p>
+            </div>
+            <div class="customer-text">
+              <p>{{ "contact_customer_text_10" | get_macro_value }}</p>
+            </div>
+            <div class="customer-form">
+              <div class="customer-form-title">
+                <p>
+                  {{ "contact_customer_text_11" | get_macro_value }}
+                </p>
+              </div>
+              <form class="customer-form-body">
+                {{each contact_customer_list}}
+                <div class="customer-form-input {{if ($index + 1) === contact_customer_list.length}} rests-input {{/if}}">
+                  <label for="replacement-{{$index}}">
+                    {{$value}}
+                  </label>
+                  <input type="radio" name="content" id="replacement-{{$index}}" value="{{$index + 1}}" data-value="{{$value}}">
+                </div>
+                {{/each}}
+
+                <div class="customer-form-input">
+                  <label for="replacement">
+                    {{ "contact_customer_1" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="replacement" value="0">
+                </div>
+                <div class="customer-form-input">
+                  <label for="reissue">
+                    {{ "contact_customer_2" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="reissue" value="1">
+                </div>
+                <div class="customer-form-input">
+                  <label for="logistics">
+                    {{ "contact_customer_3" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="logistics" value="2">
+                </div>
+                <div class="customer-form-input">
+                  <label for="refund">
+                    {{ "contact_customer_4" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="refund" value="3">
+                </div>
+                <div class="customer-form-input">
+                  <label for="refund-and-return">
+                    {{ "contact_customer_5" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="refund-and-return" value="4">
+                </div>
+                <div class="customer-form-input rests-input">
+                  <label for="rests">
+                    {{ "contact_customer_6" | get_macro_value }}
+                  </label>
+                  <input type="radio" name="content" id="rests" value="5">
+                </div>
+                <div class="detail-question">
+                  <textarea placeholder="{{ 'contact_customer_text_12' | get_macro_value }}" name="" id="" style="width: 100%;height: 177px;border: none;resize: none;outline: none;" class="detail-question-input"></textarea>
+                </div>
+                <div class="customer-form-submit">
+                  <button type="button" class="customer-submit" disabled>{{ "all_Submit" | get_macro_value }}</button>
+                </div>
+              </form>
+            </div>
+            <!-- <div class="failure-prompt">
+              {{ "contact_customer_text_18" | get_macro_value }}
+            </div> -->
+          </div>
+          <div class="submit-success">
+            <div class="submit-success-content">
+              <div class="prompt-icon">
+                <svg t="1678677018942" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2910" width="72" height="72"><path d="M874.119618 149.859922A510.816461 510.816461 0 0 0 511.997 0.00208a509.910462 509.910462 0 0 0-362.119618 149.857842c-199.817789 199.679789-199.817789 524.581447 0 724.260236a509.969462 509.969462 0 0 0 362.119618 149.857842A508.872463 508.872463 0 0 0 874.119618 874.120158c199.836789-199.679789 199.836789-524.581447 0-724.260236zM814.94268 378.210681L470.999043 744.132295a15.359984 15.359984 0 0 1-5.887994 4.095996c-1.751998 1.180999-2.913997 2.362998-5.276994 2.913997a34.499964 34.499964 0 0 1-13.469986 2.914997 45.547952 45.547952 0 0 1-12.897986-2.303998l-4.095996-2.363997a45.291952 45.291952 0 0 1-7.009992-4.095996l-196.902793-193.789796a34.126964 34.126964 0 0 1-10.555989-25.186973c0-9.37399 3.583996-18.74698 9.98399-25.186974a36.429962 36.429962 0 0 1 50.372947 0l169.98382 167.423824L763.389735 330.220732a37.059961 37.059961 0 0 1 50.371947-1.732998 33.647965 33.647965 0 0 1 11.165988 25.186973 35.544963 35.544963 0 0 1-9.98399 24.575974v-0.04z m0 0" fill="#26D782" p-id="2911"></path></svg>
+              </div>
+              <h3 class="submit-success-title">
+                {{ "contact_customer_text_13" | get_macro_value }}
+              </h3>
+              <p class="sub-text">{{ "contact_customer_text_14" | get_macro_value }}</p>
+              <div class="appeal-info">
+                <div class="appeal-serial-num"><p> {{ "contact_customer_text_8" | get_macro_value }} </p><strong> </strong></div>
+                <div class="appeal-mail"><p> {{ "contact_customer_text_9" | get_macro_value }} </p><strong> </strong></div>
+                <div class="appeal-item"><p> {{ "contact_customer_text_15" | get_macro_value }} </p><strong> </strong></div>
+                <!-- <p class="remark">remark: <strong> </strong></p> -->
+              </div>
+              <button type="button" class="back-home" onclick="window.location.href='/'">{{ "contact_customer_text_16" | get_macro_value }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+  {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+  {{include $footer_tmpl $footer_params}}
+</div>
+
+<script>
+
+  window.RENDER_DATA = {
+    currencyRate: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}")),
+    currency_code: '{{currencyRate.Value}}',
+    siteID: '{{siteID}}',
+    lang: '{{lang}}',
+    fullDomain: '{{fullDomain}}',
+    seoInfo: JSON.parse(decodeURIComponent("{{@ $seoInfo | to_json | url_encode }}")),
+    ifCanbuy: '{{$if_can_buy}}'.toLowerCase() === 'true',
+    isIE: '{{ isIE }}'.toLowerCase() === 'true',
+ }
+
+  window.macroValue = {
+    shop_add_to_cart: '{{ "shop_add_to_cart" | get_macro_value  }}',
+    shop_sold_out: '{{ "shop_sold_out" | get_macro_value  }}',
+    all_save: '{{ "all_save" | get_macro_value  }}',
+    all_quick_shop: '{{ "all_quick_shop" | get_macro_value  }}',
+    shop_product_off: '{{ "shop_product_off" | get_macro_value  }}',
+    view_more_products: '{{ "view_more_products" | get_macro_value  }}',
+    search_results_number: '{{ "search_results_number" | get_macro_value  }}',
+    contact_customer_text_17: '{{ "contact_customer_text_17" | get_macro_value  }}',
+    contact_customer_text_18: '{{ "contact_customer_text_18" | get_macro_value  }}',
+ }
+</script>
+
+</body>
+
+</html>
+
+

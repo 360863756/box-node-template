@@ -1,0 +1,322 @@
+{
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "object", 
+      "ui": {
+        "label": "内容",
+        "showLegend": false
+      },
+      "properties": {
+        "collection": {
+          "type": "string",
+          "default": {
+            "id": 0,
+            "type": "collection",
+            "title": "",
+            "content": "{{ get_one_category_limit 1 6 }}"
+          },
+          "ui": {
+            "label": "添加专辑",
+            "widget": "widget-collection"
+          }
+        }
+      }
+    },
+    "setting": {
+      "type": "object", 
+      "ui": {
+        "label": "设置",
+        "showLegend": false
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "default": "One Stop Shop",
+          "ui": {
+              "label": "标题",
+              "widget": "input",
+              "widgetConfig": {
+                "placeholder": "请输入标题"
+              }
+          }
+        },
+        "desc": {
+          "type": "string",
+          "default": "Hundreds of products from the same manufacturers as the top luxury brands at unparalleled prices.",
+          "ui": {
+              "label": "描述",
+              "widget": "textarea",
+              "widgetConfig": {
+                "placeholder": "请输入描述"
+              }
+          }
+        },
+        "view_more_on": {
+          "type": "boolean",
+          "default": true,
+          "ui": {
+              "label": "查看更多商品",
+              "widget": "switch"
+          }
+        },
+        "text_layout": {
+          "type": "number",
+          "default": "left",
+          "ui": {
+              "label": "文字布局",
+              "widget": "select",
+              "widgetConfig": {
+                  "placeholder": "请选择",
+                  "enumSource": [
+                      {
+                          "label": "居左",
+                          "value": "left"
+                      },
+                      {
+                          "label": "居中",
+                          "value": "center"
+                      }
+                  ]
+              }
+          }
+        },
+        "spacing": {
+          "type": "string",
+          "default": "30px",
+          "ui": {
+              "widget": "select",
+              "label": "格子间距",
+              "widgetConfig": {
+                  "enumSource": [
+                      {
+                          "label": "15px",
+                          "value": "15px"
+                      },
+                      {
+                          "label": "20px",
+                          "value": "20px"
+                      },
+                      {
+                          "label": "30px",
+                          "value": "30px"
+                      },
+                      {
+                          "label": "40px",
+                          "value": "40px"
+                      }
+                  ]
+              }
+          }
+        },
+        "columns": {
+          "type": "number",
+          "default": 4,
+          "ui": {
+              "label": "商品分栏",
+              "widget": "slider",
+              "widgetConfig": {
+                  "max": 6,
+                  "min": 2,
+                  "step": 1
+              }
+          }
+        },
+        "rows": {
+            "type": "number",
+            "default": 1,
+            "ui": {
+                "label": "商品行数",
+                "widget": "slider",
+                "widgetConfig": {
+                    "max": 3,
+                    "min": 1,
+                    "step": 1
+                }
+            }
+        }
+      }
+    },
+    "typography": {
+      "type": "object", 
+      "ui": {
+        "label": "内容",
+        "showLegend": false
+      },
+      "properties": {
+        "title_uppercase_on": {
+          "type": "boolean",
+          "default": false,
+          "ui": {
+              "label": "开启标题全大写",
+              "widget": "switch"
+          }
+        },
+        "title_font_size": {
+          "type": "number",
+          "default": 28,
+          "ui": {
+              "widget": "widget-slider",
+              "widgetConfig": {
+                  "max": 48,
+                  "min": 12,
+                  "step": 1
+              },
+              "label": "标题字号"
+          }
+        },
+        "title_letter_spacing": {
+            "type": "number",
+            "default": 0,
+            "ui": {
+                "widget": "widget-slider",
+                "widgetConfig": {
+                    "max": 2,
+                    "min": -2,
+                    "step": 0.1
+                },
+                "label": "标题字间距"
+            }
+        },
+        "desc_font_size": {
+            "type": "number",
+            "default": 16,
+            "ui": {
+                "widget": "widget-slider",
+                "widgetConfig": {
+                    "max": 18,
+                    "min": 12,
+                    "step": 1
+                },
+                "label": "描述字号"
+            }
+        },
+        "desc_letter_spacing": {
+            "type": "number",
+            "default": 0,
+            "ui": {
+                "widget": "widget-slider",
+                "widgetConfig": {
+                    "max": 2,
+                    "min": -2,
+                    "step": 0.1
+                },
+                "label": "描述字间距"
+            }
+        },
+        "desc_line_height": {
+            "type": "number",
+            "default": 1.7,
+            "ui": {
+                "widget": "widget-slider",
+                "widgetConfig": {
+                    "max": 3,
+                    "min": 1,
+                    "step": 0.1
+                },
+                "label": "描述行高"
+            }
+        }
+      }
+    },
+    "color": {
+      "type": "object", 
+      "ui": {
+        "label": "颜色",
+        "showLegend": false
+      },
+      "properties": {
+        "color_section_bg": {
+          "type": "string",
+          "default": "#ffffff",
+          "ui": {
+              "label": "背景",
+              "widget": "color-picker",
+              "widgetConfig": {
+                "info": "请使用浅色背景"
+            }
+          }
+        },
+        "color_title_text": {
+          "type": "string",
+          "default": "#000000",
+          "ui": {
+              "label": "标题",
+              "widget": "color-picker"
+          }
+        },
+        "color_desc_text": {
+          "type": "string",
+          "default": "#666666",
+          "ui": {
+              "label": "描述",
+              "widget": "color-picker"
+          }
+        },
+        "color_btn_border": {
+          "type": "string",
+          "default": "#000000",
+          "ui": {
+              "label": "按钮边框",
+              "widget": "color-picker"
+          }
+        },
+        "color_btn_bg": {
+          "type": "string",
+          "default": "#000000",
+          "ui": {
+              "label": "按钮背景",
+              "widget": "color-picker"
+          }
+        },
+        "color_btn_text": {
+          "type": "string",
+          "default": "#ffffff",
+          "ui": {
+              "label": "按钮文字",
+              "widget": "color-picker"
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object", 
+      "ui": {
+        "label": "布局",
+        "showLegend": false
+      },
+      "properties": {
+        "padding": {
+          "type": "object",
+          "default": {
+              "bottom": "80",
+              "left": "",
+              "right": "",
+              "top": "80"
+          },
+          "ui": {
+              "label": "内容留白",
+              "widget": "widget-padding",
+              "widgetConfig": {
+                  "info": "内容留白单位为px"
+              }
+          }
+        },
+        "max_container_width": {
+            "type": "number",
+            "default": 0,
+            "ui": {
+                "label": "最大内容宽度",
+                "widget": "widget-input",
+                "widgetConfig": {
+                    "info": "最大内容宽度单位为px",
+                    "type": "number",
+                    "placeholder": "请输入最大内容宽度"
+                }
+            }
+        }
+      }
+    }
+
+  }
+}

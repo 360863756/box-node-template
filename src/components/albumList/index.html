@@ -1,0 +1,73 @@
+<!-- START 专辑商品 -->
+{{set $globalConfig = globalConfig.settings}}
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="collection_products"
+    data-section-style=""
+>
+    <div
+        class="tw-text-center"
+        style="background:{{data.color.color_section_bg}}"
+    >
+        <div
+            class="tw-grid tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-y-7.5 md:tw-gap-x-px-15 tw-gap-x-7.5 tw-px-5 tw-mx-auto collection_products-{{datas.id}}-container">
+            <div
+                class="tw-relative tw-col-span-2 tw-overflow-hidden collection_products-{{datas.id}}-cover collection_products_other"
+                style="margin-right: 1.875rem;">
+                {{if data.setting.image.image != '' }}
+                <img
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+                    class="tw-absolute tw-w-full tw-h-full tw-object-cover tw-inset-0 tw-m-auto {{if $globalConfig.general_style == 'round'}}tw-rounded-lg{{/if}} lazyload"
+                    data-sizes="auto"
+                    data-src="{{data.setting.image.image || '/publicshare/img/20210917082348-9795/a9354abbf57b427113159ebd6633699f_1280x_nw.png' }}">
+                {{/if}}
+                <div
+                    class="tw-w-full lg:tw-absolute lg:tw-w-auto tw-bottom-1/2 lg:tw-bottom-15 lg:tw-left-15 tw-transform {{if data.setting.image.image }}tw-absolute tw-translate-y-1/2{{else}}tw-static tw-translate-y-0{{/if}} lg:tw-translate-y-0 tw-text-center lg:tw-text-left tw-leading-none">
+                    {{if data.setting.subtitle != "" }}
+                    <h5
+                        class="tw-mt-0 tw-mb-3 lg:tw-mb-4 tw-text-xs lg:tw-text-sm tw-tracking-2 lg:tw-tracking-4 {{if data.setting.subtitle_uppercase_on}}tw-uppercase{{/if}} type-heading-font-family empty:tw-hidden"
+                        style="color:{{data.color.color_subtitle_text}};">
+                        {{data.setting.subtitle}}</h5>
+                    {{/if}}
+                    <h3
+                        class="tw-m-0 tw-text-lg lg:tw-text-10 tw-font-semibold {{if data.setting.title_uppercase_on}}tw-uppercase{{/if}} type-heading-font-family empty:tw-hidden"
+                        style="color:{{data.color.color_title_text}};">
+                        {{if data.setting.title == ""}}
+                        {{data.collection.title}}
+                        {{else}}
+                        {{data.setting.title}}
+                        {{/if}}</h3>
+                    {{if data.setting.button_label }}
+                    <a href="/categories/{{data.collection.id}}">
+                        <button
+                            class="tw-h-10 tw-mt-4 lg:tw-mt-6 tw-py-0 tw-px-7 lg:tw-px-10 tw-outline-none tw-cursor-pointer tw-border-solid tw-border tw-text-sm lg:tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}}"
+                            style="
+                            border-color:{{data.color.color_btn_border}};
+                            background:{{data.color.color_btn_bg}};
+                            color:{{data.color.color_btn_text}};"
+                        >
+                            {{data.setting.button_label}}
+                        </button>
+                    </a>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.albumListSetting = {
+            id: '{{datas.id}}',
+            data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+            globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+            collection: JSON.parse(decodeURIComponent('{{@ data.collection | to_json | url_encode }}')),
+            currencyRate: JSON.parse(decodeURIComponent('{{@ currencyRate | to_json | url_encode }}')),
+            macro: {
+                all_save: '{{ get_macro_value("all_save") }}',
+            },
+        };
+    </script>
+</div>
+<!-- END 专辑商品 -->

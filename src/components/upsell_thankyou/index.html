@@ -1,0 +1,22 @@
+<div id="section" class="container-main" data-section-type="slider_classic">
+    <div class="container-header">
+        <div class="border-top"></div>
+        {{if thankyou.marketing.activity_content_on}}
+        <div class="container-title" id="countdown">{{thankyou.marketing.activity_content}}</div>
+        {{/if}}
+        <div class="container-Guess">
+            <div class="container-Guess_text">{{thankyou.recommend.recommend_title}}</div>
+            {{if thankyou.recommend.buy_all_on}}
+            <button class="container-Guess_btn" style="display:none;">{{"Buy Them All" | get_macro_value}}</button>
+            {{/if}}
+        </div>
+    </div>
+    <div class="container-swiper swiper-container">
+        <div class="swiper-wrapper"></div>
+        <div class="swiper-button-prev prev-svg"></div>
+        <div class="swiper-button-next next-svg"></div>
+    </div>
+    <div class="h-200px">
+        <div id="select"></div>
+    </div>
+</div>

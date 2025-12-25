@@ -1,0 +1,222 @@
+{
+    "type": "object",
+    "properties": {
+        "collection": {
+            "type": "string",
+            "default": {
+                "id": 0,
+                "type": "collection",
+                "title": "",
+                "content": "{{ get_one_category_limit 1 6 }}"
+            },
+            "ui": {
+                "widget": "widget-collection",
+                "label": "添加专辑"
+            }
+        },
+        "setting": {
+            "type": "object",
+            "properties": {
+                "image": {
+                    "type": "object",
+                    "default": {
+                        "image": "",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "封面图",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "封面图"
+                        }
+                    }
+                },
+                "title": {
+                    "type": "string",
+                    "default": "Best Sellers",
+                    "ui": {
+                        "label": "主标题",
+                        "widget": "input"
+                    }
+                },
+                "subtitle": {
+                    "type": "string",
+                    "default": "Winter collection",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "input"
+                    }
+                },
+                "button_label": {
+                    "type": "string",
+                    "default": "Shop now",
+                    "ui": {
+                        "label": "按钮名称",
+                        "widget": "input"
+                    }
+                },
+                "num": {
+                    "type": "number",
+                    "default": 6,
+                    "ui": {
+                        "label": "显示数量",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "label": "一行（2个）",
+                                    "value": 2
+                                },
+                                {
+                                    "label": "两行（6个）",
+                                    "value": 6
+                                },
+                                {
+                                    "label": "三行（10个）",
+                                    "value": 10
+                                }
+                            ]
+                        }
+                    }
+                },
+                "text_layout": {
+                    "type": "number",
+                    "default": "left",
+                    "ui": {
+                        "label": "文字布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "placeholder": "请选择",
+                            "enumSource": [
+                                {
+                                    "label": "居左",
+                                    "value": "left"
+                                },
+                                {
+                                    "label": "居中",
+                                    "value": "center"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "title_uppercase_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启主标题全大写",
+                        "widget": "switch"
+                    }
+                },
+                "subtitle_uppercase_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启副标题全大写",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "设置",
+                "showLegend": false
+            }
+        },
+        "color": {
+            "type": "object",
+            "properties": {
+                "color_section_bg": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_title_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "主标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_subtitle_text": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_border": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮边框",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_bg": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "按钮背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "color_btn_text": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "按钮文字",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "颜色",
+                "showLegend": false
+            }
+        },
+        "layout_setting": {
+            "type": "object",
+            "properties": {
+                "padding": {
+                    "type": "object",
+                    "default": {
+                        "bottom": "80",
+                        "left": "",
+                        "right": "",
+                        "top": "80"
+                    },
+                    "ui": {
+                        "label": "内容留白",
+                        "widget": "widget-padding",
+                        "widgetConfig": {
+                            "info": "内容留白单位为px"
+                        }
+                    }
+                },
+                "max_container_width": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "label": "最大内容宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "info": "最大内容宽度单位为px",
+                            "type": "number",
+                            "placeholder": "请输入最大内容宽度"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "布局",
+                "showLegend": false
+            }
+        }
+    }
+}

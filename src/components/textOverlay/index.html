@@ -1,0 +1,64 @@
+<!-- START 文字覆层 -->
+{{set $globalConfig = globalConfig.settings}}
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="overlay_text"
+    data-section-style="">
+    <div class="overlay_text_section tw-relative tw-flex tw-justify-center tw-items-center tw-overflow-hidden">
+        <img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEXx8fH///8wmV1OAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQImWNgAAAAAgAB9HFkpgAAAABJRU5ErkJggg=="
+            class="overlay_text_image tw-w-full tw-h-full lazyload tw-object-cover"
+            data-srcs="{{data.setting.mobile_bg_src.image}},{{data.setting.bg_src.image}}"
+            data-sizes="auto">
+        <div class="overlay_text_opacity tw-z-0 tw-absolute tw-inset-0"
+             style="background-color: rgba(0, 0, 0, {{ data.setting.overlay_opacity / 100 }});"></div>
+        <div
+            class="overlay_text_container tw-z-10 tw-flex tw-flex-col tw-items-center tw-mx-auto tw-text-center tw-absolute tw-transform">
+            {{if data.setting.sub_title != '' }}
+            <h4
+                class="overlay_text_sub_title type-heading-font-family tw-m-0 tw-font-normal tw-text-xs lg:tw-text-sm tw-leading-none {{if data.setting.sub_title_uppercase_on }}tw-uppercase{{/if}}"
+                style="color: {{data.color.sub_title_color}};">
+                {{ data.setting.sub_title }}
+            </h4>
+            {{/if}}
+            {{if data.setting.title != '' }}
+            <h2
+                class="overlay_text_title tw-tracking-normal type-heading-font-family tw-m-0 tw-font-medium tw-leading-none tw-mt-3 lg:tw-mt-4 {{if data.setting.title_uppercase_on }}tw-uppercase{{/if}}">
+                {{ data.setting.title }}
+            </h2>
+            {{/if}}
+            {{if data.setting.description != "" }}
+            <p class="overlay_text_description type-text-font-family tw-tracking-normal tw-m-0 tw-mt-4 lg:tw-mt-5 tw-text-sm lg:tw-text-lg "
+               style="color: {{data.color.description_color}};">
+                {{ data.setting.description }}
+            </p>
+            {{/if}}
+            {{if data.setting.btn_title }}
+            <a
+                class="overlay_text_btn tw-py-3 tw-px-6 lg:tw-px-10 tw-mt-4 lg:tw-mt-10 tw-text-sm tw-no-underline tw-leading-none lg:tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with == 'heading'}}type-heading-font-family {{else}} type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}} {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}}"
+                href="
+                {{if data.setting.btn_src.param.link }}
+                    {{if data.setting.btn_src.link == '-1' }}
+                        {{data.setting.btn_src.param}}
+                    {{else}}
+                        {{ data.setting.btn_src.link + (data.setting.btn_src.param)}}
+                    {{/if}}
+                {{ /if }}
+  "
+            >
+                {{ data.setting.btn_title }}
+            </a>
+            {{/if}}
+        </div>
+    </div>
+    <script>
+        window.textOverlaySetting = {
+            id: '{{datas.id}}',
+            data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+            globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        };
+    </script>
+</div>
+<!-- END 文字覆层 -->

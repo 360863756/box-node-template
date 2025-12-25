@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "html": {
+            "type": "string",
+            "default": "<div style='height: 190px; display:flex; align-items:center; flex-direction:column; justify-content:center;'> <h2 style='font-size: 24px;font-weight: 500;'>Heading</h2> <h4 style='font-size: 16px;'>body</h4> </div>",
+            "ui": {
+                "label": "HTML",
+                "widget": "textarea",
+                "widgetConfig": {
+                    "placeholder": "请输入代码",
+                    "rows": 10
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,260 @@
+
+body{
+  font-family: 'Roboto';
+  color: #333;
+}
+body,html{
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #f6f6f6;
+  /* overflow-x: hidden; */
+}
+body,html,div,p,a,h1,h2,h3,h4,h5,h6,input,button,textarea{
+  padding: 0;
+  margin: 0;
+  /* color: #333; */
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+/* Form filling section */
+.customer-body{
+  background-color: #f6f6f6;
+  margin-bottom: 6%;
+  /* width: 100%;
+  height: 100%; */
+}
+.customer-wrapper{
+  width: 600px;
+  padding: 44px 146px;
+  background-color: #fff;
+  margin: 0 auto;
+}
+.customer-title{
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: #333;
+  padding-top: 40px;
+  padding-bottom: 16px;
+}
+.mail-info p{
+  font-weight: 500;
+  font-size: 20px;
+  padding-bottom: 16px;
+}
+.customer-text{
+  background-color: #eeeeee;
+  padding: 7px 9px;
+}
+.customer-text p{
+  font-size: 16px;
+  color: #666666;
+}
+.customer-form{
+  margin-top: 32px;
+}
+.form-filling{
+  position: relative;
+  display: none;
+} 
+.customer-form-title{
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.customer-form-input{
+  padding-right: 10px;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  font-size: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.customer-form-input label{
+  width: 100%;
+  padding: 10px 16px 10px 10px;
+}
+.customer-form-input input{
+  float: right;
+  border: 1px solid #333;
+}
+.customer-form-input.customer-active{
+  border: 1px solid #2B8FEB;
+  box-shadow: 0px 0px 4px #2B8FEB;
+}
+.customer-form-input.customer-active label{
+  color: #1399E4;
+}
+.customer-form-submit{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+}
+.customer-submit{
+  padding: 10px 50px;
+  background-color: #2B8FEB;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 4px;
+}
+.customer-submit[disabled]{
+  background-color: #CCCCCC;
+}
+.detail-question{
+  border: 1px solid #333333;
+  box-shadow: 0 0 0 0;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 16px;
+  display: none;
+}
+.failure-prompt{
+  position: fixed;
+  padding: 14px 80px;
+  background-color: #EA6058;
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  display: none;
+}
+
+/* Form sent successfully */
+.submit-success{
+  display: none;
+}
+.submit-success-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.submit-success-title{
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  padding: 18px 0;
+}
+.sub-text{
+  font-size: 16px;
+  line-height: 22px;
+}
+.appeal-info{
+  margin-top: 46px;
+  line-height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.back-home{
+  margin-top: 86px;
+  background-color: #1399E4;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 44px;
+}
+.appeal-serial-num, .appeal-mail, .appeal-item{
+  /* display: flex;
+  align-items: center; */
+  width: 100%;
+}
+.appeal-serial-num p, .appeal-mail p, .appeal-item p{
+  /* width: 180px;
+  float: left; */
+  padding-top: 14px;
+  padding-bottom: 4px;
+}
+.appeal-serial-num strong, .appeal-mail strong, .appeal-item strong{
+  /* float: left; */
+  line-height: 22px;
+}
+@media screen and (max-width: 960px) {
+  .customer-wrapper{
+    width: auto;
+  }
+}
+@media screen and (max-width: 767.98px) {
+  body,html{
+    background-color: #fff;
+  }
+  .customer-title{
+    padding: 12px 0;
+    font-size: 16px;
+    background: #1399e4;
+  }
+  .customer-title p{
+    color: #fff;
+    /* opacity: 0.9; */
+  }
+  .mail-info p{
+    font-size: 14px;
+  }
+  .customer-text p{
+    font-size: 12px;
+  }
+  .customer-wrapper{
+    width: auto;
+    padding: 12px 16px;
+  }
+  .failure-prompt{
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  .customer-form{
+    margin-top: 12px;
+  }
+  .customer-form-title{
+    font-size: 14px;
+  }
+  .customer-form-input{
+    font-size: 14px;
+  }
+  .customer-form-input label{
+    padding: 8px 14px 8px 8px;
+  }
+  .customer-submit{
+    font-size: 14px;
+  }
+
+  .submit-success{
+    padding-top: 43px;
+  }
+  .prompt-icon .icon{
+    width: 60px;
+    height: 60px;
+  }
+  .submit-success-title{
+    font-size: 16px;
+  }
+  .sub-text{
+    font-size: 14px;
+  }
+  .appeal-info{
+    font-size: 12px;
+    line-height: 22px;
+    padding: 0 52px;
+  }
+  .back-home{
+    font-size: 14px;
+  }
+  .appeal-serial-num p, .appeal-mail p, .appeal-item p{
+    /* width: 100px; */
+    padding-top: 4px;
+    padding-bottom: 0px;
+  }
+}
+/* .remark{
+    display: none;
+} */

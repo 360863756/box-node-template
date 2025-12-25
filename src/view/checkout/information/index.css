@@ -1,0 +1,421 @@
+.quickpay-box {
+    border: 1px solid #DDDDDD;
+    padding: 24px 45px;
+    border-radius: 4px;
+    position: relative;
+}
+
+#payFrame {
+    width: 100%;
+    height: 50px;
+}
+
+.quickpay-box.loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.quickpay-title {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 0 15px;
+}
+
+.quickpay-divider {
+    height: 1px;
+    background-color: #EEEEEE;
+    position: relative;
+    margin: 32px 0;
+}
+
+.quickpay-divider .divider-text {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    padding: 0 12px;
+    background-color: #fff;
+}
+
+#quickpay-btn {
+    width: 100%;
+    background-color: #F6BE27;
+    border: none;
+    cursor: pointer;
+    padding: 12px 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width:767.98px) {
+    .quickpay-wrapper {
+        padding: 0 15px;
+    }
+}
+
+.checkout_order {
+    background: #FAFAFA no-repeat center center;
+    background-size: cover;
+}
+
+.checkout_payment {
+    background: #ffffff no-repeat center center;
+    background-size: cover;
+}
+
+.checkout input,
+.checkout select,
+.checkout select option,
+.checkout textarea {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.checkout input:focus,
+.checkout select:focus,
+.checkout textarea:focus {
+    border-color: var(--checkout_button_background_color) !important;
+}
+
+.order-summary__container,
+.checkout__focus-link {
+    color: var(--checkout_button_background_color) !important;
+}
+
+/* 字体&颜色 */
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/lato/v20/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+}
+
+body {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.btn {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    background-color: var(--checkout_button_background_color) !important;
+    color: var(--checkout_button_text) !important;
+    font-weight: 500;
+}
+
+.checkout__title-text,
+.checkout__logo_name,
+.checkout__breadcrumb,
+.checkout-item__sku-title,
+.checkout-item__price,
+.checkout__prices-table-value,
+.checkout-right .dynamic-checkout__title,
+div.currency__checkout-tip,
+tr.currency__checkout-tip>td:nth-child(2),
+.checkout-order__price,
+.checkout__title {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.checkout__error_text {
+    color: #EA0000 !important;
+}
+
+.checkout__focus_text {
+    color: var(--checkout_button_background_color) !important;
+}
+
+.coupon__message {
+    color: var(--checkout_button_background_color) !important;
+}
+
+.icon-selected {
+    color: var(--checkout_button_background_color) !important;
+}
+
+/* 特殊处理 */
+.checkout input[type='checkbox']:checked+label::before {
+    background: var(--checkout_button_background_color) !important;
+}
+
+.checkout .checkbox:before {
+    border-color: var(--checkout_button_background_color) !important;
+}
+
+.checkout .invalid-label,
+.checkout .form-control.valueMissing~.placeholder,
+.show-valid .form-control.invalidCreditDate~.placeholder,
+.show-valid .form-control.tooShort~.placeholder,
+.checkout .coupon__message_error,
+.show-valid .form-control.patternMismatch~.placeholder,
+.valueMissing::placeholder {
+    color: #EA0000 !important;
+}
+
+.checkout .form-control.valueMissing,
+.show-valid .form-control.invalidCreditDate,
+.show-valid .form-control.tooShort,
+.show-valid .form-control.patternMismatch,
+.show-valid .form-control.patternMismatch {
+    border-color: #EA0000 !important;
+}
+
+.checkout__breadcrumb>a[href] {
+    color: var(--checkout_button_background_color) !important;
+}
+
+.checkout-policy__grid {
+    flex-direction: var(--checkout_menu_alignment);
+}
+
+.coupon__code {
+    color: var(--checkout_button_background_color) !important;
+    border: 1px solid var(--checkout_button_background_color) !important;
+}
+
+.coupon__code-remove {
+    color: var(--checkout_button_background_color) !important;
+}
+
+input[name='address']::-webkit-input-placeholder {
+    opacity: 0;
+}
+
+.checkout__breadcrumb a {
+    font-weight: 700;
+}
+
+@media(max-width: 767.98px) {
+    .checkout .coupon__apply-btn {
+        width: 100px !important;
+    }
+}
+
+.checkout__prices-table {
+    margin-bottom: 0;
+}
+
+.checkout-body-custom {
+    padding: 1.25rem 0.5rem 0;
+}
+
+@media(max-width: 767.98px) {
+    .checkout-left-wrapper {
+        background-color: #ffffff
+    }
+}
+
+.cart__discount-container:empty {
+    display: none;
+}
+
+.modal:not(#product-select-modal) {
+    z-index: 1050 !important;
+}
+
+.dj-mce-view .common__img-wrapper_lazy img.lazyloaded {
+    position: absolute;
+}
+
+img.sep-lazyload:not([src]):not([srcset]) {
+    content: url("data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==");
+}
+
+.lazyload.sep-lazyload:not([width])[style],
+.lazyloading.sep-lazyload:not([width])[style] {
+    width: 100%;
+    height: 0;
+}
+
+.lazyloaded.sep-lazyload {
+    padding-bottom: 0 !important;
+}
+
+.product-single__description-full img[data-sizes="auto"]:not[style],
+.product-info__desc img[data-sizes="auto"]:not[style] {
+    width: 100%;
+}
+
+.slide__img-wrapper div.d-none.d-md-block {
+    display: block !important;
+}
+
+.product-info__desc-tab-content {
+    overflow-x: auto;
+}
+
+.register-success_nova_icon {
+    display: none;
+}
+
+@media (max-width: 959.98px) {
+    .nova .shoplazza-currency__show .shoplazza-currency__list ul {
+        display: block !important;
+    }
+}
+
+
+.checkout_order {
+    background: #FAFAFA no-repeat center center;
+    background-size: cover;
+}
+
+.checkout_payment {
+    background: #ffffff no-repeat center center;
+    background-size: cover;
+}
+
+.checkout input,
+.checkout select,
+.checkout select option,
+.checkout textarea {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.checkout input:focus,
+.checkout select:focus,
+.checkout textarea:focus {
+    border-color: #0884FF;
+}
+
+.order-summary__container,
+.checkout__focus-link {
+    color: #0884FF;
+}
+
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/lato/v20/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+}
+
+body {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.btn {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    background-color: #0884FF;
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.checkout__title-text,
+.checkout__logo_name,
+.checkout__breadcrumb,
+.checkout-item__sku-title,
+.checkout-item__price,
+.checkout__prices-table-value,
+.checkout-right .dynamic-checkout__title,
+div.currency__checkout-tip,
+tr.currency__checkout-tip>td:nth-child(2),
+.checkout-order__price,
+.checkout__title {
+    font-family: Lato, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.checkout__error_text {
+    color: #EA0000 !important;
+}
+
+.checkout__focus_text {
+    color: #0884FF;
+}
+
+.coupon__message {
+    color: #0884FF;
+}
+
+.icon-selected {
+    color: #0884FF;
+}
+
+.checkout input[type='checkbox']:checked+label::before {
+    background: #0884FF;
+}
+
+.checkout .checkbox:before {
+    border-color: #0884FF;
+}
+
+.checkout .invalid-label,
+.checkout .form-control.valueMissing~.placeholder,
+.show-valid .form-control.invalidCreditDate~.placeholder,
+.show-valid .form-control.tooShort~.placeholder,
+.checkout .coupon__message_error,
+.show-valid .form-control.patternMismatch~.placeholder,
+.valueMissing::placeholder {
+    color: #EA0000 !important;
+}
+
+.checkout .form-control.valueMissing,
+.show-valid .form-control.invalidCreditDate,
+.show-valid .form-control.tooShort,
+.show-valid .form-control.patternMismatch,
+.show-valid .form-control.patternMismatch {
+    border-color: #EA0000 !important;
+}
+
+.checkout__breadcrumb>a[href] {
+    color: #0884FF;
+}
+
+.checkout-policy__grid {
+    flex-direction: row;
+}
+
+.coupon__code {
+    color: #0884FF;
+    border: 1px solid #0884FF;
+}
+
+.coupon__code-remove {
+    color: #0884FF;
+}
+
+input[name='address']::-webkit-input-placeholder {
+    opacity: 0;
+}
+
+.checkout__breadcrumb a {
+    font-weight: 700;
+}
+
+@media(max-width: 767.98px) {
+    .checkout .coupon__apply-btn {
+        width: 100px !important;
+    }
+}
+
+.checkout__prices-table {
+    margin-bottom: 0;
+}
+
+.checkout-body-custom {
+    padding: 1.25rem 0.5rem 0;
+}
+
+@media(max-width: 767.98px) {
+    .checkout-left-wrapper {
+        background-color: #ffffff
+    }
+}
+
+.checkout-row-hidden {
+    display: none;
+}

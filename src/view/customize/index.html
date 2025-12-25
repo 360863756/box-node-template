@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  {{set $pageContent = pageConfig.datas[0].data}}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    {{ set $header_params = {data: headerConfig.data, ...$data } }}
+    {{ set $header_tmpl = "/src/components/header/index.html" }}
+    {{include $header_tmpl $header_params}}
+
+    <div id="section-{{pageConfig.datas[0].id}}" class="page-section" data-section-id="{{pageConfig.datas[0].id}}" data-section-type="slider_classic" data-section-style="">
+      <div class="tw-overflow-hidden">
+          <div class="tw-max-w-page tw-px-5 lg:tw-px-general-layout-spacing page-width page-content" style="margin:56px auto;">
+              <div class="page_template mce__content dj-mce-view">
+                  {{ if $pageContent.content_settings.title }}<h3 class="tw-m-0 tw-text-center tw-text-8 tw-text-title-color type-heading-font-family page_template__title dj_skin_title_font">{{$pageContent.content_settings.title}}</h3>{{/if}}
+                  {{if $pageContent.content_settings.content }}<div class="tw-mt-10 dj_skin_text">{{@ $pageContent.content_settings.content}}</div>{{/if}}
+              </div>
+          </div>
+      </div>
+  </div>
+
+    {{ set $footer_params = {data: footerConfig.data, ...$data } }}
+    {{ set $footer_tmpl = "/src/components/footer/index.html" }}
+    {{include $footer_tmpl $footer_params}}
+</div>
+</body>
+</html>

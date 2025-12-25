@@ -1,0 +1,59 @@
+{
+    "type": "object",
+    "properties": {
+        "general_style": {
+            "type": "string",
+            "default": "square",
+            "ui": {
+                "label": "头部布局",
+                "widget": "select",
+                "widgetConfig": {
+                    "placeholder": "请选择",
+                    "enumSource": [
+                        {
+                            "label": "直角",
+                            "value": "square"
+                        },
+                        {
+                            "label": "圆角",
+                            "value": "round"
+                        }
+                    ]
+                }
+            }
+        },
+        "layout": {
+            "type": "object",
+            "properties": {
+                "general_layout_width": {
+                    "type": "number",
+                    "default": 1200,
+                    "ui": {
+                        "label": "内容宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "type": "number",
+                            "info": "内容宽度单位为px"
+                        }
+                    }
+                },
+                "general_layout_spacing": {
+                    "type": "number",
+                    "default": 40,
+                    "ui": {
+                        "label": "内容留白",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "type": "number",
+                            "info": "内容留白单位为px"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "布局",
+                "showLegend": false
+            }
+        }
+    }
+}

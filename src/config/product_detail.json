@@ -1,0 +1,426 @@
+{
+    "type": "object",
+    "properties": {
+        "general_settings": {
+            "type": "object",
+            "properties": {
+                "gallery_layout": {
+                    "type": "string",
+                    "default": "slide_show",
+                    "ui": {
+                        "label": "布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "幻灯(缩略图在下)",
+                                    "value": "slide_show"
+                                },
+                                {
+                                    "label": "幻灯(缩略图在左)",
+                                    "value": "slide_show_left"
+                                },
+                                {
+                                    "label": "格子",
+                                    "value": "grid"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "mobile_gallery_layout": {
+                    "type": "string",
+                    "default": "slide_show",
+                    "ui": {
+                        "label": "移动端布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "全宽幻灯",
+                                    "value": "full_slide_show"
+                                },
+                                {
+                                    "label": "幻灯",
+                                    "value": "slide_show"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "图集",
+                "showLegend": false
+            }
+        },
+        "page_detail_setting": {
+            "type": "object",
+            "properties": {
+                "color_style": {
+                    "type": "string",
+                    "default": {
+                        "--mainColor-level-1": "152, 87, 44",
+                        "--mainColor-level-2": "168, 129, 106",
+                        "--mainColor-level-3": "220, 205, 195"
+                    },
+                    "ui": {
+                        "showLabel": false,
+                        "noLabelSpace": true,
+                        "widget": "widget-color-select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "#98572C",
+                                    "value": "--mainColor-level-1: 152, 87, 44;--mainColor-level-2: 168, 129, 106;--mainColor-level-3: 220, 205, 195;"
+                                },
+                                {
+                                    "label": "#2E8346",
+                                    "value": "--mainColor-level-1: 46, 131, 70;--mainColor-level-2: 82, 155, 103;--mainColor-level-3: 196, 222, 203;"
+                                },
+                                {
+                                    "label": "#2E5A83",
+                                    "value": "--mainColor-level-1: 46, 90, 131;--mainColor-level-2: 82, 116, 155;--mainColor-level-3: 196, 208, 222;"
+                                },
+                                {
+                                    "label": "#AC3692",
+                                    "value": "--mainColor-level-1: 172, 54, 146;--mainColor-level-2: 188, 115, 181;--mainColor-level-3: 218, 178, 214;"
+                                },
+                                {
+                                    "label": "#363636",
+                                    "value": "--mainColor-level-1: 54, 54, 54;--mainColor-level-2: 92, 92, 92;--mainColor-level-3: 182, 182, 182;"
+                                },
+                                {
+                                    "label": "#832E2E",
+                                    "value": "--mainColor-level-1: 131, 46, 46;--mainColor-level-2: 155, 82, 82;--mainColor-level-3: 222, 196, 196;"
+                                },
+                                {
+                                    "label": "#4C6FEA",
+                                    "value": "--mainColor-level-1: 76, 111, 234;--mainColor-level-2: 113, 140, 239;--mainColor-level-3: 196, 203, 222;"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "description_title_color": {
+                    "type": "string",
+                    "default": "#98572C",
+                    "ui": {
+                        "label": "标题颜色",
+                        "widget": "color-picker"
+                    }
+                },
+                "description_text_color": {
+                    "type": "string",
+                    "default": "#98572C",
+                    "ui": {
+                        "label": "文本颜色",
+                        "widget": "color-picker"
+                    }
+                },
+                "description_button_color": {
+                    "type": "string",
+                    "default": "#98572C",
+                    "ui": {
+                        "label": "按钮颜色",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "详情页颜色方案",
+                "showLegend": false
+            }
+        },
+        "conventional_setting": {
+            "type": "object",
+            "properties": {
+                "qty": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启数量选择器",
+                        "widget": "switch"
+                    }
+                },
+                "buy_now": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启立即购买",
+                        "widget": "switch"
+                    }
+                },
+                "secure_payment_icon": {
+                    "type": "object",
+                    "default": {
+                        "image": "/publicshare/img/20210722-6652/secure_payment.png",
+                        "alt": ""
+                    },
+                    "ui": {
+                        "label": "安全支付图标",
+                        "widget": "widget-image-picker",
+                        "widgetConfig": {
+                            "label": "安全支付图标"
+                        }
+                    }
+                },
+                "share_the_love": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启社交分享",
+                        "widget": "switch"
+                    }
+                },
+                "description_position": {
+                    "type": "string",
+                    "default": "tab",
+                    "ui": {
+                        "label": "商品详情位置",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "在图片下",
+                                    "value": "below"
+                                },
+                                {
+                                    "label": "在图片右侧",
+                                    "value": "side"
+                                },
+                                {
+                                    "label": "Tab切换",
+                                    "value": "tab"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "relative_products": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启商品推荐",
+                        "widget": "switch",
+                        "description": "推荐此商品所在专辑的其它商品"
+                    }
+                },
+                "live_view_min": {
+                    "type": "number",
+                    "default": 20,
+                    "ui": {
+                        "label": "最少人数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.viewers_tips_setting.live_view}} "
+                    }
+                },
+                "live_view_max": {
+                    "type": "number",
+                    "default": 100,
+                    "ui": {
+                        "label": "最多人数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.viewers_tips_setting.live_view}} "
+                    }
+                },
+                "live_view_interval": {
+                    "type": "number",
+                    "default": 5,
+                    "ui": {
+                        "label": "时间间隔",
+                        "widget": "widget-slider",
+                        "hidden": "dx: !{{$root.viewers_tips_setting.live_view}} ",
+                        "widgetConfig": {
+                            "max": 10,
+                            "min": 3,
+                            "unit": "s"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "常规设置",
+                "showLegend": false
+            }
+        },
+        "delivery_time_setting": {
+            "type": "object",
+            "properties": {
+                "delivery_time": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch"
+                    }
+                },
+                "delivery_time_min": {
+                    "type": "number",
+                    "default": 7,
+                    "ui": {
+                        "label": "最小运送天数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.delivery_time_setting.delivery_time}}"
+                    }
+                },
+                "delivery_time_max": {
+                    "type": "number",
+                    "default": 14,
+                    "ui": {
+                        "label": "最大运送天数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.delivery_time_setting.delivery_time}}"
+                    }
+                },
+                "delivery_time_show_as_date": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启按日期展示",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "投递时间提示",
+                "showLegend": false
+            }
+        },
+        "inventory_tips": {
+            "type": "object",
+            "properties": {
+                "inventory": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch"
+                    }
+                },
+                "inventory_min": {
+                    "type": "number",
+                    "default": 10,
+                    "ui": {
+                        "label": "最小数量",
+                        "widget": "input-number",
+                        "hidden": "dx: !({{$root.inventory_tips.inventory}}) "
+                    }
+                },
+                "inventory_max": {
+                    "type": "number",
+                    "default": 100,
+                    "ui": {
+                        "label": "最大数量",
+                        "widget": "input-number",
+                        "hidden": "dx: !({{$root.inventory_tips.inventory}}) "
+                    }
+                }
+            },
+            "ui": {
+                "label": "库存提示",
+                "showLegend": false
+            }
+        },
+        "visitors_num": {
+            "type": "object",
+            "properties": {
+                "live_view": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch"
+                    }
+                },
+                "live_view_min": {
+                    "type": "number",
+                    "default": 5,
+                    "ui": {
+                        "label": "最小数量",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.visitors_num.live_view}}"
+                    }
+                },
+                "live_view_max": {
+                    "type": "number",
+                    "default": 20,
+                    "ui": {
+                        "label": "最大数量",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.visitors_num.live_view}}"
+                    }
+                },
+                "live_view_interval": {
+                    "type": "number",
+                    "default": 3,
+                    "ui": {
+                        "label": "时间间隔",
+                        "widget": "widget-slider",
+                        "hidden": "dx: !{{$root.visitors_num.live_view}} ",
+                        "widgetConfig": {
+                            "max": 10,
+                            "min": 3,
+                            "step": 1,
+                            "unit": "s"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "当前浏览人数",
+                "showLegend": false
+            }
+        },
+        "shooingCar_num": {
+            "type": "object",
+            "properties": {
+                "added_to_cart": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "启用",
+                        "widget": "switch"
+                    }
+                },
+                "added_to_cart_min": {
+                    "type": "number",
+                    "default": 5,
+                    "ui": {
+                        "label": "最少人数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.shooingCar_num.added_to_cart}}"
+                    }
+                },
+                "added_to_cart_max": {
+                    "type": "number",
+                    "default": 10,
+                    "ui": {
+                        "label": "最多人数",
+                        "widget": "input-number",
+                        "hidden": "dx: !{{$root.shooingCar_num.added_to_cart}}"
+                    }
+                },
+                "added_to_cart_interval": {
+                    "type": "number",
+                    "default": 5,
+                    "ui": {
+                        "label": "时间间隔",
+                        "widget": "widget-slider",
+                        "hidden": "dx: !{{$root.shooingCar_num.added_to_cart}} ",
+                        "widgetConfig": {
+                            "max": 10,
+                            "min": 3,
+                            "step": 1,
+                            "unit": "s"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "已加入购物车人数",
+                "showLegend": false
+            }
+        }
+    }
+}

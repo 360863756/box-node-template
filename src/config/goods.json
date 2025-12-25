@@ -1,0 +1,271 @@
+{
+    "type": "object",
+    "properties": {
+        "color_card": {
+            "type": "object",
+            "properties": {
+                "product_swatches_name": {
+                    "type": "string",
+                    "default": "",
+                    "ui": {
+                        "label": "激活色卡的变体名称",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "updateOn": "blur"
+                        }
+                    }
+                },
+                "product_swatches_style": {
+                    "type": "string",
+                    "default": "swatches",
+                    "ui": {
+                        "label": "色卡的形式",
+                        "widget": "select",
+                        "hidden": "dx: !{{$root.color_card.product_swatches_name}}",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "色卡块",
+                                    "value": "swatches"
+                                },
+                                {
+                                    "label": "缩略图",
+                                    "value": "thumbnail"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "product_swatches_collection_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "是否显示色卡集合",
+                        "widget": "switch",
+                        "hidden": "dx: !{{$root.color_card.product_swatches_name}}"
+                    }
+                }
+            },
+            "ui": {
+                "label": "色卡",
+                "showLegend": false
+            }
+        },
+        "status_tags": {
+            "type": "object",
+            "properties": {
+                "product_label_sale_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "打折促销",
+                        "widget": "switch"
+                    }
+                },
+                "product_label_sold_out_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "售空",
+                        "widget": "switch"
+                    }
+                },
+                "product_label_best_seller_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "热卖",
+                        "widget": "switch"
+                    }
+                },
+                "product_label_best_seller_collection": {
+                    "type": "string",
+                    "default": {
+                        "id": 0,
+                        "type": "collection",
+                        "title": "",
+                        "content": "{{ get_one_category_limit 1 6 }}"
+                    },
+                    "ui": {
+                        "widget": "widget-collection",
+                        "label": "添加专辑",
+                        "hidden": "dx: !{{$root.status_tags.product_label_best_seller_on}}"
+                    }
+                },
+                "product_label_new_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "新品",
+                        "widget": "switch"
+                    }
+                },
+                "product_label_new_collection": {
+                    "type": "string",
+                    "default": {
+                        "id": 0,
+                        "type": "collection",
+                        "title": "",
+                        "content": "{{ get_one_category_limit 1 6 }}"
+                    },
+                    "ui": {
+                        "widget": "widget-collection",
+                        "label": "添加专辑",
+                        "hidden": "dx: !{{$root.status_tags.product_label_new_on}}"
+                    }
+                }
+            },
+            "ui": {
+                "label": "状态标签",
+                "showLegend": false
+            }
+        },
+        "discount_tag": {
+            "type": "object",
+            "properties": {
+                "product_label_discount_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "折扣标签",
+                        "widget": "switch"
+                    }
+                },
+                "product_label_discount_format": {
+                    "type": "string",
+                    "default": "percentage",
+                    "ui": {
+                        "label": "格式",
+                        "widget": "select",
+                        "hidden": "dx: !{{$root.discount_tag.product_label_discount_on}}",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "按百分比",
+                                    "value": "percentage"
+                                },
+                                {
+                                    "label": "按金额",
+                                    "value": "amount"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "折扣标签",
+                "showLegend": false
+            }
+        },
+        "product_list": {
+            "type": "object",
+            "properties": {
+                "product_image_display": {
+                    "type": "string",
+                    "default": "natural",
+                    "ui": {
+                        "label": "封面图比例",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "原始比例",
+                                    "value": "natural"
+                                },
+                                {
+                                    "label": "4:3",
+                                    "value": "133.33%"
+                                },
+                                {
+                                    "label": "16:9",
+                                    "value": "177.78%"
+                                },
+                                {
+                                    "label": "1:1",
+                                    "value": "100%"
+                                },
+                                {
+                                    "label": "2:3",
+                                    "value": "66.67%"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "product_image_hover_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "Hover图片",
+                        "widget": "switch"
+                    }
+                },
+                "product_quick_view_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "快速加购",
+                        "widget": "switch"
+                    }
+                },
+                "product_layout": {
+                    "type": "string",
+                    "default": "left",
+                    "ui": {
+                        "label": "布局",
+                        "widget": "select",
+                        "widgetConfig": {
+                            "enumSource": [
+                                {
+                                    "label": "居左",
+                                    "value": "left"
+                                },
+                                {
+                                    "label": "居中",
+                                    "value": "center"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "商品列表",
+                "showLegend": false
+            }
+        },
+        "quickPay_enable": {
+            "type": "boolean",
+            "default": false,
+            "ui": {
+                "label": "开启快捷支付",
+                "widget": "switch"
+            }
+        },
+        "add_to_cart_process": {
+            "type": "string",
+            "default": "drawer",
+            "ui": {
+                "widget": "select",
+                "label": "类型",
+                "widgetConfig": {
+                    "enumSource": [
+                        {
+                            "label": "购物袋页",
+                            "value": "to_cart"
+                        },
+                        {
+                            "label": "抽屉式",
+                            "value": "drawer"
+                        },
+                        {
+                            "label": "提示",
+                            "value": "to_toast"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

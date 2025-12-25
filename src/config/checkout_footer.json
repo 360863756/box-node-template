@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "properties": {
+        "checkout_payment_icon_show": {
+            "type": "boolean",
+            "default": false,
+            "ui": {
+                "label": "支付图标",
+                "widget": "switch"
+            }
+        }
+    }
+}

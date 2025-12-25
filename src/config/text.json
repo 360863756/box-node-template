@@ -1,0 +1,339 @@
+{
+    "type": "object",
+    "properties": {
+        "content": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "default": "It's all about lifestyle",
+                    "ui": {
+                        "label": "标题",
+                        "widget": "textarea",
+                        "widgetConfig": {
+                            "placeholder": "请输入标题",
+                            "rows": 5
+                        }
+                    }
+                },
+                "sub_title": {
+                    "type": "string",
+                    "default": "New fashion",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "input",
+                        "widgetConfig": {
+                            "placeholder": "请输入副标题"
+                        }
+                    }
+                },
+                "description": {
+                    "type": "string",
+                    "default": "<p>It starts with better materials, continues with better design, and carries through to better factories and shipping methods. Less waste and pollution. More thoughtfulness and accountability.</p>",
+                    "ui": {
+                        "label": "描述",
+                        "widget": "widget-richtext"
+                    }
+                },
+                "sub_description": {
+                    "type": "string",
+                    "default": "<p>Better Things In a Better Way.</p>",
+                    "ui": {
+                        "label": "次级描述",
+                        "widget": "widget-richtext"
+                    }
+                }
+            },
+            "ui": {
+                "label": "内容",
+                "showLegend": false
+            }
+        },
+        "color": {
+            "type": "object",
+            "properties": {
+                "bg_color": {
+                    "type": "string",
+                    "default": "#ffffff",
+                    "ui": {
+                        "label": "背景",
+                        "widget": "color-picker"
+                    }
+                },
+                "title_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "主标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "sub_title_color": {
+                    "type": "string",
+                    "default": "#666666",
+                    "ui": {
+                        "label": "副标题",
+                        "widget": "color-picker"
+                    }
+                },
+                "description_color": {
+                    "type": "string",
+                    "default": "#000000",
+                    "ui": {
+                        "label": "描述",
+                        "widget": "color-picker"
+                    }
+                },
+                "sub_description_color": {
+                    "type": "string",
+                    "default": "#999999",
+                    "ui": {
+                        "label": "次级描述",
+                        "widget": "color-picker"
+                    }
+                }
+            },
+            "ui": {
+                "label": "颜色",
+                "showLegend": false
+            }
+        },
+        "title": {
+            "type": "object",
+            "properties": {
+                "title_font_size": {
+                    "type": "number",
+                    "default": 24,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 48,
+                            "min": 14,
+                            "step": 1
+                        },
+                        "label": "字号"
+                    }
+                },
+                "title_letter_spacing": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 2,
+                            "min": -2,
+                            "step": 0.1
+                        },
+                        "label": "字间距"
+                    }
+                },
+                "title_line_height": {
+                    "type": "number",
+                    "default": 1,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 3,
+                            "min": 1,
+                            "step": 0.1,
+                            "isShowUnit": true
+                        },
+                        "label": "行高"
+                    }
+                },
+                "title_uppercase_on": {
+                    "type": "boolean",
+                    "default": false,
+                    "ui": {
+                        "label": "开启标题全大写",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "主标题",
+                "showLegend": false
+            }
+        },
+        "sub_title": {
+            "type": "object",
+            "properties": {
+                "sub_title_font_size": {
+                    "type": "number",
+                    "default": 14,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 20,
+                            "min": 12,
+                            "step": 1
+                        },
+                        "label": "字号"
+                    }
+                },
+                "sub_title_letter_spacing": {
+                    "type": "number",
+                    "default": 2,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 2,
+                            "min": -2,
+                            "step": 0.1
+                        },
+                        "label": "字间距"
+                    }
+                },
+                "sub_title_uppercase_on": {
+                    "type": "boolean",
+                    "default": true,
+                    "ui": {
+                        "label": "开启副标题全大写",
+                        "widget": "switch"
+                    }
+                }
+            },
+            "ui": {
+                "label": "副标题",
+                "showLegend": false
+            }
+        },
+        "description": {
+            "type": "object",
+            "properties": {
+                "description_title_font_size": {
+                    "type": "number",
+                    "default": 18,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 20,
+                            "min": 12,
+                            "step": 1
+                        },
+                        "label": "字号"
+                    }
+                },
+                "description_letter_spacing": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 2,
+                            "min": -2,
+                            "step": 0.1
+                        },
+                        "label": "字间距"
+                    }
+                },
+                "description_line_height": {
+                    "type": "number",
+                    "default": 1.4,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 3,
+                            "min": 1,
+                            "step": 0.1,
+                            "isShowUnit": true
+                        },
+                        "label": "行高"
+                    }
+                }
+            },
+            "ui": {
+                "label": "描述",
+                "showLegend": false
+            }
+        },
+        "sub_description": {
+            "type": "object",
+            "properties": {
+                "sub_description_title_font_size": {
+                    "type": "number",
+                    "default": 14,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 20,
+                            "min": 12,
+                            "step": 1
+                        },
+                        "label": "字号"
+                    }
+                },
+                "sub_description_letter_spacing": {
+                    "type": "number",
+                    "default": 0,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 2,
+                            "min": -2,
+                            "step": 0.1
+                        },
+                        "label": "字间距"
+                    }
+                },
+                "sub_description_line_height": {
+                    "type": "number",
+                    "default": 1,
+                    "ui": {
+                        "widget": "widget-slider",
+                        "widgetConfig": {
+                            "max": 3,
+                            "min": 1,
+                            "step": 0.1,
+                            "isShowUnit": true
+                        },
+                        "label": "行高"
+                    }
+                }
+            },
+            "ui": {
+                "label": "次级描述",
+                "showLegend": false
+            }
+        },
+        "layout": {
+            "type": "object",
+            "properties": {
+                "padding": {
+                    "type": "object",
+                    "default": {
+                        "bottom": "80",
+                        "left": "",
+                        "right": "",
+                        "top": "80"
+                    },
+                    "ui": {
+                        "label": "内容留白",
+                        "widget": "widget-padding",
+                        "widgetConfig": {
+                            "info": "内容留白单位为px"
+                        }
+                    }
+                },
+                "max_container_width": {
+                    "type": "number",
+                    "default": 800,
+                    "ui": {
+                        "label": "最大内容宽度",
+                        "widget": "widget-input",
+                        "widgetConfig": {
+                            "info": "最大内容宽度单位为px",
+                            "type": "number",
+                            "min": 0,
+                            "placeholder": "请输入最大内容宽度"
+                        }
+                    }
+                }
+            },
+            "ui": {
+                "label": "布局",
+                "showLegend": false
+            }
+        }
+    }
+}

@@ -1,0 +1,71 @@
+<!-- START 商品列表 v1.3 -->
+{{set $globalConfig = globalConfig.settings}}
+<div id="section-{{datas.id}}" class="page-section" data-section-id="{{datas.id}}" data-section-type="product_list" data-section-style="">
+  <style>
+    :root {
+     --color-section-bg: {{data.color.color_section_bg}}; 
+     --color-title-text: {{data.color.color_title_text}};
+     --color-desc-text: {{data.color.color_desc_text}};
+     --color-btn-border: {{data.color.color_btn_border}};
+     --color-btn-text: {{data.color.color_btn_text}};
+     --color-btn-bg: {{data.color.color_btn_bg}};
+    }
+  </style>
+  <div class="tw-text-center" style="background:var(--color-section-bg)">
+      <div class="tw-px-5 tw-mx-auto product_list-{{datas.id}}-container">
+          {{if data.setting.title !== "" }}
+          <h3 class="tw-m-0 tw-text-lg tw-leading-none type-heading-font-family {{if data.typography.title_uppercase_on }}tw-uppercase{{/if}} product_list-{{datas.id}}-title"
+              style="color:var(--color-title-text);">
+              {{data.setting.title}}
+          </h3>
+          {{/if}}
+          {{if data.setting.desc !== "" }}
+          <div class="tw-max-w-150 tw-mt-3 lg:tw-mt-4 tw-mx-auto tw-text-sm tw-leading-1.3 product_list-{{datas.id}}-desc"
+              style="color:var(--color-desc-text);">
+              {{data.setting.desc}}
+          </div>
+          {{/if}}
+          <div class="product-other tw-grid md:tw-gap-x-px-15 tw-grid-cols-2 lg:tw-grid-cols-{{data.setting.columns}} tw-gap-y-7.5 lg:tw-gap-y-15 tw-pt-6 lg:tw-pt-10 product_list-{{datas.id}}-content">
+          </div>
+          {{if data.setting.view_more_on === true }}
+          <a href="/categories/{{data.content.collection.id}}" class="more_product">
+              <button id="{{datas.id}}_more" class="tw-w-50 tw-mt-10 tw-outline-none tw-cursor-pointer tw-border-solid
+                      tw-border lg:tw-text-btn-font-size tw-tracking-btn-letter-spacing {{if $globalConfig.type_button_same_with === 'heading'}}type-heading-font-family{{else}}type-text-font-family{{/if}} {{if $globalConfig.type_button_text_uppercase_on}}tw-uppercase{{/if}}
+                      lg:hover:tw-opacity-75 active:tw-opacity-75 {{if $globalConfig.general_style == 'round'}}tw-rounded{{/if}}"
+                      style="border-color:var(--color-btn-border);background:var(--color-btn-bg);color:var(--color-btn-text)">
+              </button>
+          </a>
+          {{/if}}
+      </div>
+  </div>
+  {{include "/src/components/quickShop/index.html" $data}}
+  <script>
+    window.productListSettings = window.productListSettings || [];
+    var productListSettingItem = {
+        id: '{{datas.id}}',
+        data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+        globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        currencyRate: JSON.parse(decodeURIComponent("{{@ currencyRate | to_json | url_encode }}")),
+        padding: {
+          padding_top: '{{data.layout.padding.top}}' || "0",
+          padding_bottom: '{{data.layout.padding.bottom}}' || "0",
+          padding_right: '{{data.layout.padding.right}}' || "0",
+          padding_left: '{{data.layout.padding.left}}' || "0",
+        },
+    };
+
+    window.PRODUCT_LIST_MACRO_VALUE = {
+      all_quick_shop: '{{ "all_quick_shop" | get_macro_value  }}',
+      view_more_products: '{{ "view_more_products" | get_macro_value  }}',
+    }
+
+    if (productListSettingItem.data.layout.padding.right == '' && productListSettingItem.data.layout.padding.left == '') {
+      productListSettingItem.padding.padding_right =  productListSettingItem.globalConfig.general_layout_spacing; 
+      productListSettingItem.padding.padding_left = productListSettingItem.globalConfig.general_layout_spacing; 
+    }
+
+    productListSettings.push(productListSettingItem);
+
+  </script>
+</div>
+<!-- END 商品列表 v1.3 -->

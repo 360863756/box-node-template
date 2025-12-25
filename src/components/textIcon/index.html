@@ -1,0 +1,59 @@
+<!-- START 图标文字 -->
+{{set $globalConfig = globalConfig.settings}}
+<div
+    id="section-{{datas.id}}"
+    class="page-section"
+    data-section-id="{{datas.id}}"
+    data-section-type="icon_text"
+    data-section-style="">
+    <div
+        class="icon_text"
+        style="background-color:{{data.color.bg_color}};"
+    >
+        <div class="tw-max-w-page tw-mx-auto tw-px-5 lg:tw-px-general-layout-spacing">
+            <div
+                class="hide-scrollbar tw-mx-auto tw-grid tw-grid-cols-1 lg:tw-grid-cols-{{data.content.length}} tw-gap-7.5
+                {{ if data.layout == 'icon_top' }} tw-justify-items-center {{else}} tw-justify-items-center lg:tw-justify-items-start {{/if}} icon_text_container"
+            >
+                {{each data.content }}
+                <div
+                    class="icon_text_wrap tw-flex tw-items-center {{if data.layout == 'icon_top' }} tw-flex-col {{else}} tw-flex-row {{/if}}">
+                    <div class="tw-relative tw-flex-shrink-0 tw-mb-auto" style="width: 44px; height: 44px;">
+                        <img alt="img"
+                             class="icon_text_image tw-absolute tw-inset-0 lazyload tw-w-full"
+                             src="{{ $value.icon_src.image || '/publicshare/img/20210917082717-6212/2cc66431e114b65ec27b98ec4f3866bc.png' }}">
+                    </div>
+                    <div
+                        class="icon_text_content lg:tw-max-w-60 tw-flex tw-flex-col tw-mb-auto tw-justify-between {{if data.layout == 'icon_top' }}tw-items-center tw-mt-4 lg:tw-text-center {{else}} tw-items-start tw-ml-5 {{/if}}">
+                        <h2
+                            class="tw-m-0 tw-font-normal {{if data.title.title_uppercase_on }}tw-uppercase{{/if}} type-heading-font-family"
+                            style="
+                            color: {{data.color.title_color}};
+                            font-size:{{data.title.title_font_size}}px;
+                            line-height:{{data.title_line_height}};
+                            letter-spacing:{{data.title.title_letter_spacing}}px">
+                            {{ $value.title }}
+                        </h2>
+                        <p class="tw-m-0 tw-mt-2.5"
+                           style="
+                           color: {{ data.color.description_color}};
+                           font-size:{{ data.description.description_font_size}}px;
+                           line-height:{{ data.description.description_line_height}};
+                           letter-spacing:{{data.description.description_letter_spacing}}px">
+                            {{ $value.description }}
+                        </p>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.textIconSetting = {
+            data: JSON.parse(decodeURIComponent('{{@ data | to_json | url_encode }}')),
+            globalConfig: JSON.parse(decodeURIComponent('{{@ $globalConfig | to_json | url_encode }}')),
+        };
+    </script>
+</div>
+<!-- END 图标文字 -->

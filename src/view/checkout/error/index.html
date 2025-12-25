@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,  maximum-scale=1, user-scalable=no">
+    <title>{{seoInfo.Title}}</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet"
+    >
+</head>
+<body
+    class="tw-bg-bg-color tw-text-text-color tw-text-text-font-size type-text-font-family tw-leading-text-line-height tw-m-0 template-index"
+    style="position: relative; min-height: 100%; top: 0">
+<div class="page_container">
+    <div class="loading-mask" id="loading-mask"></div>
+    <div class="checkout" data-model="order"
+         data-custom="attr:{'data-cur-channel':payment_line && payment_line.payment_channel}" data-cur-channel="">
+        <div class="container">
+            <div
+                id="shoplaza-section"
+                class="shoplaza-section"
+                data-section-type="order_status"
+                data-section-style="1"
+            >
+                <div
+                    class="payment-result"
+                    data-track-shop-name="GTAATTIRE"
+                    data-track-order-id="{{order?.OrderID}}"
+                >
+                    <div class="payment-result__body">
+                        <i class="iconfont icon-warning-circle-thin error payment-result__icon"></i>
+                        <h3 class="payment-result__status-text">{{ "pay_error_title" | get_macro_value }}</h3>
+                        <div class="payments-result__id">
+                            <span>{{ "OrderID" | get_macro_value }}</span>
+                            <span>{{ order?.OrderID }}</span>
+                        </div>
+                        <div class="payments-result__content">
+                            {{ "pay_error_msg" |get_macro_value }}
+                        </div>
+                        <div class="payment-btn">
+                            <div style="display:flex;width: 100%;justify-content: space-around;">
+                                <a class="pays_again"
+                                   href="/{{siteID}}/checkouts/{{order?.OrderToken}}?step=payment_method">{{
+                                    "pay_again" | get_macro_value }}</a>
+
+                                <div class="other-btn">
+                                    <a style="color:#4A90E2" href="/{{siteID}}/orders/{{order?.OrderToken}}">
+                                        {{ "view_orders" | get_macro_value }}
+                                    </a>
+                                    <svg style="margin-left:5px;margin-top:2px" xmlns="http://www.w3.org/2000/svg"
+                                         width="8"
+                                         height="12" viewBox="0 0 8 14"
+                                         fill="none">
+                                        <path d="M1 1L7 7L1 13" stroke="#4A90E2" stroke-width="1.5"
+                                              stroke-linecap="round"
+                                              stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {{if pageConfig.thankyou.recommend.product_recommend_on}}
+        {{set params = { thankyou: pageConfig.thankyou } }}
+        {{include "/src/components/upsell_thankyou/index.html" params}}
+        {{/if}}
+    </div>
+
+</div>
+<script>
+    window.thank_settings = {
+        orderObj: JSON.parse(decodeURIComponent('{{@ order | to_json | url_encode }}')),
+        siteID: '{{siteID}}',
+        uid: '{{uid}}',
+        checkout: JSON.parse(decodeURIComponent('{{@ pageConfig.checkout | to_json | url_encode }}')),
+        recommend: JSON.parse(decodeURIComponent('{{@ pageConfig.thankyou.recommend | to_json | url_encode }}')),
+        marketing: JSON.parse(decodeURIComponent('{{@ pageConfig.thankyou.marketing | to_json | url_encode }}')),
+        macro: {
+            shop_buy_now: decodeURIComponent('{{@ "shop_buy_now" | get_macro_value | url_encode }}'),
+            addToCardTip: decodeURIComponent('{{@ "addToCardTip" | get_macro_value | url_encode }}'),
+        },
+        currencyRate: JSON.parse(decodeURIComponent('{{@ currencyRate | to_json | url_encode }}')),
+    };
+</script>
+</body>
+</html>
